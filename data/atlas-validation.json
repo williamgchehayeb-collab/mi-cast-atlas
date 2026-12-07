@@ -50,5 +50,30 @@
     "privateOrProviderRequests": 0,
     "tests": "Next/Back, optional outline, reload/history, illustrative turns and approval, all services and pilot gates, retained video playback and cleanup, full-atlas access, responsive 320–1600px samples and reduced motion",
     "fullApplicationRerun": false
+  },
+  "productDemonstration": {
+    "date": "7 December 2026",
+    "scope": "Recorded product demonstration, not a live service or a performance benchmark. Public frontend with every account/data API request redirected to a disposable local backend. No production cloud writes.",
+    "actualInput": "Public CC BY podcast excerpt, 2 minutes",
+    "nativeFormats": [
+      "1080×1920",
+      "1920×1080"
+    ],
+    "originalInputHashPreserved": true,
+    "providerCallsAcrossTwoPasses": 15,
+    "paidCalls": 0,
+    "realCloudWrites": 0,
+    "asr": "Cached local faster-whisper small.en",
+    "voiceCorrelation": 0.9999375208548019,
+    "mapComponentCoverage": 20,
+    "logicalGroups": 9,
+    "logicalConnections": 13,
+    "workflowTraces": 6,
+    "sourceScope": "Recorded product run plus source-backed architecture; no physical Safari or production-cloud certification",
+    "localGuideGroups": 14,
+    "localMapAndPlayerGroups": 15,
+    "pageErrors": 0,
+    "externalBrowserRequests": 0,
+    "phoneScope": "Chromium touch emulation, not physical Safari"
   }
 }

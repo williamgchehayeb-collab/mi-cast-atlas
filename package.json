@@ -14,7 +14,7 @@
     "verify:private": "node scripts/verify-private-evidence.mjs",
     "demo:shareable": "node scripts/prepare-shareable-demo.mjs",
     "reporting:check": "node scripts/private-reporting.mjs",
-    "check": "node scripts/check.mjs && node scripts/check-layout.mjs && node scripts/check-backend.mjs && node scripts/check-briefing.mjs && node scripts/check-handover.mjs && node scripts/check-guided-insights.mjs && node scripts/check-cto-review.mjs && node scripts/check-tour.mjs",
+    "check": "node scripts/check.mjs && node scripts/check-layout.mjs && node scripts/check-backend.mjs && node scripts/check-briefing.mjs && node scripts/check-handover.mjs && node scripts/check-guided-insights.mjs && node scripts/check-cto-review.mjs && node scripts/check-tour.mjs && node scripts/check-product-map.mjs",
     "check:clean": "node scripts/check-clean.mjs",
     "test:browser": "node scripts/browser-suite.mjs"
   },

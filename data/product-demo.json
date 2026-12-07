@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "date": "7 December 2026",
+  "scope": "Recorded product demonstration, not a live service or a performance benchmark. Public frontend with every account/data API request redirected to a disposable local backend. No production cloud writes.",
+  "source": {
+    "title": "N1 Fitness Podcast 131 · Becoming a Critical Thinker",
+    "author": "Marcus Sidhu – N1Fitness",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:N1_FITNESS_PODCAST_131-_Becoming_A_Critical_Thinker_-_Interview_with_Dr._Mike_Israetel.webm",
+    "originalPage": "https://www.youtube.com/watch?v=QW1B_OPAAaI",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseEvidence": "Wikimedia Commons file page lists CC BY 3.0; its independent license-review flag is still pending. No independent platform-license confirmation is claimed.",
+    "excerptStart": 60,
+    "excerptEnd": 180,
+    "changes": "Two-minute excerpt, codec conversion. Mi-Cast selected the final cut and applied captions/framing. Original conversation retained; no synthesized or replacement voice.",
+    "noEndorsement": true
+  },
+  "media": {
+    "intro": {
+      "path": "assets/mi-cast-intro.mp4",
+      "poster": "assets/mi-cast-intro.jpg",
+      "bytes": 163351,
+      "sha256": "3ab680507fabd221dcdc13526dbfc059e9788d73f7fdedb483e5c4db3c8a8007",
+      "duration": 9,
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "h264",
+      "audioCodec": null
+    },
+    "source": {
+      "path": "assets/podcast-source.mp4",
+      "poster": "assets/podcast-source.jpg",
+      "bytes": 6530413,
+      "sha256": "a05551ed3f07d820ed1801f64428bb99faca4d661a775177a0e428a3b62a7330",
+      "duration": 120,
+      "width": 640,
+      "height": 360,
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "landscape": {
+      "path": "assets/podcast-landscape.mp4",
+      "poster": "assets/podcast-landscape.jpg",
+      "bytes": 12596119,
+      "sha256": "7efaef9d19c253dee7433b443beb301cac872859c8b0dbb7b64055d30c0864be",
+      "duration": 34.566667,
+      "width": 1920,
+      "height": 1080,
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "vertical": {
+      "path": "assets/podcast-vertical.mp4",
+      "poster": "assets/podcast-vertical.jpg",
+      "bytes": 12910519,
+      "sha256": "5544b8776c6ea20dc1ae9eb3e3670be2a851ffb2255d1a0ccc72fecb179965b0",
+      "duration": 34.566667,
+      "width": 1080,
+      "height": 1920,
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "editor": {
+      "path": "assets/podcast-editor-demo.mp4",
+      "poster": "assets/podcast-editor-demo.jpg",
+      "bytes": 202199,
+      "sha256": "ad7cf24f5aa817c654301e4326ff3534c81da25eadf3bb42cffa5fbc2c7da3ae",
+      "duration": 4.333333,
+      "width": 1280,
+      "height": 800,
+      "videoCodec": "h264",
+      "audioCodec": null
+    }
+  },
+  "clip": {
+    "title": "Electricity basics and climate opinions",
+    "start": 84.86,
+    "end": 118.96,
+    "duration": 34.099999999999994
+  },
+  "transcript": [
+    {
+      "t": 0,
+      "end": 1.3,
+      "text": "warming is a really good example.",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 2.54,
+      "end": 4.22,
+      "text": "There's a lot of real fiery people",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 4.22,
+      "end": 6.02,
+      "text": "on all sorts of sides of the issue.",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 7.36,
+      "end": 10.46,
+      "text": "To me, a real good place to start",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 11.64,
+      "end": 15.18,
+      "text": "is science basics or structure basics",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 15.92,
+      "end": 18.34,
+      "text": "not directly related to the issue.",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 19.48,
+      "end": 23.44,
+      "text": "So if I had to figure out how to fix a light and make",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 23.44,
+      "end": 26.16,
+      "text": "the light work, and I had to open up the lamp",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 26.16,
+      "end": 32.06,
+      "text": "and look at circuit circuits and stuff I wouldn't google like how lamps work not at all because I",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 32.06,
+      "end": 37.92,
+      "text": "don't know anything about electricity I would start reading the basics of electricity first",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 38.64,
+      "end": 42.46,
+      "text": "and just familiarize myself like the fuck electrons are and how that shit all works",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 42.46,
+      "end": 49.4,
+      "text": "what's a circuit so on and so forth then I would move on to slightly more advanced like circuit",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 49.4,
+      "end": 54.44,
+      "text": "design okay like what is a closed circuit open circuit what how do you you know what's interference",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 54.44,
+      "end": 61.82,
+      "text": "and all that other stuff resistance yada yada yada and then once i was pretty confident i had a decent",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 61.82,
+      "end": 68.86,
+      "text": "grasp of the fundamentals i would start to read a manual on how to fix a lamp but then once you",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 68.86,
+      "end": 74.1,
+      "text": "read that manual you're like oh i this makes total sense of course the the circuit hadn't been",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 74.1,
+      "end": 77.04,
+      "text": "closed, you just got closed the circuit and it'll work. But if you don't know what closed",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 77.04,
+      "end": 81.62,
+      "text": "the circuit means, you don't know what the fuck electricity does or how it works, gee,",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 81.66,
+      "end": 84.86,
+      "text": "you're just down to just following verbatim instructions and if something doesn't work",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 84.86,
+      "end": 89.2,
+      "text": "you have no idea how to troubleshoot it because you don't know any of the basics. So a lot",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 89.2,
+      "end": 93.24,
+      "text": "of folks you know will have complex thoughts on global warming but you ask",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 93.24,
+      "end": 97.46,
+      "text": "him like you know how much do you know about climate like the science and",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 97.46,
+      "end": 103.34,
+      "text": "they're like well nothing. And then a lot of people on the sort of",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 103.34,
+      "end": 106.56,
+      "text": "that's usually on the right -wing side or people like global warming's fake.",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 106.92,
+      "end": 113.2,
+      "text": "How do you know that? Well I'd like it to be fake. It's probably real. And then you",
+      "speaker": "Speaker not identified"
+    },
+    {
+      "t": 113.2,
+      "end": 118.96,
+      "text": "to people on the other side like ecology psychos and they're like we need to change the economy",
+      "speaker": "Speaker not identified"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Electricity basics and climate opinions",
+      "start": 84.86,
+      "end": 118.96,
+      "score": null
+    }
+  ],
+  "trace": [
+    {
+      "title": "Store the source",
+      "route": "/api/media",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 87,
+      "detail": "The actual podcast input was stored in the disposable local account.",
+      "map": "upload"
+    },
+    {
+      "title": "Transcribe the audio",
+      "route": "/api/transcribe",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 38362,
+      "detail": "Cached faster-whisper small.en ran locally. No paid transcription request.",
+      "map": "transcribe"
+    },
+    {
+      "title": "Queue clip selection",
+      "route": "/api/jobs",
+      "method": "POST",
+      "status": 202,
+      "milliseconds": 18,
+      "detail": "The saved job received a 202 response. Processing continued independently of the screen.",
+      "map": "scan"
+    },
+    {
+      "title": "Read the result",
+      "route": "/api/jobs",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 13,
+      "detail": "1 candidate moments returned for review. Approval preceded the edit job.",
+      "map": "scan"
+    },
+    {
+      "title": "Compose the approved clip",
+      "route": "Browser-native renderer",
+      "method": "LOCAL",
+      "status": "Verified",
+      "milliseconds": null,
+      "detail": "Actual preview and both H.264/AAC native exports completed. The input SHA-256 stayed unchanged.",
+      "map": "export"
+    }
+  ],
+  "proof": {
+    "passed": true,
+    "sourceHashBefore": "a05551ed3f07d820ed1801f64428bb99faca4d661a775177a0e428a3b62a7330",
+    "sourceHashAfter": "a05551ed3f07d820ed1801f64428bb99faca4d661a775177a0e428a3b62a7330",
+    "originalUnchanged": true,
+    "formats": [
+      "1080×1920",
+      "1920×1080"
+    ],
+    "asr": "Cached local faster-whisper small.en",
+    "speakerLabels": "Not identified by this local ASR run",
+    "providerCallsAcrossBothDemoPasses": 15,
+    "nonzeroCostRequests": 0,
+    "verifiedZeroPrice": true,
+    "servedModels": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "realCloudWrites": 0,
+    "physicalPhoneTest": false,
+    "audioVerification": {
+      "originalVoicePreserved": true,
+      "correlation": 0.9999375208548019,
+      "decodedRmsDb": -18.65,
+      "completeDecodePassed": true
+    }
+  },
+  "screenshots": {
+    "scan": "assets/podcast-scan.jpg",
+    "approval": "assets/podcast-approval.jpg",
+    "editor": "assets/podcast-editor.jpg",
+    "exports": "assets/podcast-exports.jpg"
+  }
+}

@@ -4,7 +4,7 @@ import {spawn,execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 const root=path.resolve(import.meta.dirname,'..'),execute=promisify(execFile);let server;
 const base=process.env.ATLAS_BASE||'http://127.0.0.1:43994';
-const suites=[['check-tour-ui.mjs','quiet-tour-20261207/tour-ui-check.json'],['browser-check.mjs','browser-check.json'],['check-briefing-ui.mjs','briefing-browser-check.json'],['check-backend-ui.mjs','backend-ui-check.json'],['check-handover-ui.mjs','handover-ui-check.json'],['check-guided-ui.mjs','guided-ui-check.json'],['check-guided-polish-ui.mjs','guided-polish-ui-check.json'],['check-cto-review-ui.mjs','cto-upgrade-20261207/cto-ui-check.json']];
+const suites=[['check-product-map-ui.mjs','product-map-20261207/product-map-ui-check.json'],['check-tour-ui.mjs','product-map-20261207/tour-ui-check.json'],['browser-check.mjs','browser-check.json'],['check-briefing-ui.mjs','briefing-browser-check.json'],['check-backend-ui.mjs','backend-ui-check.json'],['check-handover-ui.mjs','handover-ui-check.json'],['check-guided-ui.mjs','guided-ui-check.json'],['check-guided-polish-ui.mjs','guided-polish-ui-check.json'],['check-cto-review-ui.mjs','cto-upgrade-20261207/cto-ui-check.json']];
 const onlyIndex=process.argv.indexOf('--only'),only=onlyIndex>=0?process.argv[onlyIndex+1]:null;
 if(only&&!suites.some(([name])=>name===only))throw Error('Unknown browser suite: '+only);
 // The listening suite explicitly needs operator-supplied local QA media.
