@@ -39,5 +39,16 @@
     "host": "GitHub Pages",
     "privateAudioIncluded": false,
     "productionApplicationIncluded": false
+  },
+  "guidedTour": {
+    "date": "7 December 2026",
+    "scope": "One-concept default guide; full atlas preserved",
+    "stops": 15,
+    "integrations": 22,
+    "localBrowserGroups": 14,
+    "deviceScope": "Desktop and Chromium phone touch emulation; not physical Safari",
+    "privateOrProviderRequests": 0,
+    "tests": "Next/Back, optional outline, reload/history, illustrative turns and approval, all services and pilot gates, retained video playback and cleanup, full-atlas access, responsive 320–1600px samples and reduced motion",
+    "fullApplicationRerun": false
   }
 }

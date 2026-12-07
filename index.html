@@ -15,12 +15,13 @@
   <link rel="stylesheet" href="./guided.css">
   <link rel="stylesheet" href="./guided-polish.css">
   <link rel="stylesheet" href="./cto-review.css">
+  <link rel="stylesheet" href="./tour.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body class="tour-mode">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="#briefing"><img src="./favicon.svg" width="38" height="38" alt=""><span>Mi-Cast<small>SYSTEM ATLAS</small></span></a>
+    <a class="brand" href="#tour"><img src="./favicon.svg" width="38" height="38" alt=""><span>Mi-Cast<small>SYSTEM ATLAS</small></span></a>
     <div class="nav-caption">EXPLORE THE SYSTEM</div>
     <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Explore system</button>
     <nav id="nav"></nav>
@@ -29,6 +30,7 @@
   <div class="workspace">
     <header class="topbar">
       <div class="breadcrumb">Mi-Cast <span>/</span> <span id="section-name">CTO briefing</span></div>
+      <button class="atlas-guide-return" data-tour-return="true" title="Return to your place in the guided tour">Guide <span aria-hidden="true">↗</span></button>
       <button id="search-open" class="search-trigger" disabled><span data-icon="search"></span><span>Search the system</span><kbd>Ctrl K</kbd></button>
       <button id="download" class="icon-button" aria-label="Download sanitized architecture snapshot" title="Download architecture snapshot" disabled><span data-icon="download"></span></button>
     </header>
