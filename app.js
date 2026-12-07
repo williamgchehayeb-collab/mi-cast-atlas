@@ -342,6 +342,14 @@ async function handleAction(action){
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a,[data-node]');if(!t)return;
+  if(t.dataset.showcaseStyle||t.dataset.showcaseFormat||t.dataset.showcaseOmni){
+    state.showcaseTime=$('#showcase-video')?.currentTime||state.showcaseTime||0;
+    if(t.dataset.showcaseStyle)state.showcaseStyle=t.dataset.showcaseStyle;
+    if(t.dataset.showcaseFormat)state.showcaseFormat=t.dataset.showcaseFormat;
+    if(t.dataset.showcaseOmni)state.showcaseOmni=t.dataset.showcaseOmni;
+    const selector=t.dataset.showcaseStyle?`[data-showcase-style="${t.dataset.showcaseStyle}"]`:t.dataset.showcaseOmni?`[data-showcase-omni="${t.dataset.showcaseOmni}"]`:`[data-showcase-format="${t.dataset.showcaseFormat}"]`,y=scrollY;
+    render();$(selector)?.focus({preventScroll:true});window.scrollTo({top:y,behavior:'instant'});return;
+  }
   if(t.dataset.tourSystem||t.dataset.demoMap){state.tourStep=tourStops.findIndex(s=>s.id==='system');state.systemFlow=t.dataset.demoMap||'all';state.systemNode='';navigate('tour');$('#tour-title')?.focus({preventScroll:true});return;}
   if(t.dataset.systemFlow||t.dataset.systemNode||t.dataset.systemClear||t.dataset.systemComponents){
     const x=$('.system-map-scroll')?.scrollLeft||0,y=scrollY,focus=t.dataset.systemFlow?`[data-system-flow="${t.dataset.systemFlow}"]`:t.dataset.systemNode?`[data-system-node="${t.dataset.systemNode}"]`:'[data-system-components]';
@@ -460,6 +468,7 @@ try{
   if(!responses[4].ok||!responses[5].ok)throw Error('Review data unavailable');reviewBundle=await responses[4].json();atlasValidation=await responses[5].json();
   if(!responses[6].ok)throw Error('Product demo unavailable');productDemo=await responses[6].json();
   if(['127.0.0.1','localhost'].includes(location.hostname)){try{const r=await fetch('/_local-review/status');if(r.ok)localReview=await r.json();}catch{}}
+  state.omniLocalAvailable=!!localReview.omniAvailable;
   $('#search-open').disabled=false;$('#download').disabled=false;
   $('#sidebar-revision').textContent=`${inventory.meta.revision.slice(0,7)} · ${meta.date}`;
   $('#footer-source').textContent=`Revision ${inventory.meta.revision.slice(0,7)} · ${meta.date}`;
