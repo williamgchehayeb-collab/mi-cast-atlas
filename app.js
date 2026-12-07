@@ -1,6 +1,7 @@
 import {createHandoverUI} from './handover-ui.js';
 import {createGuidedUI} from './guided-ui.js';
 import {createGuideInsights} from './guided-insights.js';
+import {createTourUI,tourStops} from './tour.js';
 import {decodeRoute,encodeRoute} from './navigation.js';
 import {routeContracts,threatControls} from './contracts.js';
 import {briefingSections,demoSteps,architectureDecisions,computeLanes,dataScenarios,evidenceGaps,roadmapColumns} from './briefing.js';
@@ -39,7 +40,7 @@ const icons={
 };
 const icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.stack}"/></svg>`;
 const nav=[['briefing','window','CTO briefing'],['overview','map','System overview'],['journeys','route','User journeys'],['api','code','API explorer'],['providers','server','Backend & APIs'],['data','shield','Data & security'],['modules','stack','Source inventory'],['readiness','check','Runtime & readiness']];
-const state={guideMotion:!matchMedia('(prefers-reduced-motion: reduce)').matches,guideLane:'device',guideTransfer:0,guideProof:'formats',guideGap:0,guidePhase:'current',apiContract:'cohost',walkthrough:0,view:'briefing',briefTab:'product',demoStep:0,decisionId:'browser',computeScenario:'recording',selected:'app',trace:'',journey:'recording',dataTab:'storage',apiQuery:'',apiMethod:'all',moduleQuery:'',category:'all',page:0,configQuery:'',mapMode:'workflow',componentGroup:'all',backendTab:'map',serviceId:'',backendQuery:'',backendGroup:'all',domainQuery:'',panel:false,zoom:1,pan:{x:0,y:0}};
+const state={tourStep:0,tourTurn:0,tourApproved:false,tourService:0,tourEvidence:0,tourGate:0,guideMotion:!matchMedia('(prefers-reduced-motion: reduce)').matches,guideLane:'device',guideTransfer:0,guideProof:'formats',guideGap:0,guidePhase:'current',apiContract:'cohost',walkthrough:0,view:'tour',briefTab:'product',demoStep:0,decisionId:'browser',computeScenario:'recording',selected:'app',trace:'',journey:'recording',dataTab:'storage',apiQuery:'',apiMethod:'all',moduleQuery:'',category:'all',page:0,configQuery:'',mapMode:'workflow',componentGroup:'all',backendTab:'map',serviceId:'',backendQuery:'',backendGroup:'all',domainQuery:'',panel:false,zoom:1,pan:{x:0,y:0}};
 let reviewBundle,atlasValidation,inventory,toastTimer,mapObserver,backendAudit={hosts:[],modelDefaults:[]},publicStatus={results:[]},briefEvidence;
 let localReview={enabled:false};
 function localDemoAvailability(){document.querySelectorAll('[data-local-demo]').forEach(b=>{b.disabled=!localReview.enabled;b.hidden=!localReview.enabled;});document.querySelectorAll('[data-public-demo]').forEach(b=>b.hidden=!!localReview.enabled);document.querySelectorAll('[data-local-demo-status]').forEach(s=>s.textContent=localReview.enabled?'Local listening enabled · excluded from the shareable package':'Recorded QA clip · silent shareable copy. Local listening stays private.');}
@@ -49,6 +50,7 @@ const badge=(text,type='')=>`<span class="badge ${type}">${esc(text)}</span>`;
 const handoverUI=createHandoverUI({esc,badge,sourceLinks,icon,review:()=>reviewBundle,evidence:()=>briefEvidence,status:()=>atlasValidation,contractId:()=>state.apiContract,screenIndex:()=>state.walkthrough});
 const guideInsights=createGuideInsights({esc,icon});
 const guidedUI=createGuidedUI({state,esc,icon,badge,evidence:()=>briefEvidence,review:()=>reviewBundle,legacy:briefingContent,serviceChip,insights:guideInsights.markup});
+const tourUI=createTourUI({state,esc,icon,review:()=>reviewBundle,evidence:()=>briefEvidence});
 function syncRoute(){const hash=encodeRoute(state);if(location.hash!==hash)history.pushState(null,'',hash);}
 function enhanceTables(){document.querySelectorAll('.table-wrap').forEach(el=>{const table=el.querySelector('table');const scrollable=!!table&&Math.max(table.scrollWidth,table.getBoundingClientRect().width)>el.clientWidth+1;el.dataset.scrollable=String(scrollable);if(scrollable){el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label','Scrollable table; swipe or use arrow keys to see all columns');}else{el.removeAttribute('tabindex');el.removeAttribute('role');el.removeAttribute('aria-label');}});}
 function heading(kicker,title,description,tag='SOURCE-BACKED'){
@@ -56,22 +58,23 @@ function heading(kicker,title,description,tag='SOURCE-BACKED'){
 }
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3200);}
 function navigate(view){
-  if(!nav.some(v=>v[0]===view))view='briefing';
+  if(view!=='tour'&&!nav.some(v=>v[0]===view))view='tour';
   state.view=view;
   document.querySelector('.sidebar')?.classList.remove('nav-open');$('#nav-toggle')?.setAttribute('aria-expanded','false');
   syncRoute();
   render();window.scrollTo({top:0,behavior:'instant'});
 }
 function render(){
+  document.body.classList.toggle('tour-mode',state.view==='tour');
   guideInsights.reset();
   document.querySelectorAll('video').forEach(v=>v.pause());
   mapObserver?.disconnect();
   $('#nav').innerHTML=nav.map(([id,ic,label])=>`<a href="#${id}" data-nav="${id}" class="${state.view===id?'active':''}" ${state.view===id?'aria-current="page"':''}>${icon(ic)}${label}</a>`).join('');
-  $('#section-name').textContent=nav.find(v=>v[0]===state.view)?.[2]||'System overview';
-  $('#main').innerHTML=({briefing:briefingView,overview:overview,journeys:journeyView,api:apiView,providers:providerView,data:dataView,modules:moduleView,readiness:readinessView})[state.view]();
+  $('#section-name').textContent=nav.find(v=>v[0]===state.view)?.[2]||'Guided tour';
+  $('#main').innerHTML=({tour:tourUI.render,briefing:briefingView,overview:overview,journeys:journeyView,api:apiView,providers:providerView,data:dataView,modules:moduleView,readiness:readinessView})[state.view]();
   guidedUI.mount();
   localDemoAvailability();
-  document.title=`${nav.find(v=>v[0]===state.view)?.[2]} · Mi-Cast System Atlas`;
+  document.title=`${nav.find(v=>v[0]===state.view)?.[2]||'Guided tour'} · Mi-Cast System Atlas`;
   queueMicrotask(enhanceTables);
   if(state.view==='overview'){
     drawMap();bindPan();
@@ -338,6 +341,20 @@ async function handleAction(action){
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a,[data-node]');if(!t)return;
+  if(t.dataset.tourStep!==undefined){
+    e.preventDefault();const step=Number(t.dataset.tourStep);
+    if(Number.isInteger(step)&&step>=0&&step<tourStops.length){$('#tour-outline')?.close();state.tourStep=step;navigate('tour');$('#tour-title')?.focus({preventScroll:true});}return;
+  }
+  if(t.dataset.tourExplore){e.preventDefault();navigate('briefing');$('#main').focus({preventScroll:true});return;}
+  if(t.dataset.tourReturn){navigate('tour');$('#tour-title')?.focus({preventScroll:true});return;}
+  if(t.dataset.tourOpen){e.preventDefault();Object.assign(state,decodeRoute(t.dataset.tourOpen));navigate(state.view);$('#main').focus({preventScroll:true});return;}
+  if(t.dataset.tourOutline){$('#tour-outline').showModal();$('#tour-outline [aria-current="step"]')?.focus();return;}
+  if(t.dataset.tourCloseOutline){$('#tour-outline').close();return;}
+  if(t.dataset.tourAction){
+    const key={turn:'tourTurn',service:'tourService',evidence:'tourEvidence',gate:'tourGate'}[t.dataset.tourAction];
+    if(key)state[key]++;if(t.dataset.tourAction==='approve')state.tourApproved=true;
+    const scroll=window.scrollY;render();$(`[data-tour-action="${t.dataset.tourAction}"]`)?.focus({preventScroll:true});window.scrollTo({top:scroll,behavior:'instant'});return;
+  }
   if(t.matches('.skip')){e.preventDefault();$('#main').focus({preventScroll:true});$('#main').scrollIntoView({block:'start',behavior:'instant'});return;}
   if(t.dataset.guideChapter!==undefined){const index=Number(t.dataset.guideChapter);if(Number.isInteger(index)&&index>=0&&index<briefingSections.length)setBriefTab(briefingSections[index][0]);}
   if(t.dataset.guideMotion){state.guideMotion=!state.guideMotion;$('.guided-atlas').classList.toggle('motion-on',state.guideMotion);guidedUI.motionChanged();t.setAttribute('aria-pressed',String(state.guideMotion));t.setAttribute('aria-label',state.guideMotion?'Pause diagram animation':'Animate the diagrams');t.innerHTML=icon(state.guideMotion?'wave':'play')+`<span>${state.guideMotion?'Pause motion':'Animate flow'}</span>`;}

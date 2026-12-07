@@ -42,7 +42,9 @@
     "cto-review.css",
     "proposals/voice-request-cap.patch",
     "data/voice-cap-proof.json",
-    ".nojekyll"
+    ".nojekyll",
+    "tour.js",
+    "tour.css"
   ],
   "repositoryFiles": [
     "index.html",
@@ -118,6 +120,10 @@
     "scripts/check-cto-review.mjs",
     "scripts/check-cto-review-ui.mjs",
     ".gitattributes",
-    ".nojekyll"
+    ".nojekyll",
+    "tour.js",
+    "tour.css",
+    "scripts/check-tour.mjs",
+    "scripts/check-tour-ui.mjs"
   ]
 }

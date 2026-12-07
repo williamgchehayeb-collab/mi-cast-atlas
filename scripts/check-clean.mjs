@@ -12,7 +12,7 @@ const tracked=git(['ls-files','-z']).split('\0').filter(Boolean).sort();assert.d
 git(['-c','user.name=Mi-Cast local QA','-c','user.email=qa@example.invalid','-c','commit.gpgsign=false','commit','-m','Local atlas review snapshot']);
 git(['clone','--local','--no-hardlinks',seed,checkout],out);
 assert.equal(path.resolve(git(['remote','get-url','origin'],checkout).trim()),path.resolve(seed));
-const scripts=['check.mjs','check-layout.mjs','check-backend.mjs','check-briefing.mjs','check-handover.mjs','check-guided-insights.mjs','check-cto-review.mjs'];
+const scripts=['check.mjs','check-layout.mjs','check-backend.mjs','check-briefing.mjs','check-handover.mjs','check-guided-insights.mjs','check-cto-review.mjs','check-tour.mjs'];
 const results=[];for(const script of scripts){const output=execFileSync(process.execPath,[`scripts/${script}`],{cwd:checkout,encoding:'utf8',windowsHide:true});results.push({script,result:JSON.parse(output.trim())});}
 assert.equal(git(['status','--porcelain'],checkout).trim(),'');
 const report={ok:true,at:new Date().toISOString(),scope:'New local Git seed and clone; explicit tracked set; no network or private evidence/source dependencies',files:tracked.length,commit:git(['rev-parse','HEAD'],checkout).trim(),checkout,results};

@@ -20,7 +20,9 @@ Run `npm run check` from a fresh checkout without installing packages or supplyi
 
 ## CTO review path
 
-The opening puts the actual product screenshot first on phones and beside the explanation on desktop. Mi-Cast's conversation logic, creator approval and media continuity are visible in the main walkthrough. Compact phone navigation opens with **Explore system**.
+The opening is a quiet, 15-stop guide: one concept, one visual and one short explanation at a time. **Next / Back** move at the reader’s pace; **Choose a stop** opens an optional outline. The experience, browser/server/cloud split, connected services, evidence and pilot brief each have their own stop. Nothing advances automatically.
+
+**Explore freely** opens the complete atlas, including its original five-chapter briefing and all eight technical areas. **Guide** returns to the reader’s last stop. Existing expert deep links still open directly. Guide links such as `#tour?step=7` survive reload and browser history. Optional details start closed, and motion respects reduced-motion settings.
 
 Evidence shows three observed UI-stage intervals from each retained QA run. The method disclosure states the workload, offline speech/local ASR scope, missing hardware identity and one-run sample size. Representative podcast cost, response distributions, concurrency and real-phone baselines stay pending. No new performance or cost claim is inferred from the 780 application checks.
 
@@ -38,7 +40,7 @@ With that opt-in, Product offers **Conversation with sound** and **Finished clip
 
 ## Guided visual walkthrough
 
-The opening view shows one of five chapters at a time. Use **Next / Back** or the numbered chapter strip. Each starts with a short explanation and an interactive visual:
+Within **Explore freely → CTO briefing**, the original five chapters remain available. Use **Next / Back** or the numbered chapter strip. Each starts with an explanation and an interactive visual:
 
 - **The product:** six selectable stages with actual archived application screenshots.
 - **The architecture:** six choices, each with a visual flow and a short tradeoff.

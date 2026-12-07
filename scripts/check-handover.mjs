@@ -15,7 +15,7 @@ for(const s of bundle.screenshots){const b=await fs.readFile(path.join(root,s.pa
 for(const s of bundle.excerpts){assert.equal(digest(s.content),s.sha256);assert.equal(s.sourceSha256,sources.get(s.source).sha256);assert(s.from>0&&s.to>=s.from);}
 assert.equal(bundle.screenshots.length,4);assert.equal(bundle.excerpts.length,4);
 for(const hash of ['#briefing?tab=evidence','#briefing?tab=decisions&decision=routing','#briefing?tab=compute&scenario=local-asr','#briefing?step=4&screen=2','#providers?tab=models','#providers?service=omni','#data?tab=security','#api?contract=voice'])assert.equal(encodeRoute(decodeRoute(hash)),hash);
-assert.equal(decodeRoute('#bad?tab=unknown').view,'briefing');assert.equal(decodeRoute('#api?contract=bad').apiContract,'cohost');
+assert.equal(decodeRoute('#bad?tab=unknown').view,'tour');assert.equal(decodeRoute('#api?contract=bad').apiContract,'cohost');
 const all=manifest.repositoryFiles;assert.equal(new Set(all).size,all.length);assert(manifest.siteFiles.every(f=>all.includes(f)));
 assert(!all.includes('assets/qa-export.mp4'));assert(!manifest.siteFiles.includes('assets/qa-export.mp4'));assert((await read('.gitignore')).includes('/assets/qa-export.mp4'));assert.equal(bundle.rightsReview.publicVideo.hasAudio,false);
 for(const f of all){
