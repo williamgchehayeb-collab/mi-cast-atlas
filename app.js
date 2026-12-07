@@ -40,8 +40,8 @@ const icons={
 };
 const icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.stack}"/></svg>`;
 const nav=[['briefing','window','CTO briefing'],['overview','map','System overview'],['journeys','route','User journeys'],['api','code','API explorer'],['providers','server','Backend & APIs'],['data','shield','Data & security'],['modules','stack','Source inventory'],['readiness','check','Runtime & readiness']];
-const state={tourStep:0,tourTurn:0,tourApproved:false,tourService:0,tourEvidence:0,tourGate:0,guideMotion:!matchMedia('(prefers-reduced-motion: reduce)').matches,guideLane:'device',guideTransfer:0,guideProof:'formats',guideGap:0,guidePhase:'current',apiContract:'cohost',walkthrough:0,view:'tour',briefTab:'product',demoStep:0,decisionId:'browser',computeScenario:'recording',selected:'app',trace:'',journey:'recording',dataTab:'storage',apiQuery:'',apiMethod:'all',moduleQuery:'',category:'all',page:0,configQuery:'',mapMode:'workflow',componentGroup:'all',backendTab:'map',serviceId:'',backendQuery:'',backendGroup:'all',domainQuery:'',panel:false,zoom:1,pan:{x:0,y:0}};
-let reviewBundle,atlasValidation,inventory,toastTimer,mapObserver,backendAudit={hosts:[],modelDefaults:[]},publicStatus={results:[]},briefEvidence;
+const state={systemFlow:'all',systemNode:'',systemComponents:false,demoPassage:0,demoTrace:0,demoFormat:'landscape',demoBrowserMode:'preview',demoArtifact:'source',tourStep:0,tourTurn:0,tourApproved:false,tourService:0,tourEvidence:0,tourGate:0,guideMotion:!matchMedia('(prefers-reduced-motion: reduce)').matches,guideLane:'device',guideTransfer:0,guideProof:'formats',guideGap:0,guidePhase:'current',apiContract:'cohost',walkthrough:0,view:'tour',briefTab:'product',demoStep:0,decisionId:'browser',computeScenario:'recording',selected:'app',trace:'',journey:'recording',dataTab:'storage',apiQuery:'',apiMethod:'all',moduleQuery:'',category:'all',page:0,configQuery:'',mapMode:'workflow',componentGroup:'all',backendTab:'map',serviceId:'',backendQuery:'',backendGroup:'all',domainQuery:'',panel:false,zoom:1,pan:{x:0,y:0}};
+let productDemo,reviewBundle,atlasValidation,inventory,toastTimer,mapObserver,backendAudit={hosts:[],modelDefaults:[]},publicStatus={results:[]},briefEvidence;
 let localReview={enabled:false};
 function localDemoAvailability(){document.querySelectorAll('[data-local-demo]').forEach(b=>{b.disabled=!localReview.enabled;b.hidden=!localReview.enabled;});document.querySelectorAll('[data-public-demo]').forEach(b=>b.hidden=!!localReview.enabled);document.querySelectorAll('[data-local-demo-status]').forEach(s=>s.textContent=localReview.enabled?'Local listening enabled · excluded from the shareable package':'Recorded QA clip · silent shareable copy. Local listening stays private.');}
 const nById=new Map(nodes.map(n=>[n.id,n]));
@@ -50,7 +50,7 @@ const badge=(text,type='')=>`<span class="badge ${type}">${esc(text)}</span>`;
 const handoverUI=createHandoverUI({esc,badge,sourceLinks,icon,review:()=>reviewBundle,evidence:()=>briefEvidence,status:()=>atlasValidation,contractId:()=>state.apiContract,screenIndex:()=>state.walkthrough});
 const guideInsights=createGuideInsights({esc,icon});
 const guidedUI=createGuidedUI({state,esc,icon,badge,evidence:()=>briefEvidence,review:()=>reviewBundle,legacy:briefingContent,serviceChip,insights:guideInsights.markup});
-const tourUI=createTourUI({state,esc,icon,review:()=>reviewBundle,evidence:()=>briefEvidence});
+const tourUI=createTourUI({state,esc,icon,review:()=>reviewBundle,evidence:()=>briefEvidence,data:()=>productDemo});
 function syncRoute(){const hash=encodeRoute(state);if(location.hash!==hash)history.pushState(null,'',hash);}
 function enhanceTables(){document.querySelectorAll('.table-wrap').forEach(el=>{const table=el.querySelector('table');const scrollable=!!table&&Math.max(table.scrollWidth,table.getBoundingClientRect().width)>el.clientWidth+1;el.dataset.scrollable=String(scrollable);if(scrollable){el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label','Scrollable table; swipe or use arrow keys to see all columns');}else{el.removeAttribute('tabindex');el.removeAttribute('role');el.removeAttribute('aria-label');}});}
 function heading(kicker,title,description,tag='SOURCE-BACKED'){
@@ -73,6 +73,7 @@ function render(){
   $('#section-name').textContent=nav.find(v=>v[0]===state.view)?.[2]||'Guided tour';
   $('#main').innerHTML=({tour:tourUI.render,briefing:briefingView,overview:overview,journeys:journeyView,api:apiView,providers:providerView,data:dataView,modules:moduleView,readiness:readinessView})[state.view]();
   guidedUI.mount();
+  tourUI.mount();
   localDemoAvailability();
   document.title=`${nav.find(v=>v[0]===state.view)?.[2]||'Guided tour'} · Mi-Cast System Atlas`;
   queueMicrotask(enhanceTables);
@@ -341,6 +342,18 @@ async function handleAction(action){
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a,[data-node]');if(!t)return;
+  if(t.dataset.tourSystem||t.dataset.demoMap){state.tourStep=tourStops.findIndex(s=>s.id==='system');state.systemFlow=t.dataset.demoMap||'all';state.systemNode='';navigate('tour');$('#tour-title')?.focus({preventScroll:true});return;}
+  if(t.dataset.systemFlow||t.dataset.systemNode||t.dataset.systemClear||t.dataset.systemComponents){
+    const x=$('.system-map-scroll')?.scrollLeft||0,y=scrollY,focus=t.dataset.systemFlow?`[data-system-flow="${t.dataset.systemFlow}"]`:t.dataset.systemNode?`[data-system-node="${t.dataset.systemNode}"]`:'[data-system-components]';
+    if(t.dataset.systemFlow){state.systemFlow=t.dataset.systemFlow;state.systemNode='';}if(t.dataset.systemNode)state.systemNode=t.dataset.systemNode;if(t.dataset.systemClear)state.systemNode='';if(t.dataset.systemComponents)state.systemComponents=!state.systemComponents;
+    render();if($('.system-map-scroll'))$('.system-map-scroll').scrollLeft=x;$(focus)?.focus({preventScroll:true});window.scrollTo({top:y,behavior:'instant'});if(t.dataset.systemNode){const detail=$('.system-explanation');detail?.setAttribute('tabindex','-1');detail?.focus({preventScroll:true});detail?.scrollIntoView({block:'nearest',behavior:'instant'});}return;
+  }
+  if(t.dataset.demoNextPassage||t.dataset.demoNextTrace||t.dataset.demoFormat||t.dataset.demoBrowser||t.dataset.demoArtifact){
+    const y=scrollY;if(t.dataset.demoNextPassage)state.demoPassage++;if(t.dataset.demoNextTrace)state.demoTrace++;
+    if(t.dataset.demoFormat){state.demoExportTime=$('#tour-clip')?.currentTime||0;state.demoFormat=t.dataset.demoFormat;}if(t.dataset.demoBrowser)state.demoBrowserMode=t.dataset.demoBrowser;if(t.dataset.demoArtifact)state.demoArtifact=t.dataset.demoArtifact;
+    const selector=t.dataset.demoNextPassage?'[data-demo-next-passage]':t.dataset.demoNextTrace?'[data-demo-next-trace]':t.dataset.demoFormat?`[data-demo-format="${t.dataset.demoFormat}"]`:t.dataset.demoBrowser?`[data-demo-browser="${t.dataset.demoBrowser}"]`:`[data-demo-artifact="${t.dataset.demoArtifact}"]`;
+    render();$(selector)?.focus({preventScroll:true});window.scrollTo({top:y,behavior:'instant'});return;
+  }
   if(t.dataset.tourStep!==undefined){
     e.preventDefault();const step=Number(t.dataset.tourStep);
     if(Number.isInteger(step)&&step>=0&&step<tourStops.length){$('#tour-outline')?.close();state.tourStep=step;navigate('tour');$('#tour-title')?.focus({preventScroll:true});}return;
@@ -432,6 +445,7 @@ $('#search-open').addEventListener('click',openSearch);$('#search-close').addEve
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSearch();}});
 $('#download').addEventListener('click',downloadSnapshot);
 for(const type of ['cancel','close'])document.addEventListener(type,e=>{if(e.target.id==='guide-media-dialog')$('#guide-qa-video')?.pause();if(e.target.id==='local-demo-dialog')$('#local-demo-video')?.pause();},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause());});
 matchMedia('(max-width:760px)').addEventListener('change',()=>{if(state.view==='overview')drawMap();});
 window.addEventListener('popstate',()=>{Object.assign(state,decodeRoute(location.hash));render();});
 window.addEventListener('hashchange',()=>{Object.assign(state,decodeRoute(location.hash));render();});
@@ -439,11 +453,12 @@ window.addEventListener('resize',()=>queueMicrotask(enhanceTables));
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
 try{
-  const responses=await Promise.all([fetch('./data/inventory.json'),fetch('./data/backend-audit.json'),fetch('./data/public-status.json'),fetch('./data/briefing-evidence.json'),fetch('./data/review-bundle.json'),fetch('./data/atlas-validation.json')]);
+  const responses=await Promise.all([fetch('./data/inventory.json'),fetch('./data/backend-audit.json'),fetch('./data/public-status.json'),fetch('./data/briefing-evidence.json'),fetch('./data/review-bundle.json'),fetch('./data/atlas-validation.json'),fetch('./data/product-demo.json')]);
   if(!responses[0].ok)throw Error('Inventory unavailable');inventory=await responses[0].json();
   if(responses[1].ok)backendAudit=await responses[1].json();if(responses[2].ok)publicStatus=await responses[2].json();
   if(!responses[3].ok)throw Error('Briefing evidence unavailable');briefEvidence=await responses[3].json();
   if(!responses[4].ok||!responses[5].ok)throw Error('Review data unavailable');reviewBundle=await responses[4].json();atlasValidation=await responses[5].json();
+  if(!responses[6].ok)throw Error('Product demo unavailable');productDemo=await responses[6].json();
   if(['127.0.0.1','localhost'].includes(location.hostname)){try{const r=await fetch('/_local-review/status');if(r.ok)localReview=await r.json();}catch{}}
   $('#search-open').disabled=false;$('#download').disabled=false;
   $('#sidebar-revision').textContent=`${inventory.meta.revision.slice(0,7)} · ${meta.date}`;

@@ -4,7 +4,15 @@ An interactive architecture atlas for technical review, separate from the deploy
 
 **Hosted review:** https://williamgchehayeb-collab.github.io/mi-cast-atlas/
 
-The site is hosted by GitHub Pages and stays available while the author’s PC is off. Its QA video is the approved silent copy; local listening files are not uploaded.
+The site is hosted by GitHub Pages and stays available while the author’s PC is off. The opening now plays the actual Mi-Cast arrival animation. A real, publicly listed CC BY 3.0 podcast excerpt replaces the synthetic product placeholders, with source credit and demonstration scope beside the players. The historical QA video stays silent; private local listening files are not uploaded.
+
+## Real product demonstration and connected backend map
+
+The guide follows a two-minute excerpt of **N1 Fitness Podcast 131 · Becoming a Critical Thinker**, by Marcus Sidhu – N1Fitness. It shows the raw input, local automatic transcript, candidate-review screen, approved cut, Mi-Cast editor playback and both native 1080p exports with the original conversation. It processed an excerpt, not the entire 62-minute episode. See [asset provenance](ASSET-PROVENANCE.md) for attribution, changes and the source page’s pending license-review flag.
+
+The recorded test used the current public frontend with all account/data API requests redirected to a disposable local backend. Cached faster-whisper small.en handled transcription. Across the two evaluation passes, 15 model requests were verified zero-price with a zero-price provider cap; no production cloud writes or paid speech/generation calls occurred. Both native outputs preserve the original conversation; audio correlation with the source passage is approximately 0.99994. The input file’s SHA-256 stayed unchanged. This is a captured functional demonstration, not a production latency, speaker-identification or cloud-isolation benchmark.
+
+**Backend map** is visible in the guide header and has its own stop. Nine connected groups contain all 20 indexed components. Select Upload, Transcribe, Find clips, Edit, Export or Recover to highlight the handoffs; click a group for its role, scope and source links. Reveal all component names when needed. The 13 logical handoffs emphasize the end-to-end route; the original full component map retains all 27 indexed connections. The browser, server and storage stops show recorded UI, sanitized request responses and file fingerprints rather than icon placeholders. No replay control calls a provider.
 
 ## Open locally
 
@@ -20,9 +28,9 @@ Run `npm run check` from a fresh checkout without installing packages or supplyi
 
 ## CTO review path
 
-The opening is a quiet, 15-stop guide: one concept, one visual and one short explanation at a time. **Next / Back** move at the reader’s pace; **Choose a stop** opens an optional outline. The experience, browser/server/cloud split, connected services, evidence and pilot brief each have their own stop. Nothing advances automatically.
+The opening is a quiet, 16-stop guide: one concept, one visual and one short explanation at a time. **Next / Back** move at the reader’s pace; **Choose a stop** opens an optional outline. The experience, browser/server/cloud split, connected services, evidence and pilot brief each have their own stop. Nothing advances automatically.
 
-**Explore freely** opens the complete atlas, including its original five-chapter briefing and all eight technical areas. **Guide** returns to the reader’s last stop. Existing expert deep links still open directly. Guide links such as `#tour?step=7` survive reload and browser history. Optional details start closed, and motion respects reduced-motion settings.
+**Explore freely** opens the complete atlas, including its original five-chapter briefing and all eight technical areas. **Guide** returns to the reader’s last stop. Existing expert deep links still open directly. Guide links such as `#tour?stop=server` survive reload and browser history. Optional details start closed, and motion respects reduced-motion settings.
 
 Evidence shows three observed UI-stage intervals from each retained QA run. The method disclosure states the workload, offline speech/local ASR scope, missing hardware identity and one-run sample size. Representative podcast cost, response distributions, concurrency and real-phone baselines stay pending. No new performance or cost claim is inferred from the 780 application checks.
 

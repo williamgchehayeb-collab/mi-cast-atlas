@@ -1,0 +1,43 @@
+.tour-stage:has(.real-product-demo){background:#fff;display:block;min-height:0}
+.tour-stage>.real-product-demo{padding:0!important;text-align:left!important}
+.real-demo-player{margin:0;width:100%;background:#10234b}
+.real-demo-player video{display:block;width:100%;height:auto;max-height:490px;aspect-ratio:16/9;object-fit:contain;background:#10234b}
+.real-demo-player.is-portrait video{aspect-ratio:9/16;max-height:560px;background:#10234b}
+.real-demo-player figcaption{padding:12px 18px!important;color:#294363!important;font-size:12px!important;background:#fff;text-align:left!important;border-bottom:1px solid #e3eaf5;line-height:1.6!important}
+.real-demo-player figcaption span{display:block;font-size:10px;color:#647797;margin-top:3px}
+.demo-quiet-note{font-size:12px!important;line-height:1.7!important;margin:13px 20px!important;color:#536783!important;max-width:none!important}
+.demo-credit{margin:0 20px;border-top:1px solid #dce5f4;text-align:left}
+.demo-credit summary{padding:13px 0;font-size:12px;line-height:1.7;cursor:pointer;min-height:44px;color:#536783}
+.tour-stage .demo-credit p{font-size:12px!important;line-height:1.8!important;margin:0 0 15px!important;max-width:none!important;color:#536783!important}
+.demo-credit a{color:#3156af;text-decoration:underline;text-underline-offset:3px}
+.demo-transcript,.demo-approval,.demo-request,.demo-artifact{padding:24px}
+.demo-eyebrow{display:block;font-size:10px;line-height:1.7;letter-spacing:1px;font-weight:650;color:#4266bf}
+.tour-stage .demo-transcript p{font-size:17px!important;color:#1b365a!important;line-height:1.7!important;margin:14px 0 20px!important;max-width:none!important}
+.demo-passage-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-passage-controls>span{font-size:11px;color:#647797}
+.demo-passage-controls button,.demo-approval button,.demo-request>button{font-size:12px!important;min-height:44px!important}
+.demo-actual-screen{margin:0;background:#f1f5fb}
+.demo-actual-screen img{width:100%;height:auto;display:block;max-height:400px;object-fit:contain}
+.demo-actual-screen figcaption{font-size:11px!important}
+.tour-stage .demo-approval h2,.tour-stage .demo-request h2{font-size:25px;margin:14px 0 20px;text-align:left}
+.demo-approval .demo-quiet-note{margin:12px 0 0!important}
+.demo-full-screen{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:15px}
+.demo-format-picker{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px}
+.demo-format-picker button{font-size:11px!important;padding:9px 12px!important;min-height:42px!important;border-radius:9px!important}
+.demo-format-picker button[aria-pressed=true]{background:#edf3ff!important;border-color:#94adf1!important;color:#244a9b!important}
+.demo-result-note{font-size:12px!important;color:#276642!important;line-height:1.6!important;margin:14px 20px!important;max-width:none!important}
+.tour-stage button.demo-map-button{margin:5px 20px 16px;font-size:12px!important;background:#f1f5ff!important;min-height:44px!important;border-radius:10px!important;max-width:calc(100% - 40px);text-align:left}
+.demo-request .demo-map-button{margin:12px 0 0!important;display:flex!important;max-width:100%!important}
+.demo-request{min-height:360px}
+.demo-http{display:flex;align-items:center;gap:12px;background:#10234b;border-radius:12px;padding:20px;margin:20px 0;color:#e3ecff;min-width:0}
+.demo-http b{font-size:12px;color:#a8e4c4}.demo-http code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;min-width:0}.demo-http>span{font-size:12px;font-weight:650;color:#a8e4c4;margin-left:auto}
+.tour-stage .demo-request>p{font-size:16px!important;margin:14px 0!important;text-align:left;line-height:1.7!important;max-width:none!important}
+.demo-request-meta{font-size:12px;color:#536783;margin:20px 0;line-height:1.7}
+.demo-request-meta small{display:block;font-size:10px;color:#647797}
+.demo-artifact .demo-format-picker{padding:18px 0}
+.demo-artifact-poster{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:230px;border-radius:10px;background:#edf3ff}
+.demo-artifact-poster.is-portrait{aspect-ratio:9/16;max-height:250px;object-fit:contain}
+.demo-artifact dl{margin:20px 0 10px}.demo-artifact dl>div{display:grid;grid-template-columns:65px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #e3eaf5;font-size:12px;line-height:1.7}.demo-artifact dt{color:#647797}.demo-artifact dd{margin:0;min-width:0;overflow-wrap:anywhere}.demo-hash{font:10px/1.8 Consolas,monospace;color:#425b79}
+.demo-artifact .demo-quiet-note{margin:14px 0!important}.demo-artifact .demo-map-button{margin:4px 0 0!important;max-width:100%!important}
+.tour-header-actions{display:flex;align-items:center;gap:20px}.tour-shell button.tour-map-shortcut{border:0;background:transparent;color:#365fbc;padding:10px 0;font-size:13px;display:flex;align-items:center;gap:6px}.tour-map-phone-label{display:none}
+@media(max-width:760px){.real-demo-player video{max-height:330px}.real-demo-player.is-portrait video{max-height:450px}.real-demo-player figcaption{font-size:11px!important;padding:10px 14px!important}.demo-credit{margin:0 15px}.demo-credit summary{font-size:11px}.demo-transcript,.demo-approval,.demo-request,.demo-artifact{padding:20px 17px}.tour-stage .demo-transcript p{font-size:15px!important}.demo-eyebrow{font-size:9px}.demo-passage-controls>span{font-size:10px}.tour-stage .demo-approval h2,.tour-stage .demo-request h2{font-size:23px}.demo-format-picker{padding:12px 14px;gap:5px}.demo-format-picker button{font-size:10px!important;min-height:42px!important;padding:8px 10px!important}.demo-http{gap:9px;padding:16px 13px}.demo-http code{font-size:12px}.demo-http b,.demo-http>span{font-size:10px}.tour-stage .demo-request>p{font-size:15px!important}.demo-artifact dl>div{font-size:11px;grid-template-columns:53px minmax(0,1fr)}.tour-header-actions{gap:13px}.tour-map-desktop-label{display:none}.tour-map-phone-label{display:inline}.tour-shell button.tour-map-shortcut{font-size:12px}.tour-shell .tour-text-button{padding-left:0}.tour-header-actions svg{width:14px;height:14px}.tour-header{gap:10px}}

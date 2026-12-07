@@ -4,6 +4,8 @@ Current authorization: on 7 December 2026 the user requested publishing the revi
 
 `publication.json` explicitly lists the website assets and the separate repository files. `npm run check` validates the list, references, receipt structure and credential patterns. `npm run check:clean` uses only the listed repository files in a new local Git checkout. The site server exposes only the site list. Work notes, artifacts, private QA inputs and application/runtime data are excluded.
 
+The subsequent product-demo update adds a publicly listed CC BY podcast excerpt, its actual Mi-Cast outputs with original conversation, source attribution and captured product intro/editor visuals. This does not authorize publishing any customer recording, private listening fixture, QA authentication helper or local runtime. All real-podcast replay controls read bundled evidence; they do not call production APIs or providers. The cloud path is source-backed architecture, distinguished from the test’s disposable local persistence.
+
 ## Publication controls
 
 - Confirm the chosen evaluation/reuse statement with the owner; public visibility does not itself grant an open-source licence.
