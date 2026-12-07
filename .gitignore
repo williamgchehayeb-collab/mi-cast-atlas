@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+artifacts/
+/assets/qa-export.mp4
+WORK.md
+.env*
+!.env.example

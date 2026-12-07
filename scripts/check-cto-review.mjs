@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pilotGates,operatingProofMarkup,pilotMarkup} from '../cto-review.js';
+const root=path.resolve(import.meta.dirname,'..'),read=f=>fs.readFile(path.join(root,f));
+const receipt=JSON.parse(await read('data/voice-cap-proof.json')),inventory=JSON.parse(await read('data/inventory.json')),evidence=JSON.parse(await read('data/briefing-evidence.json')),manifest=JSON.parse(await read('publication.json'));
+assert.equal(pilotGates.length,4);for(const g of pilotGates)assert(g.id&&g.owner&&g.test&&g.pass&&g.status);
+assert.equal(receipt.ok,true);assert.equal(receipt.checks.length,12);assert.equal(receipt.requestBodyLimitBytes,8192);assert.equal(receipt.providerCalls,0);assert.equal(receipt.deployed,false);assert.equal(receipt.appliedToIndexedApplication,false);
+assert.equal(createHash('sha256').update(await read('proposals/voice-request-cap.patch')).digest('hex'),receipt.patchSha256);
+assert.equal(inventory.modules.find(m=>m.path===receipt.sourcePath).sha256,receipt.sourceFileSha256);
+const markup=operatingProofMarkup(evidence,s=>s);for(const run of evidence.observations)for(const id of ['recording-to-final-transcript','approval-to-edit','preview-to-downloads'])assert(markup.includes(run.intervals.find(i=>i.id===id).seconds.toFixed(3)));
+assert(markup.includes('Hardware was not recorded'));assert(markup.includes('pending'));assert(pilotMarkup().includes('No Dell affiliation'));
+for(const f of ['cto-review.js','cto-review.css','proposals/voice-request-cap.patch','data/voice-cap-proof.json'])assert(manifest.siteFiles.includes(f)&&manifest.repositoryFiles.includes(f));
+assert(!manifest.siteFiles.some(f=>/local-journey|desktop-original|qa-export\.mp4/.test(f)));
+console.log(JSON.stringify({ok:true,pilotGates:4,voicePatchFixtureChecks:12,measuredValues:'match retained timestamps',audio:'excluded from shareable manifest',deployment:false}));

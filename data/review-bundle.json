@@ -1,0 +1,4825 @@
+{
+  "assembledDate": "2026-12-07",
+  "receipt": {
+    "kind": "Retained application results, separate from current atlas checks",
+    "sourceRevision": "890ecdd6685dd619e279ef0ae2a58082af2333de",
+    "date": "2026-12-06",
+    "commands": [
+      "npm test (node tests/run.cjs)",
+      "npm run build (screen/bridge/Next build, trace sanitization and privacy audit)"
+    ],
+    "result": {
+      "tests": 780,
+      "passed": 780,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fixture": "Application regressions use controlled fixtures/mocks. Separate browser journeys use synthetic camera/fictional narration, local ASR/offline Zira and verified zero-price model calls. No fresh paid-provider validation is implied.",
+    "groups": [
+      {
+        "category": "Recording & conversation",
+        "count": 223
+      },
+      {
+        "category": "Other application checks",
+        "count": 217
+      },
+      {
+        "category": "Media, identity & recovery",
+        "count": 201
+      },
+      {
+        "category": "Clips, visuals & delivery",
+        "count": 139
+      }
+    ],
+    "grouping": "Display categories inferred from test titles; not code coverage or exhaustive feature certification.",
+    "logProvenance": {
+      "file": "tests-final.log",
+      "sha256": "b5722d5b42aaddaa19a32cce3b2267c376797346183a9df1ab730127a8dfe342",
+      "bytes": 177312
+    },
+    "reproduction": "The atlas contains this sanitized receipt and selected excerpts. Re-running these application tests requires the corresponding Mi-Cast source/dependencies and fixtures; it is not performed by the atlas check command.",
+    "cases": [
+      {
+        "id": "APP-001",
+        "title": "co-host memory rejects reworded requests for the same answer across prepared and follow-up questions",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-002",
+        "title": "related topics can still develop a distinct consequence, evidence, comparison or concrete example",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-003",
+        "title": "voice loudness follows quiet and loud active speech without learning silence or clipping a question",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-004",
+        "title": "missing original can be restored to its existing identity, verified online, without modifying transcript or clips",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-005",
+        "title": "wrong, unreadable, oversized and non-video recovery selections cannot be attached",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-006",
+        "title": "recovery never replaces an already present cloud or device original",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-007",
+        "title": "a delayed recovery cannot continue across an account/source change or after cancellation",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-008",
+        "title": "failed or concurrently claimed cloud recovery never presents a verified save",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-009",
+        "title": "failed recording recovery preserves the marker until the saved take has a library episode",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-010",
+        "title": "unreadable chunks retain a retry route instead of deleting the recording note",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-011",
+        "title": "recovery stays locked through library save and clears only its own marker afterward",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-012",
+        "title": "delayed recovery cannot attach another account or erase its recording note",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-013",
+        "title": "retrying an already attached recovery opens that episode without creating or editing clips",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-014",
+        "title": "a long answer stays one live block across ASR sentences, updates and service notes without changing source chunks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-015",
+        "title": "spoken and text co-host questions start a new answer block; late earlier chunks stay before the question",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-016",
+        "title": "one hundred sentences remain readable as one turn and hidden unrevealed question words are excluded",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-017",
+        "title": "new and legacy co-host selections resolve to the single tested voice without a voice library",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-018",
+        "title": "the actual voice endpoint normalizes retired choices to the same voice and shares its replay cache",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-019",
+        "title": "sentences and long pauses stay in one speaker turn without changing source chunks or native words",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-020",
+        "title": "speaker ids keep A-B-A as three turns, even with the same display name",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-021",
+        "title": "a spoken co-host question ends the host turn and consecutive answer chunks join again",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-022",
+        "title": "a text-only AI question splits a host chunk at native word times and is labelled honestly",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-023",
+        "title": "skipped, pending and out-of-clip questions do not create phantom turns",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-024",
+        "title": "a saved asked question is a boundary even when its audio transcript is missing; no invented audio",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-025",
+        "title": "clip cropping still excludes outside words before grouping, including at the end boundary",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-026",
+        "title": "a question boundary does not drop a native zero-length final word or rename the co-host as the host",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-027",
+        "title": "an anonymous preview request cannot start a recording worker",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-028",
+        "title": "playback cache identity is tied to exact original content and rejects invalid checksums",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-029",
+        "title": "indexing a fragmented camera recording adds a front seek index without changing audio packets or overwriting its source",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-030",
+        "title": "playback uses the exact owned indexed derivative while source reads keep the original and stale derivatives are ignored",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-031",
+        "title": "home cards reconnect a failed initial source lookup instead of permanently caching empty previews",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-032",
+        "title": "a decoder interruption retries only missing pictures and shows successful frames progressively",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-033",
+        "title": "persistent failure stops loading, offers retry, and does not trigger an automatic render loop",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-034",
+        "title": "an account change or leaving Home cannot publish late preview frames",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-035",
+        "title": "private cached posters show without reading or decoding the large source recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-036",
+        "title": "Home loads the clip-linked saved thumbnail API instead of re-decoding its recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-037",
+        "title": "missing cache frames retain existing pictures and generate only missing source times",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-038",
+        "title": "cache paths are private source-hash derivatives and cannot overwrite originals or cross owners",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-039",
+        "title": "each Home preview reports completed preparation stages and keeps other cards loading until their own frame arrives",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-040",
+        "title": "Recent episodes uses its small private thumbnail without reading the recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-041",
+        "title": "Recent episodes captures the correct original and caches a missing thumbnail",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-042",
+        "title": "Recent episodes distinguishes disconnected originals from temporary errors and retries on reconnect",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-043",
+        "title": "Recent episodes deduplicates pending work and never shows another owner’s late thumbnail",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-044",
+        "title": "Recent episodes renders an accessible real thumbnail or an honest recovery status",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-045",
+        "title": "thumbnail attachment contains only the exact clip identity and private image reference",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-046",
+        "title": "late thumbnail work cannot attach to a trimmed, reordered, reselected, replaced or deleted clip",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-047",
+        "title": "invalid image paths, source identities and frame clocks cannot become clip thumbnail records",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-048",
+        "title": "duplicate frame clocks still create a reference for each distinct clip, without changing its edits",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-049",
+        "title": "episode covers use their own reference and stale account/source work is ignored",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-050",
+        "title": "Library episode covers use saved images and do not decode every clip in the recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-051",
+        "title": "Library captures only cache misses, shows frames progressively, and saves the clip reference",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-052",
+        "title": "a late Library response cannot expose frames after an account switch",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-053",
+        "title": "Library progress follows cache, source and decoded-frame stages, then ends without changing the clip",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-054",
+        "title": "an interrupted Library visit reclaims abandoned pending thumbnails and a failed read stops its loading bar",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-055",
+        "title": "clean clips keeps the measured composition and captions but never inherits illustrations or a visual-plan cache",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-056",
+        "title": "specific spoken tasks replace repeated computer decoration without asserting an outcome",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-057",
+        "title": "landscape camera grows between icons while vertical context stays uncropped and all panels remain bounded",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-058",
+        "title": "portrait crops protect measured subjects, and missing/cut evidence never carries a head crop into other footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-059",
+        "title": "object focus only isolates complete high-contrast subjects and rejects flat or edge-truncated scenes",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-060",
+        "title": "picture-supported icon suppression needs two matching pictures and survives final plan rebuilding",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-061",
+        "title": "caption partitions preserve words and native times without a lone final word",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-062",
+        "title": "connected explanatory stages hold the presenter in place across a visual handoff",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-063",
+        "title": "transparent illustrations retain full-size camera framing and stay clear of faces and captions",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-064",
+        "title": "transparent artwork moves to a clear side, reserves two caption rows and yields to a crowded camera",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-065",
+        "title": "streamed loudness gives equivalent levels across input gains and packet boundaries",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-066",
+        "title": "lookahead peak protection retains stereo timing and bounds transients across a packet boundary",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-067",
+        "title": "cloud release checks are public while source preparation still requires verified sign-in",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-068",
+        "title": "large video audio preparation reads a local source without loading or modifying its camera file",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-069",
+        "title": "quota failures retain stage and retry time without exposing credentials",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-070",
+        "title": "saved search quota stops early and retains its retry time",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-071",
+        "title": "free routes cannot fall back to paid models and updating is deferred through all active editing routes",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-072",
+        "title": "version checks ignore hidden tabs, announce a new release once and never reload automatically",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-073",
+        "title": "unknown speaker colors cannot turn body captions navy over the video",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-074",
+        "title": "soft caption backgrounds keep legacy defaults, validate controls and can be completely disabled",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-075",
+        "title": "the preview and export caption compositor honors soft background color, strength and softness in both formats",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-076",
+        "title": "custom caption text and background colors are painted by the actual compositor",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-077",
+        "title": "highlight foreground stays legible and invalid color input is discarded",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-078",
+        "title": "caption color changes invalidate a previously rendered visual review",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-079",
+        "title": "chosen highlight text overrides automatic ink in rendered captions and invalidates old previews",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-080",
+        "title": "profile previews paint distinct clean, highlight, speaker and card treatments with the clip compositor",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-081",
+        "title": "preview visibility uses bindings supported by the DC template runtime",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-082",
+        "title": "shared preview progress stays below completion while pending, fits tiny covers and replaces failed progress with a message",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-083",
+        "title": "inline edited preview stays loading until its chosen frame is painted and rejects stale preparation callbacks",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-084",
+        "title": "upload timing uses measured stage throughput, never video length or a fabricated whole-job countdown",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-085",
+        "title": "upload checks the actual file size, keeps the source preview, and waits for metadata before starting",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-086",
+        "title": "the source picker repeatedly accepts exactly 100 MB and rejects larger files while cloud backup stays at 50 MB",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-087",
+        "title": "the Pro picker accepts exactly 2 GB, rejects one byte over, and keeps the configured limit after selection",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-088",
+        "title": "upload transcribes only, keeps the source, prevents duplicate starts and opens full-episode review",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-089",
+        "title": "an empty completed search is reviewable and a failed save returns a visible error",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-090",
+        "title": "unmounted upload screens ignore delayed completion and cannot navigate another session",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-091",
+        "title": "upload style confirmation returns to review without silently starting work",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-092",
+        "title": "editing opens on Automatic with paused playback and separates each tool section",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-093",
+        "title": "clip transcript excludes words outside the chosen range, seeks in clip time and never edits the episode",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-094",
+        "title": "clip transcript reflects saved corrections and applied trims, with a truthful empty state",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-095",
+        "title": "clip transcript uses saved AI questions as turn boundaries and retains corrected speaker names",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-096",
+        "title": "each independent style stays a draft until applied, then the chosen style reaches the engine",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-097",
+        "title": "trim keeps unmodified native timing, invalidates the old plan in one save and supports undo",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-098",
+        "title": "invalid trim drafts do not change the source range and cannot silently export",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-099",
+        "title": "caption corrections save to the timed transcript and cannot cross accounts or overwrite another correction",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-100",
+        "title": "preview scrubbing and clip position use the actual range and chosen clip index",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-101",
+        "title": "opening playback does not fetch a whole podcast for an unused waveform or a hidden timeline",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-102",
+        "title": "same-source clip switches reuse playback but refresh after errors, expiry or an account change",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-103",
+        "title": "preview progress tracks buffering at the clip, waits for the edited frame and leaves saved data untouched",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-104",
+        "title": "preview errors replace progress, retry resets it, and old clip callbacks cannot complete a new preview",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-105",
+        "title": "timeline decoding is cancellable and late results cannot replace another clip or hidden panel",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-106",
+        "title": "export starts with the preview format and keeps at least one output selected",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-107",
+        "title": "caption colors persist with the clip and warn about unreadable chosen backgrounds",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-108",
+        "title": "editor highlight text has its own color and survives save without changing the highlight background",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-109",
+        "title": "fresh abstract-edit jobs accept the new evidence revision and keep ordering checks",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-110",
+        "title": "abstract interview advice becomes two distinct grounded diagrams with camera returns",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-111",
+        "title": "legacy analyses derive a literal question checklist without an invented topic template",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-112",
+        "title": "negations, malformed references and unsupported relationships cannot authorize graphics",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-113",
+        "title": "diagrams do not combine speakers, overwrite existing footage or leak into the final camera hold",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-114",
+        "title": "zero visual preference keeps the source; added diagrams are counted as graphics in each format",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-115",
+        "title": "quoted ideas resolve only to unique verbatim evidence and labels",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-116",
+        "title": "a different abstract process and a qualified contrast retain their exact meaning",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-117",
+        "title": "natural ASR restarts do not erase grounded evidence or alter source speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-118",
+        "title": "conditional alternatives are supported and incomplete fragments are rejected",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-119",
+        "title": "named alternatives can be concise nouns without admitting pronouns or losing reading time",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-120",
+        "title": "AI label repair restores the actual negation and rejects invented wording",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-121",
+        "title": "graphics can settle just after an approved cutaway instead of erasing its useful context",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-122",
+        "title": "examples of values stay an unordered set, while a stated choice remains a decision",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-123",
+        "title": "argument timing comes from unique source quotes, including natural ASR restarts",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-124",
+        "title": "missing, failed or duplicate independent checks cannot approve proposed visual copy",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-125",
+        "title": "an argument progresses through distinct relationships and keeps only one contextual view per source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-126",
+        "title": "unchecked or stale arguments and moving-camera recordings keep the existing editing path",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-127",
+        "title": "native clause units cover every source word before artwork is proposed",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-128",
+        "title": "a recurring entity is carried into its next relationship and summaries have reading time before a cutaway",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-129",
+        "title": "verified context sits at a thought boundary without replaying a graphic or changing the source window",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-130",
+        "title": "an ordinary signed-in browser cannot claim GPU work or report a completed background",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-131",
+        "title": "malformed worker identities are rejected before storage or model work",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-132",
+        "title": "public background progress never includes private source addresses or the worker identity",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-133",
+        "title": "background requests are bounded, pinned to matting and cannot supply files, models or external URLs",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-134",
+        "title": "background replacement only touches verified camera windows and retains a short live reaction",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-135",
+        "title": "retired background routes require sign-in, block new jobs and retain protected old output access",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-136",
+        "title": "editing cancels an old background preview and clears the retired preference without crossing accounts",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-137",
+        "title": "old project background settings cannot trigger export processing or client network requests",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-138",
+        "title": "local exports require a local development server and an authenticated session",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-139",
+        "title": "the local save preserves exact bytes, isolates accounts and rejects unsafe or incomplete files",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-140",
+        "title": "the client cannot report a save when the returned checksum differs from its rendered bytes",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-141",
+        "title": "Style 2 turns verified ideas into distinct short illustrations and reserves the final hold",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-142",
+        "title": "illustrations require exact local support and cannot invert or invent the transcript's subject",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-143",
+        "title": "literal mechanisms survive a sparse model response without illustrating negated claims",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-144",
+        "title": "a repeated opening claim gets its own literal visual evidence and source returns cannot flash briefly",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-145",
+        "title": "source details preserve the union of the moving subject and reject unverified crops",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-146",
+        "title": "new clips default to Visual Story while explicit choices and saved Conversation plans survive",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-147",
+        "title": "the complete automatic planner keeps realistic black-hole source footage separate from flat collision diagrams",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-148",
+        "title": "source B-roll needs visible matching concepts throughout its verified window and never reuses faces",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-149",
+        "title": "a second explanatory cut advances from the collision to its gas rather than enlarging the same diagram",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-150",
+        "title": "single source visuals preserve a supported focal point or retain the complete context without distortion",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-151",
+        "title": "Style 1 remains the same conversation plan when visual story evidence is present",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-152",
+        "title": "Style 2 keeps the approved comparison reading time after both numbers appear",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-153",
+        "title": "the actual black-hole fallback cannot pass visual quality merely because the export job completed",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-154",
+        "title": "one displayed timeline retains all source fallback intervals and distinguishes added footage",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-155",
+        "title": "a tiny overlap cannot stand in for the whole spoken mechanism, and stale beat indices are ignored",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-156",
+        "title": "a replay of the same physical source window is a sequence failure even with different graphic captions",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-157",
+        "title": "changing rendered picture inputs invalidates the previous file review, but a routine save preserves it",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-158",
+        "title": "dense action inspection can select the useful middle rather than the opening of a proposal",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-159",
+        "title": "saved footage source memory is private to the owner and only proposes fresh reinspection",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-160",
+        "title": "a literal mechanism keeps its slot when an earlier generic context insert would crowd it out",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-161",
+        "title": "newly discovered footage cannot erase the real Starship comparison or shorten its reading time",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-162",
+        "title": "render review evidence covers the beginning, sequence boundaries and ending within a bounded request",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-163",
+        "title": "high individual scores cannot approve a repeated or invalidly reviewed final sequence",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-164",
+        "title": "rendered-video review rejects unauthenticated or invalid evidence before paid model work",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-165",
+        "title": "the final sequence review uses the independent reviewer and actual rendered-frame evidence",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-166",
+        "title": "fixed podcast regression: black-hole-birth",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-167",
+        "title": "fixed podcast regression: starship-ten-vs-nine",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-168",
+        "title": "fixed podcast regression: nasa-observer-freezing",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-169",
+        "title": "fixed podcast regression: tech-reasoning-without-language",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-170",
+        "title": "confidence uses all four independent scores without pretending to be a probability of views",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-171",
+        "title": "confidence filtering is monotonic, includes the boundary and preserves hidden edits across changes",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-172",
+        "title": "saved unrated versions and explicit user selections are retained without inventing a confidence rating",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-173",
+        "title": "a user-deleted candidate cannot be resurrected by lowering confidence, while hidden candidates remain",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-174",
+        "title": "a 50% moment remains available below a 70% filter, and 90% includes an exact 90% candidate",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-175",
+        "title": "source meaning is independent of the chosen confidence level, and missing verification cannot pass",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-176",
+        "title": "the API rejects invalid confidence values before any model call",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-177",
+        "title": "new rated suggestions require an explicit choice before editing or exporting; legacy and user ranges remain usable",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-178",
+        "title": "review suggestions are ranked, choices survive confidence changes, and passing is reversible without losing edits",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-179",
+        "title": "passing all suggestions yields a recoverable empty shortlist rather than deleting the candidate pool",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-180",
+        "title": "score details require four real matching reviews; a different range, incomplete review or different overall score is unavailable",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-181",
+        "title": "a fresh search keeps earlier pass/use choices and edited pictures for the same source identity",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-182",
+        "title": "a real search response carries its independent score explanations into pending candidate and clip records",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-183",
+        "title": "the balance gives increasing visual coverage and every setting returns to the real camera for the ending",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-184",
+        "title": "missing camera can return to an explicit still portrait, never earlier moving lips or an invented reaction",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-185",
+        "title": "source fallback keeps unavailable camera honest and normalized preferences invalidate only the visual plan cache",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-186",
+        "title": "a chosen number comparison keeps its full reading time",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-187",
+        "title": "a speaker return follows a named speaker change rather than always using the main guest",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-188",
+        "title": "increasing the slider never removes visuals with uneven scene lengths or source-only gaps",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-189",
+        "title": "scarce matching camera footage is retained before adding visual overlays and the actual mix reflects it",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-190",
+        "title": "a short visual remainder joins the next verified source shot without crossing camera or source bounds",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-191",
+        "title": "the final reveal changes only the terminal visual, uses evidenced source, and keeps opening, balance and dialogue",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-192",
+        "title": "the ending cannot replace camera, portrait, comparison, unsupported imagery or a negated conclusion",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-193",
+        "title": "an uncertain alternative cannot be used as setup; a supported concluding shot may use a framing reveal",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-194",
+        "title": "the reveal settles once and locks through the live tail without distorting or escaping the source crop",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-195",
+        "title": "native millisecond row starts preserve the opening word despite centisecond word rounding",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-196",
+        "title": "a configured selection model handles all searches while live questions keep their faster provider",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-197",
+        "title": "legacy missing quality evidence reopens its source section without inventing reveal boundaries",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-198",
+        "title": "review quote IDs stay inside their own exact window and cannot turn invalid or conflicting evidence into approval",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-199",
+        "title": "late clip work cannot update another account, a replacement episode or a changed source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-200",
+        "title": "failed proposal requests remain retryable until a later request completes for each recorded reveal",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-201",
+        "title": "Gemini 429 reaches the selection queue and retries as unavailable evidence",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-202",
+        "title": "selection pacing respects request slots and shares the provider's retry window",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-203",
+        "title": "time sections cover every transcript row once with overlap, regardless of subtitle density",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-204",
+        "title": "quoted boundaries use unique real word positions, including exact endings before a tangent",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-205",
+        "title": "recovery can use all allowed source time instead of rejecting a start 16.8 seconds earlier",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-206",
+        "title": "boundary choices offer a real sentence ending before the next question",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-207",
+        "title": "feasible boundary pairs retain the whole reveal with non-contiguous source IDs and unchanged duration bounds",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-208",
+        "title": "a truncated proposal gets exact source feedback and can recover only after all four independent reviews",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-209",
+        "title": "opening recovery may trim timed hesitations but retains meaningful uncertainty",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-210",
+        "title": "a payoff quote must locate exactly one recorded source span before recovery can use it",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-211",
+        "title": "attention previews retain words that cross the window boundary or precede a pause",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-212",
+        "title": "payoff anchors preserve contractions, hyphens and actual word boundaries",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-213",
+        "title": "recovery can open later around independently verified payoff without inheriting approval",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-214",
+        "title": "quality cannot be averaged through a weak WOW, missing review or marginal hook",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-215",
+        "title": "no preference accepts natural cuts outside all preset duration bands while retaining independent reviews",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-216",
+        "title": "the independent context check receives surrounding source qualifications but cannot borrow them to approve the cut",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-217",
+        "title": "a missing review may retry the same source range with four fresh checks, and a completed rejection ends the retry",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-218",
+        "title": "a quote repair supplies verified evidence without rescuing a failed WOW score",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-219",
+        "title": "literal quote IDs support complete independent approval while a WOW 7 still rejects every cut",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-220",
+        "title": "every section is searched twice and failed endings can recover only after four fresh checks",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-221",
+        "title": "high proposer enthusiasm cannot bypass the independent WOW gate, even for a saved clip",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-222",
+        "title": "a promising source with no valid initial proposal still receives boundary recovery",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-223",
+        "title": "an unavailable reviewer is a retryable failure, never a verdict that the VOD has no good moments",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-224",
+        "title": "a temporary provider limit retries the same evidence without lowering a score",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-225",
+        "title": "targeted retry searches only the missing second pass and independently checks new cuts",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-226",
+        "title": "targeted retry can finish with no additional clips without relaxing WOW",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-227",
+        "title": "a retry never returns an overlapping existing clip or a repeated takeaway",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-228",
+        "title": "a saved search with different section geometry is rejected before model calls",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-229",
+        "title": "client treats a completed empty retry as success and sends the saved missing-pass record",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-230",
+        "title": "every filler proposal has a source range and a reason even when no cut reaches review",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-231",
+        "title": "boundary recovery receives earlier opening rejection reasons and can choose a different source start",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-232",
+        "title": "duplicate ranges and out-of-group proposals cannot silently disappear",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-233",
+        "title": "a complete quality search with zero approvals is a successful client result",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-234",
+        "title": "the approved word-level ending reaches the client clip instead of extending to the whole subtitle row",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-235",
+        "title": "an empty WAV header cannot be mistaken for usable audio",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-236",
+        "title": "speaker-error scoring maps anonymous labels and detects collapsed speakers",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-237",
+        "title": "speaker-error scoring counts overlap and false alarms without treating missing references as perfect",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-238",
+        "title": "recording graph captures human and co-host while only monitoring the co-host",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-239",
+        "title": "six consecutive decoded questions use the same recording bus and are all heard and captured",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-240",
+        "title": "question matching uses detected host speech, ignores co-host playback and leaves the mic path unchanged",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-241",
+        "title": "pausing a decoded question resumes from its exact audio offset without replaying its opening",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-242",
+        "title": "closing while question decoding waits cannot start stale voice playback",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-243",
+        "title": "ending a take stops generated tracks but retains original devices and is idempotent",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-244",
+        "title": "blocked audio fails before playback can be audible but absent from the recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-245",
+        "title": "a tap unlocks one shared recording bus; stopping the mixer does not disable live speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-246",
+        "title": "a suspended or interrupted audio bus gives a bounded retry instead of waiting forever",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-247",
+        "title": "older iPhone audio constructor remains supported",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-248",
+        "title": "an audio interruption freezes the take permanently instead of resuming with a shifted audio clock",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-249",
+        "title": "pausing a take pauses its co-host so resume cannot skip spoken words",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-250",
+        "title": "a late prepared voice waits for resume, and ending a paused take cancels it",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-251",
+        "title": "speech input preserves WebM container identity when Opus is a codec parameter",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-252",
+        "title": "word error rate counts substitutions, deletions and insertions without hiding extra words",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-253",
+        "title": "person replacement removes the room while keeping a fully confident foreground opaque",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-254",
+        "title": "camera backgrounds accept uploaded images and reject remote or executable custom scene URLs",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-255",
+        "title": "original mode drops any custom image and unknown scenes preserve the real camera",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-256",
+        "title": "retired camera effects preserve the original video and microphone without loading a compositor",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-257",
+        "title": "the three new camera scenes resolve to bundled images while old saved office scenes remain valid",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-258",
+        "title": "edge refinement follows a sharp picture boundary instead of spreading room pixels into the person",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-259",
+        "title": "isolated matte specks are removed while a thin connected hair edge and a detached hand survive",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-260",
+        "title": "stable uncertain edges flicker less across a sequence and camera pauses never reuse stale history",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-261",
+        "title": "faint floating room fragments disappear while semi-transparent hair beside a person is retained",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-262",
+        "title": "a narrow uncertain bridge cannot attach a floating room patch to the head",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-263",
+        "title": "detached skin such as a raised hand is retained, and a briefly undetected face does not remove the person",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-264",
+        "title": "face protection does not extend a cheek-coloured room patch beyond the side of the head",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-265",
+        "title": "a reliable face mask never has a known background patch added back beside the face or above the hair",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-266",
+        "title": "one weak face can recover without expanding the background around another well-segmented face",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-267",
+        "title": "a localized hole inside an otherwise reliable face is filled without widening the face boundary",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-268",
+        "title": "a well-segmented lower face cannot disable bare-forehead recovery during a head tilt",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-269",
+        "title": "shadowed red hair can recover from connected detected hair while the blue backdrop remains transparent",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-270",
+        "title": "hair repair cannot cross a face or reach a distant matching object, and never creates hair without a hair seed",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-271",
+        "title": "dark cool hair cannot grow into a brighter blue room even when hue and saturation are similar",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-272",
+        "title": "a few bright model hair seeds at a dark hair boundary cannot expand a blue halo",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-273",
+        "title": "the detailed cutout keeps hair, skin, clothes and accessories rather than treating only hair as the person",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-274",
+        "title": "the cutout keeps confident people opaque and empty rooms transparent across successive frames",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-275",
+        "title": "a weak segmentation cannot punch through a detected face or turn the surrounding room into foreground",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-276",
+        "title": "forehead shadows matching the detected face stay opaque, while a differently coloured room remains removed",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-277",
+        "title": "small stationary edge fluctuations are stabilized, while a moving boundary is not held on the previous silhouette",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-278",
+        "title": "a returned cutout composites its own captured frame even when the live camera has already moved; output track and audio stay stable",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-279",
+        "title": "independent person support repairs solid interiors without making uncertain room or fine-hair pixels opaque",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-280",
+        "title": "person support follows current motion and never carries an old shoulder or head into empty space",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-281",
+        "title": "compatible cutout keeps a measured hair region separated by headphones, without retaining an unrelated room fragment",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-282",
+        "title": "GPU calibration rejects holes, inverted mattes and invalid numbers before camera inference",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-283",
+        "title": "portrait matting preserves camera geometry, bounds large inputs and rejects invalid dimensions",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-284",
+        "title": "movement history resets after pauses, backward time or background changes",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-285",
+        "title": "GPU-composited frames keep their exact picture, skip CPU mask writes and retain the original microphone",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-286",
+        "title": "a loading replacement cannot send the old backdrop under the new scene revision",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-287",
+        "title": "unsupported GPU startup uses the compatible cutout without replacing output tracks or stopping source devices",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-288",
+        "title": "a GPU failure during recording recovers the selected background through the compatible engine on the same output track",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-289",
+        "title": "a browser without WebGPU starts the compatible engine directly",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-290",
+        "title": "closing during GPU startup cancels the attempt instead of opening another engine or closing the microphone",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-291",
+        "title": "photo crops cover the frame and stay within portrait and landscape images during pan and zoom",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-292",
+        "title": "transcript corrections preserve measured bounds and identity without retaining mismatched word anchors",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-293",
+        "title": "profile edits remain drafts until submission, and failed saves preserve the committed profile",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-294",
+        "title": "a pending profile submission cannot save into a different account",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-295",
+        "title": "settings defaults never clear a profile, photo or unsubmitted draft",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-296",
+        "title": "settings animation updates do not reset scroll when the runtime omits previous state",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-297",
+        "title": "automatic recorded voice separation preserves all human speakers around measured AI speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-298",
+        "title": "full transcript downloads retain current speaker corrections, words and millisecond timing",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-299",
+        "title": "No source cancels an outstanding reader and recording always requests automatic voice separation",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-300",
+        "title": "experimental backgrounds opens on desktop and phone, reveals key setup on enable and clears it on disable",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-301",
+        "title": "profile and account share one section, retain legacy account links and preserve saved preferences",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-302",
+        "title": "question minute preferences migrate all legacy choices and enforce the requested bands",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-303",
+        "title": "frequency slider saves the real minute interval and preserves legacy Less preferences on first load",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-304",
+        "title": "the recording scheduler uses the saved minutes for automatic questions",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-305",
+        "title": "all custom phrases persist and reject collisions without replacing saved commands",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-306",
+        "title": "co-host section navigation keeps drafts on Back and saves only valid phrases on Continue",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-307",
+        "title": "co-host flow rejects invalid stop phrases and cannot finish with hidden invalid command drafts",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-308",
+        "title": "compact phrase editors cancel safely and block collisions when opening another editor",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-309",
+        "title": "reading and navigating polished settings preserves saved preferences and reset requires confirmation",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-310",
+        "title": "Dynamic questions preserves legacy choices and agrees between Settings and recording setup",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-311",
+        "title": "Dynamic questions off asks only approved questions after a pause and stays quiet when they run out",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-312",
+        "title": "turning Dynamic questions off cancels a response in flight and prevents a not-yet-started generation",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-313",
+        "title": "style sections expose named groups and keep one export format selected",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-314",
+        "title": "Stop test releases live camera, microphone, video element and analyser",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-315",
+        "title": "cancelled pending device permission cannot reopen a camera after capture arrives",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-316",
+        "title": "live prepared and follow-up queues reject same-answer paraphrases before voice synthesis",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-317",
+        "title": "recognized quiet host speech enables pause help using capture time rather than late ASR arrival",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-318",
+        "title": "the Start tap activates audio before countdown, and cancellation invalidates a pending activation",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-319",
+        "title": "blocked iPhone audio remains at checks with a useful error instead of starting a silent recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-320",
+        "title": "an unavailable listener can be retried on the same recording and late retries cannot restart an ended take",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-321",
+        "title": "live questions discard a response when the answer changes, even within the old forty-five second window",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-322",
+        "title": "follow-ups use only the current answer and preserve the newest part of a long finalized result",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-323",
+        "title": "dynamic generation waits for the chosen pause and ASR tail, drops stale replies and synthesizes only fresh context",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-324",
+        "title": "resumed speech discards pending and queued dynamic questions before a delayed ASR update",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-325",
+        "title": "ending a recording discards a follow-up response still in flight",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-326",
+        "title": "cancelling primary permission exits immediately and never starts a fallback request",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-327",
+        "title": "cancelling a fallback camera stops its late stream without requesting a microphone",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-328",
+        "title": "cancelling a microphone fallback also releases the already-open camera",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-329",
+        "title": "a retry stays open when a cancelled older permission completes later",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-330",
+        "title": "unanswered fallback permissions time out while connection status stays usable",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-331",
+        "title": "question timing spans one to ten seconds and retires legacy Off without losing the chosen seconds",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-332",
+        "title": "microphone-system interruption offers saving the frozen take rather than an unsafe resume",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-333",
+        "title": "a pause offers an approved question before the minute timer and waits for a fresh answer",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-334",
+        "title": "all ten pause values persist before recording and automatic voice starts at the selected threshold without a second countdown",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-335",
+        "title": "a due scheduled question and queued question cannot bypass a longer chosen pause or repeat before new speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-336",
+        "title": "pause assistance respects no speech, off, muted, paused, no questions and co-host speaking",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-337",
+        "title": "live transcript timestamps use capture rather than delayed receipt and paused speech remains hidden",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-338",
+        "title": "host results captured before a question survive a late reply and remain before that question",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-339",
+        "title": "echo cooldown still gates question activity without hiding the opening words of a new answer",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-340",
+        "title": "a text question accepts short spoken sentences across breaths, but an earlier result cannot answer it",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-341",
+        "title": "saving stops capture promptly but keeps the final ASR words before creating the episode",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-342",
+        "title": "five consecutive voiced questions return to listening and a failed voice retry restores its recording label",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-343",
+        "title": "unreviewed talking points block Continue, later sections and camera checks",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-344",
+        "title": "generation in flight cannot be skipped before its new suggestions can be reviewed",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-345",
+        "title": "a canvas camera label stays readable without exposing its generated track identifier",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-346",
+        "title": "semantic coverage advances paraphrased talking points and ignores stale results",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-347",
+        "title": "recording automatically restarts a broken live listener and cancels stale reconnects after the take ends",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-348",
+        "title": "a reconnecting request leaves its microphone listener alive and account failures do not auto-loop",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-349",
+        "title": "capture ignores retired blur and background choices even with an older enabled bridge",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-350",
+        "title": "uploaded source links retain the exact file and release it when changing source type",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-351",
+        "title": "question focus accompanies repeated generations and a changed note invalidates an in-flight answer",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-352",
+        "title": "topic refinement offers choices without changing the brief and discards stale results",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-353",
+        "title": "guidance and topic output enforce bounded, nonempty content",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-354",
+        "title": "scene test records on demand, saves both pictures locally and turns off its preview camera",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-355",
+        "title": "cancelling a pending scene test preserves the prior pair and closes the camera",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-356",
+        "title": "a local save failure retains the completed pair for download and scene navigation waits for capture",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-357",
+        "title": "upload-to-episode travel has room to breathe and crossfades without a blank midpoint",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-358",
+        "title": "talking points can be generated three times and each request receives the complete current list",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-359",
+        "title": "late point and question requests do not replace a changed brief or new approvals",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-360",
+        "title": "approved and rejected questions guide new generations and only approved questions can be offered live",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-361",
+        "title": "unclear topics and scan failures require an explicit proceed choice while preserving the original text",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-362",
+        "title": "a topic result is discarded when the creator changes its text, and meaningful topics proceed",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-363",
+        "title": "a meaningful but conflicting title warns against the original source, not edited talking points",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-364",
+        "title": "upload keeps a typed title, stores an independent source brief and exposes all source questions for review",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-365",
+        "title": "source comparison failures and stale source responses cannot silently approve the new brief",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-366",
+        "title": "talking-point guidance reaches repeated generations and a changed note discards stale suggestions",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-367",
+        "title": "all prepared questions need explicit decisions, including hidden questions and manually written ones",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-368",
+        "title": "scene navigation, device shortcut and recording cannot bypass the question review",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-369",
+        "title": "source-alignment result requires a meaningful comparison and the AI receives talking-point direction",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-370",
+        "title": "Scene Continue stays in setup and scene preview can be stopped or cancelled before a late camera arrives",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-371",
+        "title": "legacy effect actions cannot re-enable blur or replacement backgrounds",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-372",
+        "title": "preparation normalization retains multilingual words and feedback prompts do not discard rejected angles",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-373",
+        "title": "the actual AI client carries approval feedback and topic clarity through validated provider results",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-374",
+        "title": "the original camera never waits for a retired effect model to become ready",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-375",
+        "title": "co-host review continues directly to Check while keeping every question review gate",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-376",
+        "title": "the provider receives the creator focus for topics, questions and live follow-ups",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-377",
+        "title": "a spoken follow-up has natural capitalization and question punctuation without bypassing duplicate meanings",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-378",
+        "title": "scene capture requests camera without microphone and Check later acquires a complete fresh stream",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-379",
+        "title": "back to topic unlocks source controls while preserving reviewed preparation",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-380",
+        "title": "successful guidance closes its panel and preserves the focus note, while failure stays open",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-381",
+        "title": "legacy zero-duration co-host labels are repairable only with matching native neighbours; source words and clocks stay exact",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-382",
+        "title": "equal word timestamps outside playback never manufacture a co-host word in the host answer",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-383",
+        "title": "saved audio supplies native words and timing instead of inventing the rest of an interrupted co-host question",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-384",
+        "title": "microphone speech outside measured co-host playback retains its native speaker and is never removed wholesale",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-385",
+        "title": "known co-host playback clears its stale identity warning while genuine unknown speech still needs review",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-386",
+        "title": "a delayed source request cannot change account when another tab changes its session cookie",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-387",
+        "title": "guest recovery proves ownership and cannot be exchanged with another token purpose",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-388",
+        "title": "knowing a guest identifier cannot mint that guest's session",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-389",
+        "title": "expired recovery and malformed cookies fail safely",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-390",
+        "title": "an already signed-in legacy guest receives recovery proof without changing identity",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-391",
+        "title": "durable password accounts isolate identities, store no plaintext and reject wrong credentials",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-392",
+        "title": "new unverified sign-ups cannot claim an existing email identity's projects",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-393",
+        "title": "ordinary speech and quoted commands do not trigger recording controls",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-394",
+        "title": "custom controls remain intentional and unambiguous",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-395",
+        "title": "time range input rejects malformed, reversed and out-of-source ranges",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-396",
+        "title": "review suggestions never promote incomplete evidence or duplicate approved clips",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-397",
+        "title": "cinematic edits can use matching appearance from different publishers without switching to schematic payoff",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-398",
+        "title": "an explainer without matching footage keeps its grounded diagrams and comparisons",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-399",
+        "title": "two mentions of the same measurement cannot become a misleading comparison card",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-400",
+        "title": "abstract spatial reasoning cannot be illustrated with an unrelated NASA Earth model",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-401",
+        "title": "a NASA producer credit cannot veto independently matched Commons robot engineering footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-402",
+        "title": "a Commons licence still cannot turn unrelated astronomy into a spatial-thinking illustration",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-403",
+        "title": "a realistic black-hole sequence rejects flat collision animation even from the same NASA provider",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-404",
+        "title": "known source imagery anchors the style ahead of a mismatched first stock insert",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-405",
+        "title": "an illustrated clip can retain compatible illustrated footage and a grounded schematic payoff",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-406",
+        "title": "a schematic that conflicts with realistic footage does not erase the underlying compatible shot",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-407",
+        "title": "a rejected photographic insert cannot erase an illustrated explanation in an illustrated source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-408",
+        "title": "caption-language number comparisons stay available without changing the depicted world",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-409",
+        "title": "an unclassified legacy simulation cannot be presented as a style-verified insert",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-410",
+        "title": "uncertain or mixed source appearance keeps authentic source instead of guessing an added treatment",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-411",
+        "title": "PCM wrapping retains speech samples and declares the actual audio format",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-412",
+        "title": "Leandra is the single default and ElevenLabs uses her fixed identity without an account-order lookup",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-413",
+        "title": "a throttled Gemini request uses the configured backup with the same Jori voice and playable WAV",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-414",
+        "title": "a free setup never silently enables a paid speech backup",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-415",
+        "title": "the daily free voice limit retains reset timing and an actionable message",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-416",
+        "title": "a transient voice capability failure is retried on the next check instead of disabling the session",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-417",
+        "title": "explicit voice retry after billing can clear a stale local allowance wait without silently enabling another provider",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-418",
+        "title": "background searches survive a disconnected caller and deduplicate racing starts",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-419",
+        "title": "a server restart becomes a clear interrupted state and explicit retry can recover",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-420",
+        "title": "durable daily quotas serialize concurrent reservations and retain account/site totals across restarts",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-421",
+        "title": "local project recovery isolates owners, rejects stale writes and retains a previous snapshot",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-422",
+        "title": "another browser cannot replace a different recording with the same episode number",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-423",
+        "title": "saving a new take from an old browser preserves newer edits to another take",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-424",
+        "title": "episode numbers remain unique across browser sessions and server restarts",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-425",
+        "title": "fresh discovery preserves saved clip numbers and edits when other moments pass",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-426",
+        "title": "a swallowed provider error cannot turn an exhausted budget into success",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-427",
+        "title": "provider failure retains a durable selection checkpoint for an explicit retry",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-428",
+        "title": "a persisted provider retry window prevents duplicate work after a server restart",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-429",
+        "title": "reopening an owned completed search recovers its output without submitting another paid job",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-430",
+        "title": "saved search recovery refuses changed words, times, title or job identity before applying any output",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-431",
+        "title": "remote removal identity survives a stale local snapshot and only unreferenced device media is eligible for cleanup",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-432",
+        "title": "a returning browser joins another recording without replacing a newer local edit or changing source identity",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-433",
+        "title": "newer server results replace only older metadata for the same original recording",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-434",
+        "title": "interleaved tab snapshots retain both newer episodes instead of rolling back a running edit source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-435",
+        "title": "recordings deleted on either device stay deleted while an unsaved local recording is preserved",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-436",
+        "title": "a conflicting display number never silently replaces a local source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-437",
+        "title": "a saved processing search remains recoverable while an interrupted unsaved or failed search needs attention",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-438",
+        "title": "a stale browser cannot resurrect a deleted recording even after the project store restarts",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-439",
+        "title": "a complete ranged source response returns exactly its original bytes and closes the file",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-440",
+        "title": "cancelling a media response before reading it releases the file immediately",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-441",
+        "title": "a disconnected source request closes a partially read response without keeping its file handle",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-442",
+        "title": "Visual Story headline stays above the face and caption region in both export formats",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-443",
+        "title": "Conversation retains the original opening card geometry",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-444",
+        "title": "saved editing evidence rejects reversed word times, duplicate pictures and unsorted cuts",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-445",
+        "title": "a lost editing start response reconnects to the same saved job without another analysis",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-446",
+        "title": "interrupted saved editing work resumes once and returns its owned result",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-447",
+        "title": "opening recovery saves its worker before a lost response and recovers the original request",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-448",
+        "title": "source recovery verifies complete writes, isolates owners and never replaces different source bytes",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-449",
+        "title": "local source delivery supports private byte ranges, browser seeking and deletion of its test fixture",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-450",
+        "title": "independent speech spans can split a mistaken speaker label without changing words or borrowing voices through gaps",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-451",
+        "title": "ambiguous overlapping passes retain separate identities rather than asserting an unsupported match",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-452",
+        "title": "transcription uses browser-owned account-scoped locks and never runs when another tab owns the work",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-453",
+        "title": "a speech quota response stops immediately, retains its retry time and cannot silently fall back",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-454",
+        "title": "speech requests retry only temporary failures and keep successful provider output",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-455",
+        "title": "native speech retries HTML proxy responses and all temporary server errors without replacing saved audio",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-456",
+        "title": "an invalid audio request is not resubmitted or changed into another transcription path",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-457",
+        "title": "overlapping speech scores use one speaker permutation instead of arbitrary word interleaving",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-458",
+        "title": "unverified speech cannot score as a correctly identified reference person",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-459",
+        "title": "ambiguous voice samples and brief unmatched interjections cannot become a guessed identity",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-460",
+        "title": "request limits reject declared and streamed excess before parsing, including multibyte text",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-461",
+        "title": "video caption imports reject lookalike hosts, embedded credentials and redirects outside YouTube",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-462",
+        "title": "source imports reject private, mapped, transitional and reserved network addresses",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-463",
+        "title": "the connection reuses the checked DNS address rather than resolving again",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-464",
+        "title": "Word source extraction is bounded even when an archive lies about its expanded size",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-465",
+        "title": "the authenticated speech route reuses completed sections without a second provider call",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-466",
+        "title": "completed speech sections survive a new worker and avoid duplicate provider and usage work",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-467",
+        "title": "quota, unfinished output and expired speech records cannot become a successful cached transcript",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-468",
+        "title": "Ogg checkpoint identity ignores random stream serials but preserves audio, granules and malformed bytes",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-469",
+        "title": "guest access files stay bound to their origin and require proof; arbitrary upload data cannot choose a server",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-470",
+        "title": "an invalid imported guest proof cannot silently create an empty replacement account",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-471",
+        "title": "recovery text uses the same verified origin and ownership proof as the file flow",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-472",
+        "title": "recovery text never reveals another account returned by a changed session",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-473",
+        "title": "provider retry windows survive restart and cannot leak keys or be shortened by a racing update",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-474",
+        "title": "a long speech throttle prevents subsequent provider calls before the retry window",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-475",
+        "title": "text throttling avoids another primary call and keeps the existing live-question backup usable",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-476",
+        "title": "speech throttling honors HTTP dates and hour-only hints instead of retrying a long quota every minute",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-477",
+        "title": "OpenRouter needs native words and complete speaker evidence, including valid speaker zero",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-478",
+        "title": "the authenticated OpenRouter route preserves native word times, speakers, model and measured cost",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-479",
+        "title": "native speaker review is a second real ASR pass, preserves its words and advertises joint alignment",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-480",
+        "title": "OpenRouter errors cannot remove speaker detection, use chat timing, leak keys or consume a fallback after missing credit",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-481",
+        "title": "OpenRouter transcription checkpoints include native model, fallback and term-policy settings without credentials",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-482",
+        "title": "rare unverifiable speech is retained without a guessed identity and cannot enter automatic clips",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-483",
+        "title": "independent native speech restores a brief reply without merging two hosts that share a content label",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-484",
+        "title": "a native reply missing from the identity pass is restored only with a well-established matching voice",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-485",
+        "title": "a native single-word speaker change survives timeline application",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-486",
+        "title": "a rare host cannot be swallowed by a dominant merged content label",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-487",
+        "title": "unmatched words need uninterrupted native anchors on both sides when a content voice merges people",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-488",
+        "title": "local native re-observation restores unverified speech without changing any established word or time",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-489",
+        "title": "ambiguous voice mappings, missing anchors and actual native overlap cannot recover an identity",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-490",
+        "title": "native speaker recovery selects at most two non-overlapping continuous ninety-second source windows",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-491",
+        "title": "native review audio refuses invalid, unbounded or remote-container requests",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-492",
+        "title": "official NASA library manifests preserve full rights checks, pinned identity and actual source credits",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-493",
+        "title": "NASA library video manifests cannot redirect a chosen asset to another host, id or non-video file",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-494",
+        "title": "NASA engineering search is literal, fairly bounded and cannot turn an abstract topic into astronomy",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-495",
+        "title": "independently matched NASA library engineering remains eligible while unrelated astronomy stays excluded",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-496",
+        "title": "separate clean observations join only a strongly supported anonymous alias and preserve distinct voices",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-497",
+        "title": "voice similarities cannot chain distinct voices or collapse an ambiguous neighbourhood",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-498",
+        "title": "speaker comparison samples require native word clocks and exclude unverified speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-499",
+        "title": "voice verification rejects unsigned, cross-account and malformed requests before model work",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-500",
+        "title": "persistent file services require an explicit compatible host and keep remote authentication",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-501",
+        "title": "persistent storage uses a private absolute data root without changing local preview paths",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-502",
+        "title": "source pieces resume exact bytes, reject changed retries and isolate guests before publication",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-503",
+        "title": "queued live speech merges measured audio without duplicating overlap or crossing pauses",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-504",
+        "title": "a slow live recognizer batches queued windows and preserves speech beyond the old three-request limit",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-505",
+        "title": "continuous ASR holds cut words and uses acoustic overlap to avoid revised-prefix duplicates",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-506",
+        "title": "the final overlapping second is transcribed after a pause even without another sentence",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-507",
+        "title": "muted and co-host audio advances the capture clock without using ASR requests",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-508",
+        "title": "live capture borrows the unlocked recording bus and exposes iPhone audio interruption without stopping devices",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-509",
+        "title": "live transcription uses the signed-in bearer when a mobile browser has no processing cookie, and never sends audio after an account switch",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-510",
+        "title": "a brief speech-service throttle waits for its retry window and recovers without changing providers",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-511",
+        "title": "only live callers retry a missing-word-timestamp response, at most once for that audio",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-512",
+        "title": "one malformed live window does not disconnect capture and fresh speech recovers automatically",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-513",
+        "title": "live capture honors a long provider retry window then resumes on fresh speech without a manual reconnect",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-514",
+        "title": "live speech survives several brief provider retry windows without bypassing a long allowance reset",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-515",
+        "title": "native live speech sends complete utterances after a short pause, while silence makes no requests",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-516",
+        "title": "continuous native live input stays bounded and resampling preserves its duration and signal",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-517",
+        "title": "a co-host boundary flushes the host tail using its original visible capture clock",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-518",
+        "title": "finishing drains an outstanding host result before stopping and has a bounded failure path",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-519",
+        "title": "flushing a final utterance completes its unstable overlapping tail once",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-520",
+        "title": "slow live transcription stays bounded and resumes without disabling the microphone listener",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-521",
+        "title": "live buffers retain speech timing and overlap only the continuous boundary",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-522",
+        "title": "continuous windows retain whole-word audio context and preserve fresh repeated phrases",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-523",
+        "title": "delayed transcription uses the capture clock and retains the pause state from capture",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-524",
+        "title": "a single shared ASR word is joined using word timestamps, without erasing later repetitions",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-525",
+        "title": "a single repeated word stays without shared timestamp evidence or across a hidden/pause boundary",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-526",
+        "title": "audio sample overlap remains reliable when recording and worklet delivery clocks drift",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-527",
+        "title": "a captured account cannot silently follow a later sign-in",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-528",
+        "title": "changing account during export hashing stops before the video upload",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-529",
+        "title": "source recovery carries the original account and stops across delayed capability or response boundaries",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-530",
+        "title": "saved browser media and unfinished takes stay with their original account, including ambiguous legacy references",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-531",
+        "title": "large source recovery requests bounded ranges and refuses to assemble bytes from different source versions",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-532",
+        "title": "a native point acknowledgement rounded four milliseconds past its line end cannot invalidate the full footage timeline",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-533",
+        "title": "a large measured head keeps a complete portrait and limits the punch-in instead of shrinking the whole camera frame",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-534",
+        "title": "one uncertain observation between verified camera frames earns a small independent recheck without being relabeled by majority",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-535",
+        "title": "an uncertain response batch at the start of a measured shot gets re-observed without borrowing a face across the source cut",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-536",
+        "title": "Visual Story keeps a complete measured split-screen speaker when a few pixels of preferred margin would lose the close-up",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-537",
+        "title": "editorial captions remove only hesitations and join adjacent same-speaker fragments at their original word times",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-538",
+        "title": "mixed camera and animation observations require independent pixel cut recovery and never infer a face boundary from labels alone",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-539",
+        "title": "verified scene changes can recover a measured dissolve while keeping its mixed pictures uncropped",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-540",
+        "title": "a face still visible at the end of a dissolve cannot erase the surrounding speaker and footage shots",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-541",
+        "title": "a native timed acknowledgment does not block an otherwise ordered opening review or invent extra audio",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-542",
+        "title": "overloaded visual requests use the configured backup instead of silently losing whole image batches",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-543",
+        "title": "opening recovery is anchored only by a unique literal approved surprise and retains its full source rows",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-544",
+        "title": "camera analysis and independent measurements use the configured OpenRouter visual model while other Gemini features stay configured",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-545",
+        "title": "one malformed visual answer gets a bounded schema-guided retry without accepting incomplete camera evidence",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-546",
+        "title": "embedded known speaker labels split metadata without moving or rewriting spoken words",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-547",
+        "title": "unique case-insensitive track aliases and invalid context panels do not discard valid measured faces",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-548",
+        "title": "one camera shot has a stable partition despite inconsistent per-frame panels and keeps the whole face",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-549",
+        "title": "editorial cuts follow substantive turns or clauses, suppress brief acknowledgments, and reserve the payoff",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-550",
+        "title": "a local fade remains measurable when later animation spoils the distant bookend",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-551",
+        "title": "a close camera keeps complete measured facial bounds when preferred padding is only a few pixels too wide",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-552",
+        "title": "caption display suppresses a punctuated function-word restart without changing audio timing or emphasis",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-553",
+        "title": "automatic photo sourcing cannot use paid planner/reviewer settings or a paid fallback",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-554",
+        "title": "the blind footage verdict can use a separate configured model without sharing the first verdict",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-555",
+        "title": "footage inspection can repair one malformed response without relaxing the independent score threshold",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-556",
+        "title": "repeated malformed footage replies stop after the bounded repair and never become a match",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-557",
+        "title": "a transient footage-search failure keeps the verified inserts for an unchanged edit and reports the failed refresh",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-558",
+        "title": "footage recovery never borrows another source, balance, style or an unverified old search",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-559",
+        "title": "NASA discovery rejects arbitrary hosts, credentials, ports and non-catalogue paths",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-560",
+        "title": "catalogue adaptation retains public provenance and excludes rights exceptions and VR files",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-561",
+        "title": "verified SVS provenance accepts credited contractor work while preserving page and per-file rights exclusions",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-562",
+        "title": "a match needs exact timed words, inspected source bounds and protected opening/ending",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-563",
+        "title": "floating-point transcript subtraction cannot discard an otherwise exact approved window",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-564",
+        "title": "a short keyword match recovers enough real spoken context without crossing protected boundaries",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-565",
+        "title": "source-window recovery inspects the full recovered length and stays inside observed media",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-566",
+        "title": "fresh footage windows are independently inspected at three seconds maximum and enforce a source return",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-567",
+        "title": "download descriptions retain parent scientific qualifications and cannot illustrate contradictory rotation claims",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-568",
+        "title": "rendering resolves only owner-bound local footage receipts",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-569",
+        "title": "discovery references cannot confuse transcript word numbers with indexed visual beats",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-570",
+        "title": "balance counts real footage, graphics and other camera independently with no double counting",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-571",
+        "title": "slider targets whole clip coverage and preserves real camera gaps and ending",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-572",
+        "title": "footage routes reject unauthenticated access and discovery without network or provider calls",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-573",
+        "title": "local footage access is account-bound and invalid timed requests never start discovery",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-574",
+        "title": "footage inspection uses the configured Gemini backup when the primary is overloaded",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-575",
+        "title": "a short complete robot question cannot borrow the following car question to fill the minimum footage shot",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-576",
+        "title": "a long spoken robot clause remains eligible without crossing a question or speaker turn",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-577",
+        "title": "descriptive catalogue queries recover shorter named subjects without inventing new topics",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-578",
+        "title": "every additional stock candidate requires a matching individual free licence and supplied media URL",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-579",
+        "title": "stock discovery is bounded, deduplicated and cannot use a catalogue preview as licence evidence",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-580",
+        "title": "stock query recovery retains the discussed activity before a generic setting",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-581",
+        "title": "complete context scenes need explicit wide-view approval and cannot relax mechanism detail checks",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-582",
+        "title": "non-science footage carries exact author, source, licence and adaptation disclosure",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-583",
+        "title": "literal animal tool use survives the subject prefilter without accepting unrelated animal footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-584",
+        "title": "metadata cannot authorize an unknown, NC, ND, share-alike or conflicting licence",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-585",
+        "title": "footage downloads reject arbitrary hosts, credentials, playlists, HTML, low resolution and oversize originals",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-586",
+        "title": "saved footage jobs are private and invalid transcripts cannot start a paid search",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-587",
+        "title": "an approved non-science WebM window becomes a complete silent H264 excerpt without converting the entire source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-588",
+        "title": "filtered catalogue hits trigger a bounded second page without relaxing rights or resolution",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-589",
+        "title": "picture inspection uses video duration instead of a longer audio tail",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-590",
+        "title": "popular first search queries cannot crowd later spoken subjects out of the Commons shortlist",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-591",
+        "title": "a complete tall subject stays eligible at native detail while tiny or abstract strips remain rejected",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-592",
+        "title": "broader public search cannot displace all specialist science candidates before independent ranking",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-593",
+        "title": "NASA queries search by relevance and recover a literal named subject without inventing a topic",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-594",
+        "title": "NASA page inspection preserves provider relevance and query breadth instead of rewarding repeated keywords",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-595",
+        "title": "transient reads reconnect while long quota windows and authorization failures return immediately",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-596",
+        "title": "a cancelled operation never retries or continues in a different session",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-597",
+        "title": "a proxy timeout retries the same idempotent saved-job request",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-598",
+        "title": "HTML or truncated successful job responses reconnect instead of becoming a false footage rejection",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-599",
+        "title": "invalid JSON stops after its bound and long HTML quota windows never retry early",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-600",
+        "title": "a tail fragment or absent recording can never pass as the full captured take",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-601",
+        "title": "a visual insert returns to synchronized camera and suppresses an immediate cosmetic punch",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-602",
+        "title": "rigid-cube reasoning cannot become a fractal and a robot cannot become a generic animation",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-603",
+        "title": "credit downloads describe only footage actually used by the automatic edit",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-604",
+        "title": "post-consistency planning fills every uncovered source interval instead of leaving erased illustration gaps",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-605",
+        "title": "two verified same-subject cinematic shots cannot become an A/B cycling montage",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-606",
+        "title": "a new cut must demonstrate a distinct literally spoken mechanism and cannot repeat it",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-607",
+        "title": "appearance alone cannot authorize unrelated, uncertain or mixed-style context footage",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-608",
+        "title": "a long borrowed source shot becomes one short insert, never a chain of three-second pieces",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-609",
+        "title": "every insert returns to original-time podcast before another insert, even at maximum visual balance",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-610",
+        "title": "cached external windows longer than three seconds need fresh verification instead of arbitrary shortening",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-611",
+        "title": "comparisons retain full reading time and a preceding footage insert still returns to source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-612",
+        "title": "native camera returns follow the current visible speaker and never reuse earlier moving faces",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-613",
+        "title": "an uncertain transition cannot poison the later independently verified cinematic footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-614",
+        "title": "large exports recover exact bytes after retried chunks and a server restart, and downloads support byte ranges",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-615",
+        "title": "a lost first export-piece response retries the same identifier and checksum, then verifies the full receipt",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-616",
+        "title": "MP4 worker status is private and invalid starts cannot create conversion work",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-617",
+        "title": "continuous overlapping source context can rejoin a quiet returning host without changing transcript words",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-618",
+        "title": "section stitching never duplicates overlapping native words",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-619",
+        "title": "native recordings choose a compatible MP4 only when the browser supports both H.264 and AAC",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-620",
+        "title": "chunk-friendly capture is preferred when available while Safari keeps its supported MP4 fallback",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-621",
+        "title": "compatible streams are copied and a disguised playlist cannot become a server URL reader",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-622",
+        "title": "a freezing schematic needs all literal observer, black-hole, freeze and redshift evidence",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-623",
+        "title": "the schematic shows an apparent freeze while the object continues and the received image reddens and fades",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-624",
+        "title": "payoff diagrams preserve the camera ending and count as graphics rather than footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-625",
+        "title": "portrait footage focus rejects wide abstract bands, clipped objects and unusably small source crops",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-626",
+        "title": "confirmation in another tab releases the original signup waiting screen",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-627",
+        "title": "an existing session does not dismiss a password recovery waiting screen",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-628",
+        "title": "a recovery callback always opens password reset before account onboarding",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-629",
+        "title": "recovery clears stale signup state and duplicate requests do not send more emails",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-630",
+        "title": "a failed early recovery lookup is rechecked when studio loading finishes",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-631",
+        "title": "a late session lookup cannot replace the account from a newer auth event",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-632",
+        "title": "a returning browser restores its verified account without a tab sign-in flag or password",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-633",
+        "title": "a temporary restore failure preserves the remembered account and can retry without credentials",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-634",
+        "title": "an invalid saved session requires sign-in and cannot use a remembered account hint",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-635",
+        "title": "automatic sign-in arrival is idempotent and boot defers intro until the scene is ready",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-636",
+        "title": "home has no sample episode data or sample screen and camera test card is retired",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-637",
+        "title": "screen runtime is served locally and React DOM loads only after React",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-638",
+        "title": "removing the sample section preserves every production screen import",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-639",
+        "title": "unavailable title review uses neutral metadata instead of retaining an unchecked claim",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-640",
+        "title": "title evidence must come from the actual selected speech",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-641",
+        "title": "frame-exact private media permits only issued URLs for the current account and lifetime",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-642",
+        "title": "an unanswered capture prompt becomes retryable and a late camera is stopped",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-643",
+        "title": "leaving the device check cancels capture and releases any late microphone",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-644",
+        "title": "an already cancelled check never opens hardware",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-645",
+        "title": "successful capture stays live and missing-device errors retain their fallback signal",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-646",
+        "title": "the ten-second test records both pictures without microphone audio and only releases its cloned tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-647",
+        "title": "Original camera uses a single encoder when both pictures are identical",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-648",
+        "title": "camera test rejects cancel without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-649",
+        "title": "camera test rejects camera-ended without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-650",
+        "title": "camera test rejects hidden without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-651",
+        "title": "camera test rejects account-change without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-652",
+        "title": "camera test rejects encoder-error without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-653",
+        "title": "camera test rejects encoder-start without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-654",
+        "title": "camera test rejects empty-output without stopping borrowed preview/audio tracks",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-655",
+        "title": "partial, empty and non-video saved tests are rejected",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-656",
+        "title": "camera recording detail scales with resolution while ten-second 4K tests fit their size budget",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-657",
+        "title": "cloud email health uses the actual Auth email setting instead of the legacy Resend key",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-658",
+        "title": "email health shares concurrent probes, expires its cache and distinguishes outages from disabled email",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-659",
+        "title": "missing or malformed email settings cannot be reported as verified delivery",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-660",
+        "title": "separately loaded app and exporter modules share one persistent Auth manager and callback",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-661",
+        "title": "data-only library/storage requests keep the captured account without creating an Auth manager",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-662",
+        "title": "the actual recorder honours caller cancellation and stops a late stream without an audio fallback",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-663",
+        "title": "live follow-up allows server overhead beyond the old seven-second cutoff and fails quietly",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-664",
+        "title": "landscape keeps both measured camera panels side by side and switches to the selected speaker",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-665",
+        "title": "landscape graphics retain their proportions with live camera only when the source actually has one",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-666",
+        "title": "landscape source footage uses the full frame without distortion, including context-only and hero views",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-667",
+        "title": "portrait camera composition and complete-source placement stay unchanged",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-668",
+        "title": "a large face in a narrow source panel falls back to the complete wide conversation",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-669",
+        "title": "GPU progress shows a measured estimate only after useful work and never claims an exact completion time",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-670",
+        "title": "a passing portrait cannot conceal an incomplete landscape review and successful re-review clears it",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-671",
+        "title": "original download preserves exact bytes and actual format, using the captured account storage",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-672",
+        "title": "missing or failed source download reports an error and saves no misleading file",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-673",
+        "title": "a delayed original read cannot download from a changed account or replaced episode",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-674",
+        "title": "a device-only original shows the configured file limit and never attempts an oversized backup",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-675",
+        "title": "a retry verifies a cloud copy and cannot follow an account or source change",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-676",
+        "title": "save labels never confuse a device copy, an in-flight save, or an unreachable cloud with verified online storage",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-677",
+        "title": "online backup progress belongs to the captured episode and cannot cross an account change",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-678",
+        "title": "waiting estimates grow with real source length and do not claim a false finish",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-679",
+        "title": "episode thumbnails recover when the shared library cache contains an unfinished request",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-680",
+        "title": "a first recording proceeds to clip search even when no style was saved before",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-681",
+        "title": "semantic point coverage requires a substantial exact host excerpt and valid point index",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-682",
+        "title": "still-source detection requires repeated pixel evidence and does not infer stillness from a fixed face box",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-683",
+        "title": "narration visuals fill every still-source gap without extending or replaying verified footage",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-684",
+        "title": "editorial focus cannot invent text, borrow another section, or drop adjacent negation",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-685",
+        "title": "a closing decision can finish a still-source edit without claiming a live camera return",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-686",
+        "title": "the full automatic plan has no portrait holds for a proven still and preserves the moving-camera path",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-687",
+        "title": "two verified trims from one asset retain their original coordinates for repeated-window review",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-688",
+        "title": "short bridges are merged before assigning anchor indices, preserving later money ranges",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-689",
+        "title": "profiles copy safe preferences and retain at least one output, independent of episode edits",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-690",
+        "title": "profile confirmation saves once, preserves colors and returns the same snapshot to either entry path",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-691",
+        "title": "a profile save completing after account switch cannot confirm or replace the new account UI",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-692",
+        "title": "highlight text color survives profile save, compact cloud metadata and reuse in either entry path",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-693",
+        "title": "soft backgrounds save to the reusable profile, survive compact metadata and do not mutate existing episode snapshots",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-694",
+        "title": "confirming a saved profile applies it directly without entering the caption wizard",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-695",
+        "title": "saved profiles have an explicit edit path and caption changes redraw the actual style preview",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-696",
+        "title": "all three styles survive saved profiles, compact cloud metadata and either entry flow",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-697",
+        "title": "failed direct confirmation keeps the selected profile available to retry",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-698",
+        "title": "no clip length preference survives profile save and cloud reuse instead of falling back to medium",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-699",
+        "title": "cloud profile writes pin the captured account token and cannot save an old selection into a new account",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-700",
+        "title": "scan exposes actual confidence bands and a maximum of 20 candidates, rather than stopping at 10",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-701",
+        "title": "review keeps its confirmed queue stable, preserves rejections, and blocks editing until every cut is decided",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-702",
+        "title": "all rejected and missing confirmed candidates cannot silently unlock AI editing",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-703",
+        "title": "older finished edits remain accessible while the current review must finish every approved clip",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-704",
+        "title": "Home and Library clip shortcuts cannot bypass the guided review and edit stages",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-705",
+        "title": "the episode controller renders five separate steps and cannot jump around the review gate",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-706",
+        "title": "background gallery selection is free, updates the prompt and invalidates an existing cost confirmation",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-707",
+        "title": "experimental backgrounds off prevents estimating or submitting while keeping a saved result available",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-708",
+        "title": "a connected Settings key enables only explicit cost confirmation and survives leaving the clip",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-709",
+        "title": "editor estimation cannot spend, changed instructions invalidate confirmation and double taps submit once",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-710",
+        "title": "leaving a clip clears confirmation and progress while retaining the Settings tab connection",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-711",
+        "title": "expired UI estimates explain the refresh and cannot submit a generation",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-712",
+        "title": "a delayed submission cannot clear a new clip estimate or restart polling",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-713",
+        "title": "applying a reviewed result keeps only public metadata and changing the trim invalidates it",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-714",
+        "title": "Google estimates are bounded, rounded conservatively and ignore a client price or model",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-715",
+        "title": "Google result metadata strips credentials and is invalidated by a changed source or trim",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-716",
+        "title": "the paid provider call is pinned, private, stateless and runs exactly once",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-717",
+        "title": "provider errors hide the key and a lost response cannot retry a paid POST",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-718",
+        "title": "provider video URLs cannot forward the user key to another origin",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-719",
+        "title": "cost confirmation, expiry and account isolation precede every provider request",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-720",
+        "title": "Google editing requires sign-in and rejects foreign origins and account changes",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-721",
+        "title": "an estimate preparation error makes no provider call and cannot reveal private diagnostics",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-722",
+        "title": "one-minute cost covers every bounded part and preserves the full frame timeline",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-723",
+        "title": "fractional source timestamps cannot reject an exact minute or add a fifth paid part",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-724",
+        "title": "a minute cannot bypass splitting or create an unquoted provider request",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-725",
+        "title": "subsequent parts carry a bounded room reference without saving a key in the body",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-726",
+        "title": "a minute is quoted as a single total and the editor keeps shorter clips compatible",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-727",
+        "title": "Google connection stays in memory, emits no secret and clears for other accounts and sign-out",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-728",
+        "title": "the confirmed request uses the connected key or a one-time override, without a public key getter",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-729",
+        "title": "disabling experimental backgrounds clears its key and blocks paid requests including one-time overrides",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-730",
+        "title": "IRL caches stay independent of illustrated and clean edits with the same original source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-731",
+        "title": "retrying an unavailable visual search does not restore its incomplete cached edit",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-732",
+        "title": "valid descriptive search phrases do not cancel visual discovery and stock searches stay bounded",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-733",
+        "title": "automatic real media reaches the measured speaker edit without leaving an illustration branch in front of it",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-734",
+        "title": "the approved media sequence upgrades without replacing its pictures, timing, transcript evidence or camera measurements",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-735",
+        "title": "photos and video fill every output pixel without stretching and return to camera outside their exact interval",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-736",
+        "title": "real-media overlay paints the complete decoded photograph and travelling credit over the full camera",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-737",
+        "title": "a lower but readable media panel stays visible when moving heads overlap the taller panel",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-738",
+        "title": "historical search keeps native catalogue nouns and does not require misleading modern stock",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-739",
+        "title": "the final media inspection never displays more completed pictures than the sequence contains",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-740",
+        "title": "a finished empty search is retried with a new job while a complete verified result retains its stable identity",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-741",
+        "title": "every complete 6–120 second clip alternates 3–5s visuals and camera, ending on camera",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-742",
+        "title": "one photo insert contains exactly 3 distinct images over 3–5 seconds total",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-743",
+        "title": "rounded video starts are corrected only inside observed bounds and still require independent review",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-744",
+        "title": "coarse candidate screening reaches detailed verification without approving an asset",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-745",
+        "title": "incomplete, duplicated, invented and unverified photo groups are rejected as a whole",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-746",
+        "title": "new edits keep current-time camera, reject graphics, and report missing inserts honestly",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-747",
+        "title": "photo search retains verified rights and thumbnails but rejects unsupported licences and hosts",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-748",
+        "title": "photographic rendering shows the complete image without a generated diagram or title card",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-749",
+        "title": "the reusable 2 GB source limit ignores the retired test override without misrepresenting legacy cloud limits",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-750",
+        "title": "Pro sources up to 2 GB have a matching online allowance and clear cross-device guidance",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-751",
+        "title": "CORS-hidden Content-Range is recoverable only when all bytes match the saved source checksum",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-752",
+        "title": "a lost chunk resumes at that same offset and never appends incomplete or duplicate bytes",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-753",
+        "title": "an exposed wrong range fails closed, and servers returning the complete source are still checksum checked",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-754",
+        "title": "network retries are bounded, inaccessible files and changed accounts cannot silently become missing media",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-755",
+        "title": "an expired private link is refreshed once for the same source, without changing ownership or accepting foreign bytes",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-756",
+        "title": "clip playback renews expired private sources and a retry bypasses a cached source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-757",
+        "title": "a busy live-question model switches promptly to the existing backup",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-758",
+        "title": "Gemini text unavailability uses only the explicitly configured OpenRouter backup",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-759",
+        "title": "an exhausted OpenRouter backup preserves its retry window rather than retrying around it",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-760",
+        "title": "a stalled visual analysis retries the existing Gemini backup without inventing observations",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-761",
+        "title": "per-picture measurements replace sparse guesses and never borrow geometry over camera cuts",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-762",
+        "title": "a missing participant, unknown id or invalid face coordinates stay uncropped",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-763",
+        "title": "conflicting participant labels inside one measured camera shot never create a fictitious two-person stack",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-764",
+        "title": "portrait framing rejects a face-sized camera region and keeps the complete measured head after punch-in",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-765",
+        "title": "face tracking stops at a measured footage cut and resumes only with visible people",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-766",
+        "title": "uncertain, unsampled and conflicting shots preserve the complete source",
+        "result": "passed",
+        "category": "Media, identity & recovery"
+      },
+      {
+        "id": "APP-767",
+        "title": "a three-person panel cannot be reduced to a guessed two-person crop",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-768",
+        "title": "visual type changes invalidate face crops even when a dissolve escapes cut detection",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-769",
+        "title": "one stale face label after a real cut cannot carry the face crop into footage",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-770",
+        "title": "the cut scan distinguishes isolated edits from continuous visual motion",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-771",
+        "title": "footage fits without cropping or distortion and stays above captions",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-772",
+        "title": "footage-only excerpts export without invented faces and retain the approved conversation profile",
+        "result": "passed",
+        "category": "Clips, visuals & delivery"
+      },
+      {
+        "id": "APP-773",
+        "title": "a complete reveal survives subtitle fragmentation into nine rows",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-774",
+        "title": "scouting still rejects missing IDs, reversed ranges, broad passages and fragments",
+        "result": "passed",
+        "category": "Other application checks"
+      },
+      {
+        "id": "APP-775",
+        "title": "ElevenLabs advertises and returns speaker detection for automatic and known counts",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-776",
+        "title": "native Gemini word annotations retain exact times and speaker identifiers",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-777",
+        "title": "audio rate limits honor the provider's retry window",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-778",
+        "title": "short voice samples cannot collapse two source speakers into one label",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-779",
+        "title": "a 45-minute podcast stays within native ASR limits and links swapped labels across the overlap",
+        "result": "passed",
+        "category": "Recording & conversation"
+      },
+      {
+        "id": "APP-780",
+        "title": "quota exhaustion uses native Gemini ASR and advertises safe speaker-pass limits",
+        "result": "passed",
+        "category": "Recording & conversation"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "id": "record",
+      "title": "Record & converse",
+      "path": "assets/walkthrough-record.jpg",
+      "description": "Actual recording UI: grouped answer transcript, co-host question and selected pause timing.",
+      "scope": "A separate retained fictional-bakery QA conversation, 6 Dec 2026.",
+      "sha256": "69dfe6c9a382c696ff02366613c622a36bd99bf30712cbfd45473d471ba3209a",
+      "bytes": 89290,
+      "origin": "Retained synthetic QA screenshot; no customer account or source footage."
+    },
+    {
+      "id": "approve",
+      "title": "Approved clip ready",
+      "path": "assets/walkthrough-approve.jpg",
+      "description": "The completed approval/edit journey exposes its selected clip for inline preview and adjustment.",
+      "scope": "Retained alpha journey, release 890ecdd. This image shows the finished stage after approval, not the candidate-selection screen.",
+      "sha256": "f7c97e34a8c5da99b7b5e08c62248491ecf7f21f0c90ea069ebef0d1f3d5dd12",
+      "bytes": 115610,
+      "origin": "Retained synthetic QA screenshot; no customer account or source footage."
+    },
+    {
+      "id": "editor",
+      "title": "Review in the editor",
+      "path": "assets/walkthrough-editor.jpg",
+      "description": "Actual captioned preview, aspect controls and editing panel around the synthetic QA source.",
+      "scope": "Same retained alpha journey; historical UI text, including the older Google background label, is left unchanged.",
+      "sha256": "718e706cb464cebe916dad1a4a3da5332c1e86a921eb807bd3e35a257340d292",
+      "bytes": 148978,
+      "origin": "Retained synthetic QA screenshot; no customer account or source footage."
+    },
+    {
+      "id": "export",
+      "title": "Export both formats",
+      "path": "assets/walkthrough-export.jpg",
+      "description": "Separate portrait and landscape MP4 outputs are ready after native composition.",
+      "scope": "Same retained alpha journey; the on-screen save refers to its isolated QA runtime, not a new production cloud save.",
+      "sha256": "97aaf954b1968bed53314e7f259e2977f695da2b814b07fb10ab87efa44348a3",
+      "bytes": 72928,
+      "origin": "Retained synthetic QA screenshot; no customer account or source footage."
+    }
+  ],
+  "excerpts": [
+    {
+      "title": "Same-site, expected-owner and per-instance rate guard",
+      "source": "src/lib/guard.ts",
+      "from": 18,
+      "to": 41,
+      "sourceSha256": "cf0ca818ac0d008dbee0b4bd8d907522f6dde6e4f677f9c6378bafd3f8503d00",
+      "content": "    const host = req.headers.get(\"x-forwarded-host\") || req.headers.get(\"host\");\n    return new URL(origin).host === host;\n  } catch {\n    return false;\n  }\n}\n\n/** Returns a response to send instead when the call is refused, or null to carry on. */\nexport function guard(req: Request, perMinute: number): NextResponse | null {\n  if (!sameSite(req)) return NextResponse.json({ error: \"Not allowed.\" }, { status: 403 });\n  const expectedOwner=req.headers.get(\"x-micast-owner\");\n  if(expectedOwner&&expectedOwner!==sessionEmail(req))return NextResponse.json({error:\"The signed-in account changed during this work. Return to the original account to continue.\"},{status:403});\n  const ip = (req.headers.get(\"x-forwarded-for\") || \"\").split(\",\")[0].trim() || req.headers.get(\"x-real-ip\") || \"local\";\n  // Co-Cast: each route counts on its own, so speech-to-text during a recording never uses up the co-host's or sign-in's calls\n  let route = \"\";\n  try {\n    route = new URL(req.url).pathname;\n  } catch {}\n  const key = route + \" \" + ip;\n  const now = Date.now();\n  const h = hits.get(key);\n  if (!h || now > h.reset) hits.set(key, { n: 1, reset: now + 60_000 });\n  else if (++h.n > perMinute) return NextResponse.json({ error: \"Too many requests. Try again in a minute.\" }, { status: 429 });\n  if (hits.size > 5000) for (const [k, v] of hits) if (now > v.reset) hits.delete(k);",
+      "sha256": "9087871ff45c9addfe2bb9e2b244c0db58e6fa2915ef2aeb1d30e928e7e06dbe"
+    },
+    {
+      "title": "Bound streamed request bytes before full parsing",
+      "source": "src/lib/request-body.ts",
+      "from": 1,
+      "to": 15,
+      "sourceSha256": "2947eae4d0ca3022c72d35b78e63a6e4389f9324b5db5b6974180fd418fa7908",
+      "content": "/** Bound bytes while reading, before parsing or allocating the complete untrusted request. */\nexport class RequestBodyTooLarge extends Error { constructor(){super(\"This request exceeds the allowed size.\");} }\nexport async function requestBytes(request:Request,maximum:number):Promise<ArrayBuffer>{\n  const declared=request.headers.get(\"content-length\");\n  if(declared&&(!/^\\d+$/.test(declared)||!Number.isSafeInteger(Number(declared))||Number(declared)>maximum))throw new RequestBodyTooLarge();\n  const reader=request.body?.getReader();if(!reader)return new ArrayBuffer(0);\n  const parts:Uint8Array[]=[];let length=0,complete=false;\n  try{\n    for(;;){const value=await reader.read();if(value.done){complete=true;break;}length+=value.value.byteLength;if(length>maximum)throw new RequestBodyTooLarge();parts.push(value.value);}\n  }finally{if(!complete)await reader.cancel().catch(()=>{});reader.releaseLock();}\n  const output=new Uint8Array(length);let at=0;for(const part of parts){output.set(part,at);at+=part.length;}return output.buffer;\n}\nexport async function requestText(request:Request,maximum:number){return new TextDecoder().decode(await requestBytes(request,maximum));}\n",
+      "sha256": "eb2a38c8c18addec14ed70bf7f6648901bf1a4cd0af967d8517eba64e067806f"
+    },
+    {
+      "title": "Owner-scoped saved editing job and guarded execution",
+      "source": "src/app/api/editing/jobs/route.ts",
+      "from": 15,
+      "to": 35,
+      "sourceSha256": "5d20f91d53809057c6c3f114642046189e9e8b4ecff1db686b0b104f34cf0ee3",
+      "content": "function access(req:Request){\n  if(!localJobsEnabled())return NextResponse.json({error:'The saved editing worker is unavailable.'},{status:404});\n  const refused=guard(req,120);if(refused)return refused;\n  return sessionEmail(req)||NextResponse.json({error:'Sign in again to recover this edit.'},{status:401});\n}\nexport async function POST(req:Request){\n  const owner=access(req);if(typeof owner!=='string')return owner;\n  try{\n    const parsed=z.object({id:z.string().refine(validJobId),retry:z.boolean().optional(),input:editingJobInput})\n      .safeParse(JSON.parse(await requestText(req,12*1024*1024)));\n    if(!parsed.success)return NextResponse.json({error:'The camera and footage evidence could not be read.'},{status:400});\n    const {id,input,retry}=parsed.data;\n    const job=await jobs.start(owner,id,input,async()=>{\n      const response=await cohost(new Request(new URL('/api/cohost',req.url),{method:'POST',headers:req.headers,\n        body:JSON.stringify({action:'edit',words:input.words,frames:input.frames,sourceCuts:input.sourceCuts})}));\n      const data=await response.json();\n      if(!response.ok||!data.analysis)throw new Error(data.error??'Camera verification did not finish. Retry Auto edit.');\n      return data.analysis;\n    },retry===true);\n    return NextResponse.json({id:job.id,state:job.state},{status:202,headers:{'Cache-Control':'no-store'}});\n  }catch(error){return NextResponse.json({error:error instanceof RequestBodyTooLarge?'The editing evidence is too large.':'The saved edit could not start.'},",
+      "sha256": "b661b2744a28e14bc1c18ce9b28cc5091a5e7a21a241628e728ba00bc413e604"
+    },
+    {
+      "title": "Voice authorization and text handling boundary",
+      "source": "src/app/api/voice/route.ts",
+      "from": 24,
+      "to": 40,
+      "sourceSha256": "8896af401b56614679d6e1679a7055035306b971c4339161893b2d7c796d7715",
+      "content": "export function POST(req: Request) { return withUsage(req, () => handle(req)); }\nasync function handle(req: Request) {\n  const refused = guard(req, 40) || requireSignIn(req);\n  if (refused) return refused;\n  if (!provider()) return NextResponse.json({ error: \"Your AI co‑host’s voice isn’t set up on this site yet.\" }, { status: 503 });\n  let body: { text?: unknown; voice?: unknown };\n  try {\n    body = await req.json();\n  } catch {\n    return NextResponse.json({ error: \"Invalid request.\" }, { status: 400 });\n  }\n  const text = typeof body.text === \"string\" ? body.text.trim().slice(0, 400) : \"\";\n  // Older tabs may still send a retired selection; keep the same tested co-host voice.\n  const voice:VoiceId = \"warm\";\n  if (!text) return NextResponse.json({ error: \"Nothing to say.\" }, { status: 400 });\n\n  const key = `${provider()}|${voice}|${text}`;",
+      "sha256": "fbec8270141db63bbe25f87764dc356fd83b695018348822e91eb63c5153502f"
+    }
+  ],
+  "rights": "Evaluation-only authored UI, synthetic visuals and source evidence. The shareable video has no audio; the voiced QA original is excluded from the site and repository file sets.",
+  "rightsReview": {
+    "checkedDate": "2026-12-07",
+    "disposition": "Unverified voice redistribution avoided by exclusion, not asserted as legally cleared.",
+    "publicVideo": {
+      "path": "assets/qa-export-silent.mp4",
+      "hasAudio": false,
+      "videoPacketsUnchanged": true,
+      "originalUnchanged": true
+    },
+    "excluded": [
+      "assets/qa-export.mp4"
+    ],
+    "otherAssets": "Authored atlas/UI screenshots, fictional QA text/shapes and selected project source excerpts. No customer recordings, stock footage, model weights, font software or speech engine are bundled.",
+    "references": [
+      "https://learn.microsoft.com/en-us/uwp/api/windows.media.speechsynthesis.speechsynthesizer",
+      "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository"
+    ]
+  }
+}

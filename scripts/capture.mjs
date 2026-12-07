@@ -1,0 +1,31 @@
+import {launchBrowser,base} from './browser-runtime.mjs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
+const browser=await launchBrowser();
+try{
+  const page=await browser.newPage({viewport:{width:1600,height:1050}});
+  await page.goto(base+'/#overview',{waitUntil:'networkidle'});
+  await page.locator('[data-node="record"]').waitFor();
+  await page.keyboard.press('Control+k');assert(await page.locator('#search-dialog').isVisible());
+  await page.keyboard.press('Escape');assert(!await page.locator('#search-dialog').isVisible());
+  await page.locator('[data-map-mode="system"]').click();
+  await page.locator('[data-node="storage"]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#inspector h2').innerText(),'Private cloud media');
+  await page.locator('[data-action="close-details"]').click();
+  await page.locator('[data-map-mode="workflow"]').click();
+  await page.locator('[data-action="fullscreen"]').click();assert(await page.evaluate(()=>!!document.fullscreenElement));
+  await page.evaluate(()=>document.exitFullscreen());
+  await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>document.querySelector('#system-map').getAttribute('viewBox')==='0 0 360 1220');
+  await page.setViewportSize({width:1600,height:1050});await page.waitForFunction(()=>document.querySelector('#system-map').getAttribute('viewBox')==='0 0 1000 680');
+  await page.screenshot({path:path.join(root,'artifacts/desktop-overview.png'),fullPage:true});
+  await page.locator('#nav [data-nav="providers"]').click();await page.screenshot({path:path.join(root,'artifacts/desktop-providers.png'),fullPage:true});
+  await page.locator('#nav [data-nav="journeys"]').click();await page.locator('[data-journey="editing"]').click();await page.screenshot({path:path.join(root,'artifacts/desktop-journey.png'),fullPage:true});
+  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  await phone.goto(base+'/#overview',{waitUntil:'networkidle'});await phone.locator('[data-node="record"]').waitFor();
+  await phone.screenshot({path:path.join(root,'artifacts/phone-overview.png'),fullPage:true});
+  await fs.writeFile(path.join(root,'artifacts/keyboard-resize-check.json'),JSON.stringify({ok:true,checks:['Keyboard search and Escape','Keyboard component selection','Full-screen map','Phone/desktop responsive geometry after resize','Clean desktop and phone screenshots']},null,2));
+  console.log('Clean desktop/phone screenshots saved. Keyboard search, Escape, graph selection, responsive resizing and full-screen map passed.');
+}finally{await Promise.all(browser.contexts().map(context=>context.close()));await browser.close();}

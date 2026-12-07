@@ -1,0 +1,2 @@
+# Keep the review patch fingerprint stable across Windows and clean checkouts.
+proposals/*.patch text eol=lf

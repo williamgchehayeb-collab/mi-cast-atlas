@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10234b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="Explore the complete Mi-Cast architecture: workflows, browser engines, API, storage, providers, security and deployment. A local, source-backed system atlas.">
+  <title>Mi-Cast · System Atlas</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./briefing.css">
+  <link rel="stylesheet" href="./handover.css">
+  <link rel="stylesheet" href="./guided.css">
+  <link rel="stylesheet" href="./guided-polish.css">
+  <link rel="stylesheet" href="./cto-review.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#briefing"><img src="./favicon.svg" width="38" height="38" alt=""><span>Mi-Cast<small>SYSTEM ATLAS</small></span></a>
+    <div class="nav-caption">EXPLORE THE SYSTEM</div>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Explore system</button>
+    <nav id="nav"></nav>
+    <div class="sidebar-bottom"><span class="snapshot-dot"></span><div>Source snapshot<small id="sidebar-revision">Reading inventory…</small></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb">Mi-Cast <span>/</span> <span id="section-name">CTO briefing</span></div>
+      <button id="search-open" class="search-trigger" disabled><span data-icon="search"></span><span>Search the system</span><kbd>Ctrl K</kbd></button>
+      <button id="download" class="icon-button" aria-label="Download sanitized architecture snapshot" title="Download architecture snapshot" disabled><span data-icon="download"></span></button>
+    </header>
+    <main id="main" tabindex="-1"><div class="initial-loading">Opening the system atlas…</div></main>
+    <footer><span>Built from source. No private data. No paid calls.</span><span id="footer-source"></span></footer>
+  </div>
+  <dialog id="search-dialog" aria-labelledby="search-label">
+    <div class="search-top"><span data-icon="search"></span><label class="sr-only" id="search-label" for="global-search">Search components, workflows, API routes and source files</label><input id="global-search" placeholder="Search a component, API, file or setting…" autocomplete="off"><button class="icon-button" id="search-close" aria-label="Close search"><span data-icon="close"></span></button></div>
+    <div id="search-results" role="region" aria-label="Search results"></div>
+    <div class="search-hint">Search the complete source inventory · Esc to close</div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

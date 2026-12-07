@@ -1,0 +1,43 @@
+{
+  "scope": "Retained local CTO presentation checks; the later owner-authorized GitHub publication is verified separately.",
+  "date": "7 December 2026",
+  "checks": [
+    "Fresh 73-file isolated local checkout passes all seven dependency-free public check groups. No private source, media, keys or package installs are required.",
+    "108 completed browser groups: 96 across all six default atlas suites plus 12 explicitly enabled CTO presentation/local listening/access-control checks. Existing Edge Chromium on desktop and phone touch emulation.",
+    "The opening shows actual application imagery earlier, with concrete purpose, visible Mi-Cast contribution and compact phone navigation. All original atlas areas and source references remain available.",
+    "Three observed UI-stage intervals match retained timestamps. One run per viewport, offline speech/local ASR scope and missing hardware identity stay explicit; cost per podcast, latency distributions, concurrency and physical Safari remain pending.",
+    "The local conversation and matching export played with decoded, unmuted audio on both viewports. Audio is opt-in localhost evaluation only, not part of the shareable package.",
+    "Default server startup disables private listening. Cross-site, mismatched-origin and unexpected-host requests are denied; private media supports byte ranges and original private paths are not served.",
+    "The voice request-cap proposal passed 12 isolated tests with stubbed authentication/speech and zero provider calls. Its patch/source fingerprints match; it is not applied to the indexed application or deployed.",
+    "Pilot gates identify proposed responsibility, experiment and pass criteria for tenant/recovery safety, bounded requests/spending, sanitized observability and representative measurements. The device-benchmark review request assumes no Dell participation or hardware support.",
+    "Approval-gated illustrations, hover/pinning, keyboard focus, compact phone summaries, all guided choices/references and 320–1600px tested layouts remain functional. All completed browser receipts record zero page errors and external requests.",
+    "Local validation made no paid provider calls, package installs or private recording/application changes. The later owner-authorized atlas publication is separate from these retained results; Mi-Cast production remains unchanged."
+  ],
+  "limit": "Phone means Chromium touch emulation, not physical Safari. These presentation and isolated proposal checks do not certify production security, cloud lifecycle, capacity or cost. 6 passing default runners required bounded shutdown cleanup of their own browser child trees; see the combined runner summary. Private audio is excluded from clean checkouts.",
+  "reports": [
+    {
+      "report": "cto-upgrade-20261207/browser-summary.json",
+      "groups": 108,
+      "passed": true
+    },
+    {
+      "report": "cto-upgrade-20261207/cto-ui-check.json",
+      "groups": 12,
+      "passed": true
+    },
+    {
+      "report": "data/voice-cap-proof.json",
+      "fixtureChecks": 12,
+      "passed": true
+    }
+  ],
+  "fullAtlasBrowserRerun": true,
+  "publication": {
+    "authorized": true,
+    "date": "7 December 2026",
+    "repository": "https://github.com/williamgchehayeb-collab/mi-cast-atlas",
+    "host": "GitHub Pages",
+    "privateAudioIncluded": false,
+    "productionApplicationIncluded": false
+  }
+}

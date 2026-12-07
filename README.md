@@ -1,5 +1,112 @@
-# Mi-Cast security reporting
+# Mi-Cast System Atlas
 
-This repository is reserved for private security reporting. The Mi-Cast architecture atlas remains local; no application source, recordings, videos, API keys or customer data are included here.
+An interactive architecture atlas for technical review, separate from the deployable Mi-Cast application. The app and recordings remain untouched. The repository contains sanitized receipts, four selected source excerpts, archived screenshots and a silent derivative of one synthetic QA export; no service credentials, customer accounts, user media, private transcripts or environment files are bundled. Evaluation-only reuse terms are in LICENSE.
 
-If private vulnerability reporting is enabled, use **Security → Advisories → Report a vulnerability**. Describe the affected product/revision, expected boundary and a minimal synthetic reproduction. Do not open a public issue containing vulnerability details.
+**Hosted review:** https://williamgchehayeb-collab.github.io/mi-cast-atlas/
+
+The site is hosted by GitHub Pages and stays available while the author’s PC is off. Its QA video is the approved silent copy; local listening files are not uploaded.
+
+## Open locally
+
+Requires Node.js 22 or newer. There are **no packages to install**.
+
+```sh
+npm start
+```
+
+Open **http://127.0.0.1:43990**. The server binds only to the local machine. Set `ATLAS_PORT` to use another port. Keep the local server running while viewing the site.
+
+Run `npm run check` from a fresh checkout without installing packages or supplying private files. `npm run check:clean` creates and validates an isolated local Git checkout with no remote. Optional browser tests have separate tooling requirements, documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## CTO review path
+
+The opening puts the actual product screenshot first on phones and beside the explanation on desktop. Mi-Cast's conversation logic, creator approval and media continuity are visible in the main walkthrough. Compact phone navigation opens with **Explore system**.
+
+Evidence shows three observed UI-stage intervals from each retained QA run. The method disclosure states the workload, offline speech/local ASR scope, missing hardware identity and one-run sample size. Representative podcast cost, response distributions, concurrency and real-phone baselines stay pending. No new performance or cost claim is inferred from the 780 application checks.
+
+The final chapter includes four pilot gates with proposed responsibility, experiments and pass criteria, followed by one bounded technical request: help define a representative-device benchmark for browser transcription and native export. It does not imply Dell participation, hardware access or accelerator support. Basic sanitized diagnostics and budget/failure checks belong before a pilot.
+
+### Optional local listening
+
+The shareable package keeps its silent QA fixture. An operator can explicitly enable a separate localhost-only listening view with `ATLAS_LOCAL_REVIEW=1` plus absolute `ATLAS_REVIEW_CONVERSATION` and `ATLAS_REVIEW_EXPORT` paths to authorized synthetic QA files. No private media path is bundled or returned to the browser. Both files must be regular MP4/WebM files of at most 64 MiB. The server stays bound to localhost and denies cross-site, mismatched-origin and unexpected-host private-media requests.
+
+With that opt-in, Product offers **Conversation with sound** and **Finished clip with sound** from the same retained QA journey. They are separate saved artifacts, not one continuous screen recording. Audio redistribution rights remain unverified; the audio is excluded from publication manifests and clean checkouts. Default startup disables private playback. The original source and exports are read without modification.
+
+### Voice-request hardening proposal
+
+`proposals/voice-request-cap.patch` adds an 8 KiB streaming byte cap before parsing the voice JSON, using the existing request-body helper. `data/voice-cap-proof.json` records 12 isolated tests with stubbed authentication/synthesis and zero provider calls. Its source fingerprint matches the indexed handler. The patch is not applied to that application snapshot or deployed. These fixture tests do not establish global budgets, production tenant isolation or a Next server integration result.
+
+## Guided visual walkthrough
+
+The opening view shows one of five chapters at a time. Use **Next / Back** or the numbered chapter strip. Each starts with a short explanation and an interactive visual:
+
+- **The product:** six selectable stages with actual archived application screenshots.
+- **The architecture:** six choices, each with a visual flow and a short tradeoff.
+- **The data flow:** four workloads; select a compute boundary or follow individual data handoffs.
+- **The evidence:** inspect both output formats, original integrity and the five remaining validation gaps. The silent QA clip opens in a focused player.
+- **What comes next:** select the current alpha, validation or conditional scaling phase; reveal each completion gate as needed.
+
+The **Technical reference** disclosure in each chapter retains the full explanations, source links, screenshots, measurements and evidence. Hover over a card for system details; click to pin them open. Keyboard focus also reveals details, Enter pins them and Escape closes them. On phones, tap to open a readable detail sheet. Implementation links open the corresponding source record.
+
+Details occupy a reserved reader column on wide screens and an inline reader on smaller desktops, keeping headings and diagrams unobstructed. Phones open a compact summary with expandable technical details and keep the selected step visible. Keyboard focus uses a dashed outline; the inspected step uses a blue fill. Cost quotes use a receipt icon.
+
+Directional light trails and timed icon highlights illustrate the flow. Approval and experimental-generation illustrations stop at the approval gate until **Confirm in demo** is clicked; **Replay illustration** starts again. These buttons control the illustration only. Motion starts unless reduced motion is requested, and **Pause motion** stops it. Motion never advances sections or makes a model request. Larger, darker text and shorter phone navigation labels improve readability. Deep links, search and the complete atlas navigation remain available.
+
+## Explore the full atlas
+
+- **CTO briefing (start here):** five sections covering product purpose and a six-step demonstrated journey, six architecture decisions with tradeoffs, four compute/data scenarios, bounded release evidence and a three-stage production roadmap. Every proposed milestone has a validation gate. The retained QA video is synthetic test material, not customer footage or a product-quality showcase.
+- **System overview:** start with the six-stage recording/upload → transcription → approval → editing → preview → export workflow, or switch to all 20 components. The complete system has five purpose groups: workspace/access, recording/conversation, media/recovery, clips/visuals and preview/delivery. Each card still identifies its runtime. Filter to one group or select a component to reveal only its direct connections; journey traces show relevant relationships. The map starts at full width; selecting a component opens a short summary. Expand technical details for implementation/source references, or hide the panel to reclaim the space. On phones, groups stack vertically inside a scrollable board. Zoom and full-screen remain available.
+- **User journeys:** recording/live co-host, upload/recovery, clip approval/edit/export, optional backgrounds and interruptions.
+- **API explorer:** nine source-reviewed critical contracts with access, limits, retry/failure behavior and fictional examples, plus all 32 indexed routes. This is documentation, not a live API client.
+- **Backend & APIs:** 22 named integrations/engines, including OpenRouter, Google Gemini, ElevenLabs, Anthropic, OpenAI, fal, experimental Gemini Omni Flash, Supabase Auth/database/storage, Render, Resend, Commons, NASA, Mixkit and the local/browser paths. Inspect inputs, outputs, endpoints, credential ownership, costs, fallback behaviour, internal routes and source references. Includes request-flow diagrams, observed public model/capability values, source defaults and a classified external-host audit.
+- **Data & security:** media lifecycle, SQL declarations, identity boundaries, a threat/control/residual-risk table and configuration **names only**.
+- **Source inventory:** modules, screens, migrations and operations scripts. Search static imports/exports and inspect file fingerprints.
+- **Runtime & readiness:** deployment/build flow, browser/server/cloud/worker boundaries, dependencies, source coverage and explicitly dated release evidence.
+
+Use **Ctrl K** (or **/**) to search. Source references open the matching metadata record. The download icon exports a sanitized architecture JSON snapshot. The page can also be printed.
+
+Briefing tabs, decisions, compute scenarios, screenshot selection, backend views/service contracts, data tabs and critical API contracts have shareable URL state. For example: `/#briefing?tab=evidence`, `/#providers?tab=models`, `/#api?contract=voice`. Phone tables show a scroll cue and can receive keyboard focus when wider than the viewport.
+
+## Accuracy and scope
+
+The site represents the code snapshot identified in `data/inventory.json`. It is **not a live health, credit, billing or production-configuration monitor**. Optional provider/worker implementations do not imply those services are deployed. Source model identifiers and package ranges are not independently verified current offers.
+
+The metadata inventory covers `src/**`, scripts, SQL migrations, designed screens and the public app shell. Four exact, fingerprinted source excerpts are separately included in `data/review-bundle.json`; the remaining source index is metadata. Dependencies, vendor assets, generated bundles, private fixtures/runtime data and environment files are excluded. Extraction does not resolve every dynamic import or endpoint. SQL columns show recognized base declarations, not an introspected production schema. Diagram connections are major relationships, not a full call graph.
+
+Retained release evidence is labelled as prior verification. A physically interrupted iPhone was not tested in that release. No universal first-preview or voice latency guarantee is implied. The evidence section separates source-backed design, retained measurements, current documentation and proposed validation. The stage timings are single UI-run observations, not isolated provider latencies or performance percentiles. Zero-price QA requests do not establish representative podcast costs. No Dell hardware, accelerator or NPU performance is claimed.
+
+The provider display name is **Gemini Omni Flash**, verified against [Google's model documentation](https://aistudio.google.com/docs/models/gemini-omni-flash) on 7 December 2026, model `gemini-omni-1.2-flash`. The Mi-Cast integration remains experimental; this documentation check did not generate video, validate prices or retest identity preservation. Internal `omni` route and configuration identifiers are preserved.
+
+`data/briefing-evidence.json` contains bounded retained measurements. `data/review-bundle.json` contains all 780 recorded application case titles, commands, scope, source revision and display categories. `data/atlas-validation.json` records the separate local atlas checks. Original private reports are omitted; their hashes alone do not let an outsider rerun application tests. Public checks validate the bundled contracts, receipts and media hashes. Optional `npm run verify:private -- /path/to/reports` verifies the original private evidence locally. See CONTRIBUTING.md for explicit generator arguments.
+
+## Refresh the inventory
+
+```sh
+node scripts/inventory.mjs "C:/path/to/mi-cast-checkout"
+npm run check
+```
+
+The generator reads only explicitly scoped source files and `package.json`, records Git HEAD, extracts metadata and hashes, and writes `data/inventory.json`. It never loads `.env` or executes application/provider code. After an inventory refresh, review curated explanations in `architecture.js` against changed source. Automatically extracted names do not guarantee the explanations are still current.
+
+## Repository preparation
+
+`publication.json` lists the exact site and prospective repository file sets. The user authorized publishing the reviewed atlas source and approved silent assets to the existing public repository and GitHub Pages on 7 December 2026. Work notes/artifacts and the voiced QA export are excluded. Use the listed set for any later handover; do not copy the whole working folder. [PUBLICATION.md](PUBLICATION.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), LICENSE and [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md) define the boundaries. The candidate video has no audio because Windows voice-output redistribution was not established.
+
+The [GitHub repository](https://github.com/williamgchehayeb-collab/mi-cast-atlas) was first created with three security-reporting documents. Private reporting was enabled and read back as enabled on 7 December 2026. The later explicit publication request authorizes the reviewed atlas package; private media and the Mi-Cast application are excluded. The existing application repository remains private. See SECURITY.md for the private reporting route.
+
+The page uses bundled same-origin assets and system fonts; it makes no provider or cross-origin requests. It uses no analytics, paid model calls or external JS/CDN runtime. GitHub Pages serves the listed site files from the gh-pages branch. The included local server uses an allowlist to avoid serving scripts, work notes or review artifacts.
+
+## Backend evidence
+
+`backend.js` contains curated source-backed integration contracts. `data/backend-audit.json` indexes quoted HTTP(S) host references and source model defaults; SDK/computed destinations are documented by the curated contracts. References are classified so licence URLs, setup links, SVG namespaces, local/QA addresses and legacy origins are not presented as production APIs.
+
+`data/public-status.json` is a dated, allowlisted snapshot of public capability endpoints. It reports names/booleans only. A capability flag is not an end-to-end test; an unavailable provider probe remains unknown. Models routed through OpenRouter do not establish a direct provider API connection. Source defaults and experimental identifiers are not independently verified current product offers. No credentials, recordings, account records, balances or private deployment settings were read.
+
+Optional refresh commands (the generated JSON is already included for viewing):
+
+```sh
+node scripts/backend-inventory.mjs "C:/path/to/mi-cast-checkout"
+node scripts/collect-public-status.mjs
+```
+
+The source auditor uses the TypeScript compiler already installed in the Mi-Cast checkout to inspect string/template literals without executing application code. The public-status collector makes only GET capability/version requests; it never generates voice/video or invokes a model. The atlas browser itself reads only the bundled snapshot files.
