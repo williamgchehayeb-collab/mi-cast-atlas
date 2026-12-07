@@ -322,5 +322,368 @@
     "approval": "assets/podcast-approval.jpg",
     "editor": "assets/podcast-editor.jpg",
     "exports": "assets/podcast-exports.jpg"
+  },
+  "styleShowcase": {
+    "version": 2,
+    "styles": [
+      {
+        "id": "clean",
+        "name": "Clean clips",
+        "status": "Actual automatic result",
+        "description": "Original camera, readable captions and purposeful framing.",
+        "media": {
+          "landscape": {
+            "path": "assets/podcast-landscape.mp4",
+            "poster": "assets/podcast-landscape.jpg",
+            "bytes": 12596119,
+            "sha256": "7efaef9d19c253dee7433b443beb301cac872859c8b0dbb7b64055d30c0864be",
+            "duration": 34.566667,
+            "width": 1920,
+            "height": 1080,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          },
+          "vertical": {
+            "path": "assets/podcast-vertical.mp4",
+            "poster": "assets/podcast-vertical.jpg",
+            "bytes": 12910519,
+            "sha256": "5544b8776c6ea20dc1ae9eb3e3670be2a851ffb2255d1a0ccc72fecb179965b0",
+            "duration": 34.566667,
+            "width": 1080,
+            "height": 1920,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          }
+        },
+        "stage": "recorded"
+      },
+      {
+        "id": "visual-story",
+        "name": "Visual Storytelling",
+        "status": "3 automatic illustrated moments",
+        "description": "Climate and science illustrations timed from the spoken words.",
+        "note": "Three automatically timed globe/microscope moments. New topic icons and spacing rules are tested locally; this is a pending engine upgrade, not a claim that the live editor already supports every abstract topic.",
+        "media": {
+          "landscape": {
+            "path": "assets/podcast-visual-story-v2-landscape.mp4",
+            "poster": "assets/podcast-visual-story-v2-landscape.jpg",
+            "bytes": 12240834,
+            "sha256": "a309eab3369d0daf8d18bda952bbe427379eb73c52c0fc64f707fdd8dabf18af",
+            "duration": 34.566667,
+            "width": 1920,
+            "height": 1080,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          },
+          "vertical": {
+            "path": "assets/podcast-visual-story-v2-vertical.mp4",
+            "poster": "assets/podcast-visual-story-v2-vertical.jpg",
+            "bytes": 12286159,
+            "sha256": "b17c0f616e047c334b5f0e3add072569c2d646f4aa4f203fe900ffbd09c14ebd",
+            "duration": 34.566667,
+            "width": 1080,
+            "height": 1920,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          }
+        },
+        "proof": {
+          "nativeExport": true,
+          "handAuthoredPlan": false,
+          "engineVersion": 60,
+          "illustrationCount": 3,
+          "sequenceCount": 0,
+          "quality": "ready",
+          "coverage": {
+            "speaker": 76,
+            "originalFootage": 0,
+            "addedFootage": 0,
+            "graphics": 24,
+            "portrait": 0,
+            "other": 0
+          }
+        },
+        "assets": [],
+        "stage": "refining"
+      },
+      {
+        "id": "irl-visual",
+        "name": "IRL visual editor",
+        "status": "2 photo sequences · 6 photos",
+        "description": "Full-screen climate-topic photos, with returns to the original camera.",
+        "note": "2 sequences of three distinct photographs, about 3.8 seconds per sequence. Ice and glacier views are illustrative climate-topic context, not evidence of a trend or the speaker’s opinions. The original camera remains in two other intervals where no complete sequence passed; coverage is still limited.",
+        "media": {
+          "landscape": {
+            "path": "assets/podcast-irl-visual-v3-landscape.mp4",
+            "poster": "assets/podcast-irl-visual-v3-landscape.jpg",
+            "bytes": 12367507,
+            "sha256": "d93b942b2ead2f205310b7de6932631dc975dc0e7f594122b343f8f562d1a6cf",
+            "duration": 34.566667,
+            "width": 1920,
+            "height": 1080,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          },
+          "vertical": {
+            "path": "assets/podcast-irl-visual-v3-vertical.mp4",
+            "poster": "assets/podcast-irl-visual-v3-vertical.jpg",
+            "bytes": 11630764,
+            "sha256": "3a2425454f1bab1363adc30a9bedbca9328969c5f967d4e8c13c7c9603b177cd",
+            "duration": 34.566667,
+            "width": 1080,
+            "height": 1920,
+            "videoCodec": "h264",
+            "audioCodec": "aac"
+          }
+        },
+        "proof": {
+          "nativeExport": true,
+          "handAuthoredPlan": false,
+          "engineVersion": 2,
+          "illustrationCount": 0,
+          "sequenceCount": 2,
+          "quality": "limited",
+          "coverage": {
+            "speaker": 78,
+            "originalFootage": 0,
+            "addedFootage": 22,
+            "graphics": 0,
+            "portrait": 0,
+            "other": 0
+          }
+        },
+        "assets": [
+          {
+            "id": "ac81dc77af37d34b953023c58c3abe50574ab412c7f4f6125297683f95693b5e",
+            "title": "Sofia Massif and Sofia Glacier, Karachay-Cherkessia, Caucasus Mountains",
+            "source": "https://commons.wikimedia.org/?curid=99193060",
+            "credit": "© Vyacheslav Argenberg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "Sofia Massif and Sofia Glacier, Karachay-Cherkessia, Caucasus Mountains",
+              "author": "© Vyacheslav Argenberg",
+              "source": "https://commons.wikimedia.org/?curid=99193060",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 720,
+            "sha256": "9c706fbaadcf617670ca5906e070668e1a5273681b635999a9e0675c946228aa",
+            "sourceFingerprint": "ea08fcac95016c75953072587a03e1bde67ac39eb16f207daeabcc549fb02464",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          },
+          {
+            "id": "d980613438cd0a1159d3e3fbf45eec429fc35083de01bc923d20edfd9aba60a3",
+            "title": "Ice, Frozen Sea of Azov, Russia",
+            "source": "https://commons.wikimedia.org/?curid=128258565",
+            "credit": "© Vyacheslav Argenberg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "Ice, Frozen Sea of Azov, Russia",
+              "author": "© Vyacheslav Argenberg",
+              "source": "https://commons.wikimedia.org/?curid=128258565",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 850,
+            "sha256": "5aca9e34730b5d7519829724567b802b8c77505461a8aed3f5b688eb22570b27",
+            "sourceFingerprint": "f9ef0198471c2301b15857cbee2e195ceb24dcc7b0280b25d2a6b23255a13772",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          },
+          {
+            "id": "223852ad0da186b6c1c59e679a18030b58d45a74b051682165e681627b22bae4",
+            "title": "View of glacier in Skaftafell National Park, Hornafjörður municipality, Iceland, 20240719 1810 2813",
+            "source": "https://commons.wikimedia.org/?curid=159935178",
+            "credit": "Jakub Hałun",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "View of glacier in Skaftafell National Park, Hornafjörður municipality, Iceland, 20240719 1810 2813",
+              "author": "Jakub Hałun",
+              "source": "https://commons.wikimedia.org/?curid=159935178",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 648,
+            "sha256": "ee51ea035cd64501c1a3627495c1f9a68aef4ceb5cf2869d01b73268d8f57364",
+            "sourceFingerprint": "9ab0b3392cc36b86430bb6fe56f6ff7ce8d53f8bd36dc77baa4c3e5e8dac13db",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          },
+          {
+            "id": "2dc8d31e78fca1844c43e2909c5c81eaf9187485ab0e67dd6774f0dbc3bdc65b",
+            "title": "Athabasca Glacier from the valley floor, Jasper National Park, Alberta, Canada",
+            "source": "https://commons.wikimedia.org/?curid=195785357",
+            "credit": "Ethan Sahagun",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "Athabasca Glacier from the valley floor, Jasper National Park, Alberta, Canada",
+              "author": "Ethan Sahagun",
+              "source": "https://commons.wikimedia.org/?curid=195785357",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 582,
+            "sha256": "2a5b5cffa903036471f34f8cd31dbfa79569729967e78ae5e8a942221eb5359b",
+            "sourceFingerprint": "d22da26fd8ada89bd3401be3f98411f034a8390b84e74cec0f9661193ac80978",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          },
+          {
+            "id": "af2fe2b88fe9cf06bee6dc97fbddfe1ed01cc0f12a66ef77dc7cc06421192cbe",
+            "title": "Gokyo Ri summit, Gokyo Lake, Nepal, Himalayas",
+            "source": "https://commons.wikimedia.org/?curid=124751480",
+            "credit": "© Vyacheslav Argenberg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "Gokyo Ri summit, Gokyo Lake, Nepal, Himalayas",
+              "author": "© Vyacheslav Argenberg",
+              "source": "https://commons.wikimedia.org/?curid=124751480",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 854,
+            "sha256": "8898a61ec308e61ddc27782a56c5849f6d176d150daeec93d247911b6aab64f3",
+            "sourceFingerprint": "200c0c945110011a4acf2d3f4fddd93a236d6bff71021a7b0974644de6d99506",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          },
+          {
+            "id": "2098005374c292f6b663d2e7424d77b2a6e725324ef20ce2f4f3670c59d0fced",
+            "title": "Ngozumpa Glacier, Nepal, Himalayas",
+            "source": "https://commons.wikimedia.org/?curid=124754998",
+            "credit": "© Vyacheslav Argenberg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseName": "CC BY 4.0",
+            "provider": "commons",
+            "attribution": {
+              "title": "Ngozumpa Glacier, Nepal, Himalayas",
+              "author": "© Vyacheslav Argenberg",
+              "source": "https://commons.wikimedia.org/?curid=124754998",
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "licenseName": "CC BY 4.0",
+              "changes": "Resized and reframed as a silent photograph sequence."
+            },
+            "mediaKind": "photo",
+            "depiction": "footage",
+            "visualStyle": "cinematic",
+            "duration": 5,
+            "width": 1280,
+            "height": 854,
+            "sha256": "68f6c99f980f5525f63f816d4e9b6b08887459565174f03973835265b688ab2c",
+            "sourceFingerprint": "d16f423a41c166378adbe61c8c68b9c3bd5a566f0685cafa5325e36309a35613",
+            "originalWindow": {
+              "from": 0,
+              "to": 5
+            }
+          }
+        ],
+        "stage": "refining"
+      },
+      {
+        "id": "omni",
+        "name": "Google Omni",
+        "stage": "experimental"
+      }
+    ],
+    "omni": {
+      "status": "provider-limit",
+      "design": "assets/omni-studio-directions.png",
+      "approvedConcept": "B: studio + circuit lights",
+      "seconds": 10,
+      "estimatedUsd": 0.9,
+      "approvalBudgetUsd": 1.2,
+      "requestsSubmitted": 1,
+      "retries": 0,
+      "httpStatus": 429,
+      "videoReturned": false,
+      "chargeConfirmed": false,
+      "pricingUrl": "https://aistudio.google.com/docs/models/gemini-omni-flash",
+      "savedSample": {
+        "availableLocally": true,
+        "recordedDate": "28 November 2026",
+        "seconds": 10,
+        "audio": false,
+        "differentSource": true,
+        "sourceSha256": "ba10ea5afa62156879601666e08753ae330201d221c34e84e9fb6ec865e56950",
+        "outputSha256": "1954039d87371b36cf1d583d9e281186d8b4055dd8eac9f22c48afe05df99214",
+        "newGenerationRequests": 0,
+        "originalPublic": false,
+        "resultPublic": true
+      },
+      "publicSample": {
+        "path": "assets/omni-saved-webcam-demo.mp4",
+        "poster": "assets/omni-saved-webcam-demo.jpg",
+        "bytes": 3434504,
+        "sha256": "1954039d87371b36cf1d583d9e281186d8b4055dd8eac9f22c48afe05df99214",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "videoCodec": "h264",
+        "audioCodec": null,
+        "recordedDate": "28 November 2026",
+        "source": "Owner-approved finished webcam test",
+        "newGeneration": false,
+        "rawOriginalIncluded": false
+      }
+    },
+    "proof": {
+      "sourceUnchanged": true,
+      "baseEpisodeUnchanged": true,
+      "productionWrites": 0,
+      "normalStylesFree": true,
+      "physicalPhone": false,
+      "pendingLocalEngine": true
+    }
   }
 }

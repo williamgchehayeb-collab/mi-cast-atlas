@@ -102,7 +102,7 @@ The generator reads only explicitly scoped source files and `package.json`, reco
 
 `publication.json` lists the exact site and prospective repository file sets. The user authorized publishing the reviewed atlas source and approved silent assets to the existing public repository and GitHub Pages on 7 December 2026. Work notes/artifacts and the voiced QA export are excluded. Use the listed set for any later handover; do not copy the whole working folder. [PUBLICATION.md](PUBLICATION.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), LICENSE and [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md) define the boundaries. The candidate video has no audio because Windows voice-output redistribution was not established.
 
-The [GitHub repository](https://github.com/williamgchehayeb-collab/mi-cast-atlas) was first created with three security-reporting documents. Private reporting was enabled and read back as enabled on 7 December 2026. The later explicit publication request authorizes the reviewed atlas package; private media and the Mi-Cast application are excluded. The existing application repository remains private. See SECURITY.md for the private reporting route.
+The [GitHub repository](https://github.com/williamgchehayeb-collab/mi-cast-atlas) was first created with three security-reporting documents. Private reporting was enabled and read back as enabled on 7 December 2026. The later explicit publication request authorizes the reviewed atlas package; raw private media and the Mi-Cast application are excluded; the separately approved finished Omni sample is explicitly listed. The existing application repository remains private. See SECURITY.md for the private reporting route.
 
 The page uses bundled same-origin assets and system fonts; it makes no provider or cross-origin requests. It uses no analytics, paid model calls or external JS/CDN runtime. GitHub Pages serves the listed site files from the gh-pages branch. The included local server uses an allowlist to avoid serving scripts, work notes or review artifacts.
 
@@ -120,3 +120,10 @@ node scripts/collect-public-status.mjs
 ```
 
 The source auditor uses the TypeScript compiler already installed in the Mi-Cast checkout to inspect string/template literals without executing application code. The public-status collector makes only GET capability/version requests; it never generates voice/video or invokes a model. The atlas browser itself reads only the bundled snapshot files.
+
+
+## Editing-style review
+
+At `#tour?stop=edit`, Visual Storytelling and IRL visual editor are labelled **Refining**, and the Gemini Omni Flash panel **Experimental**. The same public-podcast cut shows Clean clips, three illustrated moments, and two sequences of three climate-topic photographs. Both native formats retain the original conversation. Matching is still being refined; camera remains where no complete photo sequence passed. These outputs demonstrate a pending local engine revision, not a new production-app deployment.
+
+The Omni panel replays the owner-approved finished 10-second silent webcam test from28November. It uses separate footage and makes no generation request. The raw webcam original and full recordings stay private; source/result comparison is localhost-only. A later circuit-light request returnedHTTP429 and is documented separately, not claimed as this successful saved sample.

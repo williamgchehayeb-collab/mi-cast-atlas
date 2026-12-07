@@ -1,6 +1,6 @@
 # Local handover and publication boundary
 
-Current authorization: on 7 December 2026 the user requested publishing the reviewed atlas on GitHub so it remains viewable with their PC off. The existing public williamgchehayeb-collab/mi-cast-atlas repository now hosts the sanitized source package; GitHub Pages serves the explicit site-file set from gh-pages. The original security-reporting documents and private reporting are retained. The Mi-Cast application stays private and unchanged. No private recordings, local listening audio, credentials, work notes or runtime data are authorized for publication.
+Current authorization: on 7 December 2026 the user requested publishing the reviewed atlas on GitHub so it remains viewable with their PC off. The existing public williamgchehayeb-collab/mi-cast-atlas repository now hosts the sanitized source package; GitHub Pages serves the explicit site-file set from gh-pages. The original security-reporting documents and private reporting are retained. The live Mi-Cast application stays private and is not deployed by this atlas update. Raw recordings, local listening audio, credentials, work notes and runtime data remain excluded. The specifically approved finished 10-second Omni demonstration is the sole owner-provided webcam-media exception.
 
 `publication.json` explicitly lists the website assets and the separate repository files. `npm run check` validates the list, references, receipt structure and credential patterns. `npm run check:clean` uses only the listed repository files in a new local Git checkout. The site server exposes only the site list. Work notes, artifacts, private QA inputs and application/runtime data are excluded.
 
@@ -25,3 +25,8 @@ The subsequent product-demo update adds a publicly listed CC BY podcast excerpt,
 These are discussion questions, not claims of Dell affiliation, endorsement or verified hardware acceleration.
 
 Optional listening is explicitly a local-review feature. Neither the conversation audio nor voiced export is in the repository/site manifest. Default startup disables their routes; no local environment values or paths may be published. The voice-request patch and sanitized fixture receipt are proposed engineering evidence, not an applied/deployed application change.
+
+
+## Editing-style review release · 7 December 2026
+
+The owner asked to label Visual Storytelling and IRL visual editor Refining, Google Omni Experimental, and share the reviewed atlas with their brother. Publish those labels and retained demonstration exports to the existing public GitHub Pages link. Only the finished, previously reviewed 10-second silent Omni result (`assets/omni-saved-webcam-demo.mp4`) and its poster are included from owner-provided webcam material. The raw original, full recordings and local Original/Omni source switch remain private. No credentials, private authentication, source application code or new generation action are published. The local engine changes are not deployed to the live Mi-Cast app by this release.

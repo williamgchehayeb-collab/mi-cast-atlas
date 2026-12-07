@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10234b">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
-  <meta name="description" content="Explore the complete Mi-Cast architecture: workflows, browser engines, API, storage, providers, security and deployment. A local, source-backed system atlas.">
+  <meta name="description" content="Explore the complete Mi-Cast architecture: workflows, browser engines, API, storage, providers, security and deployment. A read-only, source-backed system atlas.">
   <title>Mi-Cast · System Atlas</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./tour.css">
   <link rel="stylesheet" href="./backend-map.css">
   <link rel="stylesheet" href="./product-demo.css">
+  <link rel="stylesheet" href="./style-showcase.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body class="tour-mode">
@@ -37,7 +38,7 @@
       <button id="download" class="icon-button" aria-label="Download sanitized architecture snapshot" title="Download architecture snapshot" disabled><span data-icon="download"></span></button>
     </header>
     <main id="main" tabindex="-1"><div class="initial-loading">Opening the system atlas…</div></main>
-    <footer><span>Built from source. No private data. No paid calls.</span><span id="footer-source"></span></footer>
+    <footer><span>Source-backed architecture. Saved demos. No live provider calls.</span><span id="footer-source"></span></footer>
   </div>
   <dialog id="search-dialog" aria-labelledby="search-label">
     <div class="search-top"><span data-icon="search"></span><label class="sr-only" id="search-label" for="global-search">Search components, workflows, API routes and source files</label><input id="global-search" placeholder="Search a component, API, file or setting…" autocomplete="off"><button class="icon-button" id="search-close" aria-label="Close search"><span data-icon="close"></span></button></div>

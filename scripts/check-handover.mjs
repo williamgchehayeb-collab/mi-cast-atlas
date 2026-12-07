@@ -22,7 +22,7 @@ for(const f of all){
   assert(!path.isAbsolute(f)&&!f.includes('..')&&!f.includes('\\')&&!/(^|\/)(?:(?:artifacts|node_modules|\.git|WORK\.md)(?:\/|$)|\.env(?:[./]|$))/i.test(f),`Unsafe publication file ${f}`);
   let p=root;for(const component of f.split('/')){p=path.join(p,component);assert(!(await fs.lstat(p)).isSymbolicLink(),`Symlink/junction ${f}`);}
   const bytes=await fs.readFile(p);
-  if(!/\.(?:jpg|mp4)$/.test(f)){const text=bytes.toString('utf8');assert(!/(?:sk-(?:proj-|or-v1-)?[A-Za-z0-9_-]{24,}|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{40,}\.[A-Za-z0-9_-]{30,})/.test(text),`Credential pattern ${f}`);assert(!/C:[\\/](?:Users|AI[\\/]\.micast-local|AI[\\/]Keys)/i.test(text),`Machine/private path ${f}`);}
+  if(!/\.(?:jpg|png|mp4)$/.test(f)){const text=bytes.toString('utf8');assert(!/(?:sk-(?:proj-|or-v1-)?[A-Za-z0-9_-]{24,}|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{40,}\.[A-Za-z0-9_-]{30,})/.test(text),`Credential pattern ${f}`);assert(!/C:[\\/](?:Users|AI[\\/]\.micast-local|AI[\\/]Keys)/i.test(text),`Machine/private path ${f}`);}
 }
 for(const f of ['LICENSE','SECURITY.md','CONTRIBUTING.md','ASSET-PROVENANCE.md','PUBLICATION.md','.github/workflows/checks.yml'])assert(all.includes(f));
 assert((await read('.github/workflows/checks.yml')).includes('npm run check'));assert(!(await read('.github/workflows/checks.yml')).includes('secrets.'));

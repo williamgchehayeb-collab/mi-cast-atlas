@@ -63,7 +63,20 @@
     "backend-map.js",
     "backend-map.css",
     "product-demo-ui.js",
-    "product-demo.css"
+    "product-demo.css",
+    "style-showcase.js",
+    "style-showcase.css",
+    "assets/omni-studio-directions.png",
+    "assets/podcast-visual-story-v2-landscape.mp4",
+    "assets/podcast-visual-story-v2-landscape.jpg",
+    "assets/podcast-visual-story-v2-vertical.mp4",
+    "assets/podcast-visual-story-v2-vertical.jpg",
+    "assets/podcast-irl-visual-v3-landscape.mp4",
+    "assets/podcast-irl-visual-v3-landscape.jpg",
+    "assets/podcast-irl-visual-v3-vertical.mp4",
+    "assets/podcast-irl-visual-v3-vertical.jpg",
+    "assets/omni-saved-webcam-demo.mp4",
+    "assets/omni-saved-webcam-demo.jpg"
   ],
   "repositoryFiles": [
     "index.html",
@@ -164,6 +177,21 @@
     "product-demo-ui.js",
     "product-demo.css",
     "scripts/check-product-map.mjs",
-    "scripts/check-product-map-ui.mjs"
+    "scripts/check-product-map-ui.mjs",
+    "style-showcase.js",
+    "style-showcase.css",
+    "assets/omni-studio-directions.png",
+    "scripts/check-style-showcase.mjs",
+    "scripts/check-style-showcase-ui.mjs",
+    "assets/podcast-visual-story-v2-landscape.mp4",
+    "assets/podcast-visual-story-v2-landscape.jpg",
+    "assets/podcast-visual-story-v2-vertical.mp4",
+    "assets/podcast-visual-story-v2-vertical.jpg",
+    "assets/podcast-irl-visual-v3-landscape.mp4",
+    "assets/podcast-irl-visual-v3-landscape.jpg",
+    "assets/podcast-irl-visual-v3-vertical.mp4",
+    "assets/podcast-irl-visual-v3-vertical.jpg",
+    "assets/omni-saved-webcam-demo.mp4",
+    "assets/omni-saved-webcam-demo.jpg"
   ]
 }
