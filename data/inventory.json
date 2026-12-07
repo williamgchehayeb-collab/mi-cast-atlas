@@ -1,0 +1,6919 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-06T19:31:51.138Z",
+    "revision": "890ecdd6685dd619e279ef0ae2a58082af2333de",
+    "scope": "Source files in src/** and scripts/**; supabase/*.sql; public/*.dc.html and app.html; shared controls/theme; package, Docker and Next/TypeScript configuration. Metadata only.",
+    "kind": "Static source snapshot. Not runtime telemetry.",
+    "files": 336,
+    "routes": 32,
+    "inventoryHash": "3bd42fa305a25060bba25d1abba780ff251741cf0ce6efdeb98eca32bfef33db"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.132.1",
+    "@mediabunny/aac-encoder": "1.63.0",
+    "@mediapipe/tasks-vision": "0.10.17",
+    "@noble/hashes": "2.4.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@supabase/supabase-js": "2.119.2",
+    "mediabunny": "1.63.0",
+    "next": "^16.4.6",
+    "onnxruntime-web": "1.31.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "server-only": "^0.0.1",
+    "sherpa-onnx-node": "2.0.2",
+    "three": "^0.186.1",
+    "tus-js-client": "4.3.1",
+    "zod": "^4.6.5",
+    "zustand": "^5.0.15"
+  },
+  "buildScripts": {
+    "dev": "npm run bridge && next dev",
+    "build": "npm run check:screens && npm run bridge && next build --webpack && node scripts/sanitize-build-traces.cjs && node scripts/audit-build-privacy.cjs",
+    "check:screens": "node scripts/check-design-scripts.cjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run.cjs",
+    "bridge": "node scripts/write-cloud-config.cjs && node scripts/prepare-camera-runtime.cjs && esbuild src/bridge/index.ts --bundle --format=iife --target=es2020 --alias:react=./src/bridge/react-shim.ts --outfile=public/cc-real.js --legal-comments=none && esbuild src/bridge/export-entry.ts --bundle --format=iife --target=es2020 --minify --outfile=public/cc-export.js --legal-comments=eof && esbuild src/bridge/camera-entry.ts --bundle --format=iife --target=es2020 --minify --outfile=public/cc-camera-background.js --legal-comments=eof && esbuild src/bridge/camera-worker.ts --bundle --format=iife --target=es2020 --minify --outfile=public/cc-camera-worker15.js --legal-comments=eof && esbuild src/bridge/camera-matting-worker.ts --bundle --format=esm --target=es2022 --minify --outfile=public/cc-camera-matting-worker15.js --legal-comments=eof && esbuild src/bridge/camera-face-worker.ts --bundle --format=iife --target=es2020 --minify --outfile=public/cc-camera-face-worker15.js --legal-comments=eof && node scripts/audit-cloud-client.cjs",
+    "check:visuals": "node scripts/evaluate-visuals.cjs"
+  },
+  "modules": [
+    {
+      "path": "Dockerfile",
+      "category": "Build & operations",
+      "lines": 21,
+      "bytes": 976,
+      "sha256": "009609b1f9a5f77a25bfcc827087f6273d5a6f169e27858fead375f59a00d91f",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "next.config.ts",
+      "category": "Build & operations",
+      "lines": 36,
+      "bytes": 2291,
+      "sha256": "998f29f951c3a448b9dbdca3584c01a5c46bb0b87b01314d08d6b59b1566024e",
+      "imports": [
+        "next",
+        "node:path"
+      ],
+      "exports": []
+    },
+    {
+      "path": "package.json",
+      "category": "Build & operations",
+      "lines": 45,
+      "bytes": 2418,
+      "sha256": "742eb9802031710bbc782943c61411cb059f61897fb80585836a511a1ff2e81b",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastEditorV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 864,
+      "bytes": 123099,
+      "sha256": "35ffa2cc68c34e9312b96bf4006d854b2671ad1cb8a443faae74ea76f3a06f94",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastEpisodeV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 672,
+      "bytes": 103501,
+      "sha256": "f3c1fc984c1e4945400977515bc2f941f755b050cea0c510be619a92e7d5e663",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastExportV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 250,
+      "bytes": 28860,
+      "sha256": "65f13851ac3292169c60d417c1a9d59616ae54ed57475835ffac03b9e0e53d26",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastLibraryV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 540,
+      "bytes": 58333,
+      "sha256": "ce64cc3d3c059505ff27f9cbba37167f308456857a2efddd712f91a271403948",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastPreviewLoading.dc.html",
+      "category": "App & browser bridge",
+      "lines": 8,
+      "bytes": 2086,
+      "sha256": "7da72150757fcc161ce0eaef1f5f12f22bb5c02f0f935c2e7a4fd872874ea6e1",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastProfileV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 77,
+      "bytes": 15927,
+      "sha256": "be92cb708694ace2ad17f4b92af6339cb42f6666249c96861efc3fd5e52286dd",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastRecordV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 2472,
+      "bytes": 263807,
+      "sha256": "ed0216de84431b1afbf171eb905989c8e99352bb84fa7a969328c624766fa6db",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastSettingsV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 1165,
+      "bytes": 137762,
+      "sha256": "dd88491b5759ba4f2bab9a03cd6e56ac7d9f6bee6fa2b3c2779bdca5dda90eb1",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastStyleV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 395,
+      "bytes": 41239,
+      "sha256": "af0128a463ad4e24149331173f49c5fda837d4f3b589e39d5a9ea7d92527583b",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastUploadV2.dc.html",
+      "category": "App & browser bridge",
+      "lines": 187,
+      "bytes": 28222,
+      "sha256": "32aa1c9bf1548feeb94c5e9850172c6e29ad266829418f088c120919a28a8b49",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/CoCastVoicePicker.dc.html",
+      "category": "App & browser bridge",
+      "lines": 25,
+      "bytes": 1741,
+      "sha256": "33d7c90b808811a93d0a1604613b126ec231ad71b12236de7e589b4ca4ee0813",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/app.html",
+      "category": "App & browser bridge",
+      "lines": 3231,
+      "bytes": 331597,
+      "sha256": "1c71d9b8adb8ddddfa0d694f994c438958e0d8df01f8784e91b1149387d99310",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/cc-controls.css",
+      "category": "Shared utilities",
+      "lines": 44,
+      "bytes": 3311,
+      "sha256": "aa33a71de1f4ca93c2c6c15ddc2b0978b9bef368cb282620bdc56a61477a5477",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/cc-controls.js",
+      "category": "Shared utilities",
+      "lines": 32,
+      "bytes": 1476,
+      "sha256": "28bd845062d0419ca25b50a34baa07158a918a5e4f8d427a9f67b83f8f133b10",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "public/cc-dark.css",
+      "category": "Shared utilities",
+      "lines": 121,
+      "bytes": 9572,
+      "sha256": "e2b7bdbbc6ee8fc8a3ea0651d69cc4102ce54c17f43849a6b0b6a05854cfed26",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/alpha-supervisor.cjs",
+      "category": "Build & operations",
+      "lines": 63,
+      "bytes": 5120,
+      "sha256": "a3a19d53cf0d89bbe239fbcc8ccb2e8fa6ec2c1a87a47c44b867e565830c0d59",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/audit-build-privacy.cjs",
+      "category": "Build & operations",
+      "lines": 27,
+      "bytes": 1476,
+      "sha256": "e3bdbee0c261fd7651adac4a2d545f08fc3c83e286b6a703bc8290907c7677fa",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/audit-cloud-client.cjs",
+      "category": "Build & operations",
+      "lines": 9,
+      "bytes": 867,
+      "sha256": "46fcabc83d26a8b4d428daf20aa4ea20eb0799d15a9aa3d2085c89bc3196839c",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/audit-public-secrets.cjs",
+      "category": "Build & operations",
+      "lines": 27,
+      "bytes": 1605,
+      "sha256": "cc60349550939d20ce1c595773b7783d3080281c1e58d6d9ad0f955b068c1b31",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-ami.cjs",
+      "category": "Build & operations",
+      "lines": 92,
+      "bytes": 6907,
+      "sha256": "f02b60ce4f12f7557d4ed142808351888f33cc8872cd1f1f8c40b72c1d3f2cb9",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-cohost.cjs",
+      "category": "Build & operations",
+      "lines": 30,
+      "bytes": 2639,
+      "sha256": "c4632f4aff7107536c397672db442046713b1dcd82336203a029f46a0f4ec76a",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-local-diarization.cjs",
+      "category": "Build & operations",
+      "lines": 30,
+      "bytes": 2829,
+      "sha256": "f1772d90b49dc3c871ebfe356b300e381c997d379cd75cfe663f4bb41c86b646",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-nemotron-anchored.cjs",
+      "category": "Build & operations",
+      "lines": 50,
+      "bytes": 5911,
+      "sha256": "335b7fe73a01d81082482dec9b2ef3575dc092816b85e77bbf08daf986e8b9d1",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-nemotron.py",
+      "category": "Build & operations",
+      "lines": 138,
+      "bytes": 7114,
+      "sha256": "788d63420663813228b8996bb1a8490f9d938ba0731bdbebea21fd8f1e52c387",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/benchmark-unseen-captions.cjs",
+      "category": "Build & operations",
+      "lines": 38,
+      "bytes": 4740,
+      "sha256": "daed2ca924198e97576b36790c6548200d1366e4076420533340d05c3fa7214c",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/build-gpu-worker.cjs",
+      "category": "Build & operations",
+      "lines": 4,
+      "bytes": 406,
+      "sha256": "cf6b4dd8998902920fafd3c54f14e3b864e2d93b4a7d45914d4bc3aa977519ed",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/build-nasa-export-check.cjs",
+      "category": "Build & operations",
+      "lines": 9,
+      "bytes": 1102,
+      "sha256": "38a68ee9194e004e1fa836e8097358131ede1ac65f2a0e2bd371c5fa40fc9078",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/build-short-speech-benchmark.cjs",
+      "category": "Build & operations",
+      "lines": 17,
+      "bytes": 2230,
+      "sha256": "279136de8a37f42e73e0826dbe954b0aff0ee1efd6abf316ac5e18394aa2c99d",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/build-speech-control.cjs",
+      "category": "Build & operations",
+      "lines": 12,
+      "bytes": 1745,
+      "sha256": "eafec3ca6fa02582c9c444b939ff38bca0e2eaf9666f050e6bc619b05723dfc1",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/capture-readiness-snapshot.cjs",
+      "category": "Build & operations",
+      "lines": 31,
+      "bytes": 5550,
+      "sha256": "a863a9fcb9809c2084ba21db5b29e4cc37e85bf91178be6c87eb6027966b2032",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-cloud-download.cjs",
+      "category": "Build & operations",
+      "lines": 14,
+      "bytes": 1602,
+      "sha256": "6e8378c7e602b3b910e97538628607b10e414dc5648cfc0362bd32926a6b16ae",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-cloud-jobs.cjs",
+      "category": "Build & operations",
+      "lines": 22,
+      "bytes": 2071,
+      "sha256": "3f381776fed4f4802dccf0dc4834f210e07c2ec646807b0392fc2efdfffb48d2",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-cloud-migration.cjs",
+      "category": "Build & operations",
+      "lines": 31,
+      "bytes": 4176,
+      "sha256": "31ebbb276ad3f02df59b63d68ed74b4ef1b44181def665e6c5c59671bbe5ef51",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-cloud-ownership.cjs",
+      "category": "Build & operations",
+      "lines": 35,
+      "bytes": 3649,
+      "sha256": "0f21cd2baec7a574d7274b5b069646efb995e7f19ea23adc4dcdcaf8a4652812",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-deployment-privacy.cjs",
+      "category": "Build & operations",
+      "lines": 11,
+      "bytes": 855,
+      "sha256": "c1c81c23ec21778160b3369d0faf985e97ac238f6ee8af31cf21771fd1b7d8d6",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/check-design-scripts.cjs",
+      "category": "Build & operations",
+      "lines": 13,
+      "bytes": 834,
+      "sha256": "2161222c7227ba36bb8212e3966118c1228cba6f75052ca99aec65272d2d14a9",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/cleanup-nasa-export-check.cjs",
+      "category": "Build & operations",
+      "lines": 20,
+      "bytes": 1827,
+      "sha256": "39aaf214eebfbd163a8cb624c4c121487433d68f903748f3ce87f07128db7a2b",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/cloud-qa-accounts.cjs",
+      "category": "Build & operations",
+      "lines": 20,
+      "bytes": 1722,
+      "sha256": "1856d130080cfafd2d93900592e328cfd13fa57a46d9457b41ce5a9ed7069982",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/compare-publisher-reference.cjs",
+      "category": "Build & operations",
+      "lines": 35,
+      "bytes": 3968,
+      "sha256": "f062b16f6eeadc36efbce1e069fdcafba57e48ed20382a4081d38fce86410e25",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/diagnose-speaker-timing.cjs",
+      "category": "Build & operations",
+      "lines": 44,
+      "bytes": 5190,
+      "sha256": "0f3335487bcc0013dc165a1ee559e4269c13e5a0fef943da1ed172245acb6966",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/evaluate-visuals.cjs",
+      "category": "Build & operations",
+      "lines": 25,
+      "bytes": 2604,
+      "sha256": "8386b7cd5d8bb9b474715b17d7c19846ccc393e7a16b2d219f861ad9095f091c",
+      "imports": [
+        "./tests/fixtures/visual-podcast-baselines.json",
+        "./src/lib/clip-editing"
+      ],
+      "exports": [
+        "evaluate"
+      ]
+    },
+    {
+      "path": "scripts/finalize-resumed-evidence.cjs",
+      "category": "Build & operations",
+      "lines": 30,
+      "bytes": 4661,
+      "sha256": "65d7869529f87535a9b09112404ee5e6b90019aec251cb6504900d621db417d2",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/finish-unseen-reference.cjs",
+      "category": "Build & operations",
+      "lines": 30,
+      "bytes": 5347,
+      "sha256": "1b7ccb2a67166e581f5e728fe6df239d450c0b0a46061f72883d5865e7a4da71",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/inspect-story-inserts.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 2042,
+      "sha256": "a9cf0f30bbf99d7d1795040ac717f064e4d7559084eeefc2568786ccb7e02347",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/prepare-camera-runtime.cjs",
+      "category": "Build & operations",
+      "lines": 5,
+      "bytes": 382,
+      "sha256": "d45712dbc71348c0bbaedc055da2c51da54811096307fe7a28c71bd0e8f94e4f",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/prepare-nemotron-environment.cjs",
+      "category": "Build & operations",
+      "lines": 10,
+      "bytes": 1490,
+      "sha256": "615e2c0cabc24d18b40ae04c6337fabc491a364aba98caf3cabb943fc9472384",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/prepare-unseen-reference.cjs",
+      "category": "Build & operations",
+      "lines": 29,
+      "bytes": 3082,
+      "sha256": "2693f4476fafc96700d0b3fe2b2b1fbdc532d14f3e90ac2a13e0f57762e3c7f9",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/probe-authorized-gemini.cjs",
+      "category": "Build & operations",
+      "lines": 13,
+      "bytes": 1877,
+      "sha256": "620884765269ac355d993f90defe05f9b053f27f5eafbee61aed9d4c07aa9db8",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/probe-existing-speech.cjs",
+      "category": "Build & operations",
+      "lines": 14,
+      "bytes": 1466,
+      "sha256": "a153ed6d620c82922335a7402b85775b0dbf3a047c962638b60450e1bcd71f2a",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/qa-independent-footage.ts",
+      "category": "Build & operations",
+      "lines": 25,
+      "bytes": 2576,
+      "sha256": "7c44a3fde35beac38e7537c4f032c979d2a0def7169b7ba5c0ce82b4e4c357cc",
+      "imports": [
+        "../src/lib/ai",
+        "../src/lib/footage-discovery",
+        "node:fs/promises",
+        "zod"
+      ],
+      "exports": []
+    },
+    {
+      "path": "scripts/retry-unseen-captions.cjs",
+      "category": "Build & operations",
+      "lines": 30,
+      "bytes": 4231,
+      "sha256": "a6c497bc074abe9aab5b1961cb7651d59baa0bd62421faefee0bda2682c5763e",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/review-host-service.ps1",
+      "category": "Build & operations",
+      "lines": 72,
+      "bytes": 5883,
+      "sha256": "55e3bd5151b91b54d3723e38265d471eaae8e4c2f39cc9b8c8a511ad6e36d9ba",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/sanitize-build-traces.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 1325,
+      "sha256": "4334e9f6ba1859362f321b4d69fa0c97c21ace1a640b04e3a9d9053958466abf",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/score-local-diarization.cjs",
+      "category": "Build & operations",
+      "lines": 32,
+      "bytes": 3843,
+      "sha256": "b37d3b41c4ee77ac36988678c8d8ae56c8ae46018ec469687b3be25bdfd18b25",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/score-speech-benchmark.cjs",
+      "category": "Build & operations",
+      "lines": 68,
+      "bytes": 7887,
+      "sha256": "4b439e051f770471bfb0b0edf36ce43f0073e8ef1f6574eab81b5bdac54e14ff",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/serve-nasa-export-check.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 4977,
+      "sha256": "cab960095dc78c50552a7f331853cabe938d836ae161e0927d1c5274b4b6d9e4",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/serve-recovery-proxy.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 2272,
+      "sha256": "b86c8163d35e94596acee769efcea616bb75363c34175c8f5751ba83fa06fa1e",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/start-alpha.ps1",
+      "category": "Build & operations",
+      "lines": 44,
+      "bytes": 3091,
+      "sha256": "93069f2dd08d0f69eec4a35b306e6d5381c4d7a392dd5d334f26d205f536ce5b",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/start-cloud.cjs",
+      "category": "Build & operations",
+      "lines": 17,
+      "bytes": 1761,
+      "sha256": "724142f76d219a1708385972929f40784e65b7f23eb15fc7c0a70e7c11a6b26c",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/start-gpu-worker.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 1347,
+      "sha256": "f1befeb2272e957b2389e0bb441340ba756f65396ed01db88126234ad9403509",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/summarize-footage-follow-up.cjs",
+      "category": "Build & operations",
+      "lines": 31,
+      "bytes": 4227,
+      "sha256": "32ef080a9326a793176fddfd2b080295a79e06f5343fac1c635b57eb610191e8",
+      "imports": [
+        "./src/lib/clip-editing"
+      ],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-authorized-gemini-local.cjs",
+      "category": "Build & operations",
+      "lines": 23,
+      "bytes": 2912,
+      "sha256": "492b4b52055649d9ac9fd5cd00221f6291cbab6c1f42a6c3423ee983ad2c6760",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-clean-browser-recovery.cjs",
+      "category": "Build & operations",
+      "lines": 26,
+      "bytes": 3151,
+      "sha256": "c5f4df96a6aaebc10d5b2ffa06a98cb11ac15f2f03e8a45ff7f675f374fe0bff",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-cohost-latency-current.cjs",
+      "category": "Build & operations",
+      "lines": 33,
+      "bytes": 4127,
+      "sha256": "986828e2428b84d3c92b5e7c982f1151b156e6a67d194065f990a84739e7b47a",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-local-guest-recovery.cjs",
+      "category": "Build & operations",
+      "lines": 44,
+      "bytes": 4960,
+      "sha256": "e8f3ea57bd174bdd7b1a2624b99ab8ed2ba84699e6ab5f25e3cfd04373537f9e",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-nasa-exports.cjs",
+      "category": "Build & operations",
+      "lines": 16,
+      "bytes": 2143,
+      "sha256": "6b0f438b37fa7aa221a45b6abf7ffbb1ca4ab5e2db202a2a8f0955b8875eccbc",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/verify-resumed-exports.cjs",
+      "category": "Build & operations",
+      "lines": 19,
+      "bytes": 1607,
+      "sha256": "ebc032b74b181707121593705c74e0efc4365c07136922f3efa573a5f5bf9151",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "scripts/write-cloud-config.cjs",
+      "category": "Build & operations",
+      "lines": 21,
+      "bytes": 1416,
+      "sha256": "29e696c0e3b34436a9597beb4e51ae4baed32a1b464430a2957c6ef3aaecd448",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/app/api/audio-source/route.ts",
+      "category": "API infrastructure",
+      "lines": 55,
+      "bytes": 4616,
+      "sha256": "ff57c7d1906c3a82aefcc5a22772f7c71642e4de0b223770d0ba40afb49d4d66",
+      "imports": [
+        "next/server",
+        "node:fs/promises",
+        "node:fs",
+        "node:stream",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/request-body",
+        "@/lib/local-media",
+        "@/lib/local-jobs",
+        "@/lib/server-storage",
+        "@/lib/cloud-server",
+        "@/lib/cloud-recording",
+        "@/lib/audio-source"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/cloud/route.ts",
+      "category": "Identity & security",
+      "lines": 21,
+      "bytes": 1647,
+      "sha256": "783900d7ff05cd61d360aeb1ee9d9470f1df8b3344b254d168be4feb8eac0789",
+      "imports": [
+        "next/server",
+        "@/lib/cloud-server"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/code/route.ts",
+      "category": "Identity & security",
+      "lines": 42,
+      "bytes": 2392,
+      "sha256": "a49f8248005356daf6f7b202c1466d7d399f1fd70dc101debfdf97f4be5d32b7",
+      "imports": [
+        "node:crypto",
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/guest/route.ts",
+      "category": "Identity & security",
+      "lines": 34,
+      "bytes": 2540,
+      "sha256": "2b9fb232485e7b43c1e674f51d24b0d84916893a0677cdd1acff73425256e3b0",
+      "imports": [
+        "node:crypto",
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/migrate/route.ts",
+      "category": "Identity & security",
+      "lines": 37,
+      "bytes": 2579,
+      "sha256": "537af317244b7615b9cee009300b85de22e3b00a301735d2fbff7003f303698f",
+      "imports": [
+        "next/server",
+        "node:crypto",
+        "node:util",
+        "@/lib/cloud-server",
+        "@/lib/guard",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/password/route.ts",
+      "category": "Identity & security",
+      "lines": 29,
+      "bytes": 2069,
+      "sha256": "eb6e3cc2adc6b9461547643bf65bbf0ce983215242ae1938b5ed2ef4733b898c",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/accounts",
+        "@/lib/guard",
+        "@/lib/request-body",
+        "zod"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/profile/route.ts",
+      "category": "Identity & security",
+      "lines": 23,
+      "bytes": 1667,
+      "sha256": "40e19256509ffb959e2091bb2ab29e663a4ecabdd8ce693dfc50162feda0bb3b",
+      "imports": [
+        "next/server",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/accounts",
+        "@/lib/request-body",
+        "zod",
+        "@/lib/cloud-server"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/send/route.ts",
+      "category": "Identity & security",
+      "lines": 88,
+      "bytes": 5406,
+      "sha256": "b83e31c4b2294904da9b5167e825dec78d9a6413a397974191706384219fbdee",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/session/route.ts",
+      "category": "Identity & security",
+      "lines": 28,
+      "bytes": 2021,
+      "sha256": "1035a40e8a0db7929c182860f7bc789a41acc51b875418e5b6aea52cd247f261",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/accounts",
+        "@/lib/cloud-server"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/signout/route.ts",
+      "category": "Identity & security",
+      "lines": 17,
+      "bytes": 557,
+      "sha256": "e4768083e8f0565d29a2053e0f756435400e67d0f57dd6997d6c463d6fde4b3c",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/verify/route.ts",
+      "category": "Identity & security",
+      "lines": 27,
+      "bytes": 1013,
+      "sha256": "69e19a73d32375a7ddc0bbc9707308d399d12a5f6ab34c74af249714749c3cf4",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/clip-background/route.ts",
+      "category": "Experimental backgrounds",
+      "lines": 65,
+      "bytes": 5215,
+      "sha256": "e6d3a094aee5e3c73aaedeb7552f818a73ad196a47d32186681389004059e86c",
+      "imports": [
+        "next/server",
+        "node:fs/promises",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/request-body",
+        "@/lib/clip-background-jobs",
+        "@/lib/clip-background",
+        "@/lib/cloud-server",
+        "@/lib/cloud-recording",
+        "@/lib/cloud-background",
+        "@/lib/gpu-outbound-auth",
+        "@/lib/background-effects"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET",
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "src/app/api/clip-background/worker/route.ts",
+      "category": "Experimental backgrounds",
+      "lines": 11,
+      "bytes": 709,
+      "sha256": "fbbc54321b8de7db0b4b7a6a6fb2198e7bc71d70b4b0e8cfe2db2b81346df5ba",
+      "imports": [
+        "@/lib/gpu-outbound-auth",
+        "@/lib/cloud-background",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/cohost/route.ts",
+      "category": "AI & conversation",
+      "lines": 193,
+      "bytes": 14758,
+      "sha256": "7113941e5af7445e2d9504fefb156c46342ab81f530ed97fdccb96b7894852c6",
+      "imports": [
+        "next/server",
+        "@/lib/clip-opening",
+        "@/lib/ai",
+        "@/lib/preparation-schema",
+        "@/lib/preparation",
+        "@/lib/guard",
+        "@/lib/usage-budget",
+        "@/lib/types",
+        "zod",
+        "@/lib/clip-selection",
+        "@/lib/clip-confidence",
+        "@/lib/clip-editing",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "maxDuration",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/editing/jobs/route.ts",
+      "category": "Jobs & reliability",
+      "lines": 48,
+      "bytes": 2974,
+      "sha256": "5d20f91d53809057c6c3f114642046189e9e8b4ecff1db686b0b104f34cf0ee3",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-jobs",
+        "@/lib/server-storage",
+        "@/lib/request-body",
+        "@/lib/editing-job-schema",
+        "../../cohost/route"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/editing/motion/route.ts",
+      "category": "Automatic editing",
+      "lines": 19,
+      "bytes": 1348,
+      "sha256": "cf87451a6007ca712948797796aec68947540db21e88daaf8254ac49567ef864",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/guard",
+        "@/lib/request-body",
+        "@/lib/motion-planner-server"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/editing/review/route.ts",
+      "category": "API infrastructure",
+      "lines": 37,
+      "bytes": 6066,
+      "sha256": "6ad57261633f944e225aee7e5b8a717a70ce4fc576de09be7a0796661edc5cc9",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/usage-budget",
+        "@/lib/request-body",
+        "@/lib/ai",
+        "@/lib/visual-review-evidence"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "maxDuration",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/episode-number/route.ts",
+      "category": "API infrastructure",
+      "lines": 18,
+      "bytes": 1162,
+      "sha256": "8361d8f75abb96a6baab7980946db7395012831d814a4988b877fa12390ef497",
+      "imports": [
+        "next/server",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/server-storage",
+        "@/lib/local-projects",
+        "@/lib/request-body",
+        "zod"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/exports/route.ts",
+      "category": "Preview & export",
+      "lines": 76,
+      "bytes": 4628,
+      "sha256": "567daa9fe004b8d4d896e9ad15b201a34e90c3331593bb3ba341b2e3d00bd3e9",
+      "imports": [
+        "next/server",
+        "node:fs/promises",
+        "node:stream",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/local-exports",
+        "@/lib/export-chunks",
+        "@/lib/cloud-server",
+        "@/lib/cloud-exports"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET",
+        "HEAD"
+      ]
+    },
+    {
+      "path": "src/app/api/footage/jobs/route.ts",
+      "category": "Jobs & reliability",
+      "lines": 50,
+      "bytes": 4288,
+      "sha256": "d3077b6ab98001bb0b7bba435f4ab746eb7ca484f568a4058e6283f30a2a0f55",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-jobs",
+        "@/lib/server-storage",
+        "@/lib/request-body",
+        "../route",
+        "@/lib/job-progress"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/footage/route.ts",
+      "category": "Photos & footage",
+      "lines": 60,
+      "bytes": 4660,
+      "sha256": "bb98f4525320eabed611ae4fdb66e13824c4e02e602779f0179ce5da0540e888",
+      "imports": [
+        "next/server",
+        "@/lib/file-download-stream",
+        "zod",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-exports",
+        "@/lib/usage-budget",
+        "@/lib/request-body",
+        "@/lib/footage-discovery",
+        "@/lib/photo-video-discovery",
+        "@/lib/cloud-server",
+        "@/lib/cloud-footage"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "maxDuration",
+        "POST",
+        "GET",
+        "HEAD"
+      ]
+    },
+    {
+      "path": "src/app/api/health/route.ts",
+      "category": "API infrastructure",
+      "lines": 34,
+      "bytes": 1811,
+      "sha256": "16b33f7bd74f6f743c3750728aaf173da5c2806da73e2a0d20ed1eb62fb38f35",
+      "imports": [
+        "next/server",
+        "@/lib/ai",
+        "@/lib/auth-token",
+        "@/lib/tts",
+        "@/lib/email-health"
+      ],
+      "exports": [
+        "dynamic",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/jobs/route.ts",
+      "category": "Jobs & reliability",
+      "lines": 62,
+      "bytes": 3688,
+      "sha256": "8ddd49a507a221114c6ae2ad4bb03dc13746605f0ce2dd80fdbc9551b4faa1cd",
+      "imports": [
+        "next/server",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-jobs",
+        "../cohost/route",
+        "@/lib/job-progress",
+        "@/lib/request-body",
+        "node:crypto",
+        "@/lib/clip-source"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/media/route.ts",
+      "category": "API infrastructure",
+      "lines": 69,
+      "bytes": 4892,
+      "sha256": "8fa63d0e30f455b9d0fd7267782b435ff9041e483134d3256a3f5f66224051de",
+      "imports": [
+        "next/server",
+        "@/lib/file-download-stream",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-exports",
+        "@/lib/local-media",
+        "@/lib/media-chunks",
+        "@/lib/usage-budget"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET",
+        "HEAD",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "src/app/api/omni-background/route.ts",
+      "category": "Experimental backgrounds",
+      "lines": 34,
+      "bytes": 2804,
+      "sha256": "63ec5dc7563850a1ca445c76a85abe337a00f0e258def65607c1d1b809e43c9a",
+      "imports": [
+        "next/server",
+        "node:fs/promises",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/request-body",
+        "@/lib/omni-jobs"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/projects/route.ts",
+      "category": "API infrastructure",
+      "lines": 40,
+      "bytes": 3027,
+      "sha256": "5eb3a0adfa2ee0f25c2994d07d19b767b54167574ca7a423912014dd43cafbbe",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-projects",
+        "@/lib/request-body",
+        "@/lib/server-storage"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/recording-export/route.ts",
+      "category": "Preview & export",
+      "lines": 92,
+      "bytes": 7041,
+      "sha256": "9c236fef2936b266d2bbf5b20c2dba6a81c52253a3ef9e80782b17d310640976",
+      "imports": [
+        "next/server",
+        "node:crypto",
+        "node:child_process",
+        "node:util",
+        "node:fs",
+        "node:fs/promises",
+        "node:path",
+        "@/lib/auth-token",
+        "@/lib/guard",
+        "@/lib/local-media",
+        "@/lib/local-exports",
+        "@/lib/request-body",
+        "@/lib/local-jobs",
+        "@/lib/server-storage",
+        "@/lib/recording-conversion",
+        "@/lib/cloud-server",
+        "@/lib/cloud-recording",
+        "@/lib/indexed-recording",
+        "@/lib/recording-preview"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "maxDuration",
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/source/route.ts",
+      "category": "AI & conversation",
+      "lines": 56,
+      "bytes": 3193,
+      "sha256": "3a7c8f119de10871f9677969f8195c48a12da3aee13f85f1551d586d6578eb7b",
+      "imports": [
+        "next/server",
+        "@/lib/ai",
+        "@/lib/guard",
+        "@/lib/usage-budget",
+        "@/lib/source-read",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "maxDuration",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/speakers/verify/route.ts",
+      "category": "AI & conversation",
+      "lines": 25,
+      "bytes": 1963,
+      "sha256": "ff4f63f12c9cc57f43b741fdab6b2733578b0d64a246cb3dc43b8c4db6c3a3f2",
+      "imports": [
+        "next/server",
+        "zod",
+        "@/lib/guard",
+        "@/lib/auth-token",
+        "@/lib/request-body",
+        "@/lib/voice-consistency-service"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "maxDuration",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/transcribe/route.ts",
+      "category": "API infrastructure",
+      "lines": 380,
+      "bytes": 24606,
+      "sha256": "facca05939d1eb1d76904205a9d41244ab84e9b8da626d659259a585a523be4b",
+      "imports": [
+        "next/server",
+        "@/lib/server-storage",
+        "@/lib/audio-input-format",
+        "@/lib/fal",
+        "@/lib/gemini-transcription",
+        "@/lib/openrouter-speech",
+        "@/lib/provider-cooldowns",
+        "@/lib/native-speaker-refinement",
+        "@/lib/native-speaker-recovery",
+        "@/lib/native-speech-window",
+        "@/lib/voice-consistency-service",
+        "@/lib/guard",
+        "@/lib/usage-budget",
+        "@/lib/clip-request-queue",
+        "@/lib/auth-token",
+        "@/lib/local-transcriptions",
+        "@/lib/request-body"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "maxDuration",
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/version/route.ts",
+      "category": "API infrastructure",
+      "lines": 5,
+      "bytes": 229,
+      "sha256": "3f6b198f3b390ffe24f354b1adb544e4b103422070fb02b7d9cf23021138187b",
+      "imports": [],
+      "exports": [
+        "dynamic",
+        "GET"
+      ]
+    },
+    {
+      "path": "src/app/api/voice/route.ts",
+      "category": "AI & conversation",
+      "lines": 61,
+      "bytes": 2849,
+      "sha256": "8896af401b56614679d6e1679a7055035306b971c4339161893b2d7c796d7715",
+      "imports": [
+        "next/server",
+        "@/lib/guard",
+        "@/lib/usage-budget",
+        "@/lib/tts",
+        "@/lib/types",
+        "@/lib/gemini-voice"
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "src/app/globals.css",
+      "category": "Shared utilities",
+      "lines": 5,
+      "bytes": 133,
+      "sha256": "8d671b15d74af43a9a5ed0197039176564e93c69c14e7f27b67e0d2f7d0006c8",
+      "imports": [
+        "../styles/tokens.css",
+        "../styles/base.css",
+        "../styles/components.css",
+        "../styles/shell.css"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "category": "Shared utilities",
+      "lines": 34,
+      "bytes": 1319,
+      "sha256": "dc0cb333fde2d1e03a9c6cef82f2e8b0b29f85ebe6d980cbd7c62b7e1c5e3c44",
+      "imports": [
+        "next",
+        "./globals.css"
+      ],
+      "exports": [
+        "metadata",
+        "viewport"
+      ]
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "category": "Shared utilities",
+      "lines": 35,
+      "bytes": 962,
+      "sha256": "78de83d02f5fa65be01f83e9fb70b87f0fd64d7ccc0e8bffce70d426d0a52b91",
+      "imports": [
+        "next"
+      ],
+      "exports": [
+        "metadata"
+      ]
+    },
+    {
+      "path": "src/bridge/camera-entry.ts",
+      "category": "App & browser bridge",
+      "lines": 3,
+      "bytes": 166,
+      "sha256": "7ba2d2bd284f29f773cabcd54cf5e128f2512ef608a51ff7ffc25650baa4a914",
+      "imports": [
+        "../lib/camera-background"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/camera-face-worker.ts",
+      "category": "App & browser bridge",
+      "lines": 28,
+      "bytes": 2088,
+      "sha256": "fd041797002776cc89dfc7c21a70ed887d9a71448179a2e9960b0d5885db6c0d",
+      "imports": [
+        "@mediapipe/tasks-vision",
+        "../lib/camera-person-core"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/camera-matting-worker.ts",
+      "category": "App & browser bridge",
+      "lines": 13,
+      "bytes": 1799,
+      "sha256": "235529902f1390b92955db0cd61eff796cbd709c4cbe6d7155a5a5c20a3acda7",
+      "imports": [
+        "../lib/camera-matting-gpu",
+        "../lib/camera-cutout-guide"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/camera-worker.ts",
+      "category": "App & browser bridge",
+      "lines": 61,
+      "bytes": 6558,
+      "sha256": "65da27a6e8ec27d9138db5b8a09155f73a15887896acf12da70fc406e092fded",
+      "imports": [
+        "@mediapipe/tasks-vision",
+        "../lib/camera-mask",
+        "../lib/camera-cutout-guide"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/data.ts",
+      "category": "App & browser bridge",
+      "lines": 440,
+      "bytes": 20946,
+      "sha256": "baa038e992bc900e521706d2fcf2f128fe286172ad65534f4321ed08419753c7",
+      "imports": [
+        "../lib/transcript-corrections",
+        "../lib/google-key-session",
+        "../lib/types",
+        "../lib/clip-editing",
+        "../lib/project-recovery",
+        "../lib/media-store",
+        "../lib/cloud-client",
+        "../lib/cloud-library",
+        "../lib/visual-story-review",
+        "../lib/clip-confidence",
+        "../lib/speakers"
+      ],
+      "exports": [
+        "Speaker",
+        "RealLine",
+        "RealSpeakers",
+        "RealQuestion",
+        "RealClip",
+        "RealEpisode",
+        "CCData",
+        "CCDataApi"
+      ]
+    },
+    {
+      "path": "src/bridge/export-entry.ts",
+      "category": "App & browser bridge",
+      "lines": 7,
+      "bytes": 880,
+      "sha256": "a4d1012375dedcb90e40bc7b28f1f60b135a8d02892b9754728c164ec0958c3b",
+      "imports": [
+        "../lib/render-exact"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/index.ts",
+      "category": "App & browser bridge",
+      "lines": 1239,
+      "bytes": 78460,
+      "sha256": "eb96fc63a62fb330b2391613470c1bfa16e2621dc9e73437bdc200f677262881",
+      "imports": [
+        "../lib/caption-appearance",
+        "../lib/caption-style-preview",
+        "../lib/episode-workflow",
+        "../lib/editing-profiles",
+        "../lib/editing-profile-client",
+        "../lib/resilient-request",
+        "../lib/app-recovery",
+        "../lib/media-permission",
+        "../lib/profile-photo",
+        "../lib/camera-preview-test",
+        "../lib/camera-preview-test-store",
+        "../lib/transcript-export",
+        "../lib/transcript-turns",
+        "../lib/recorded-transcript",
+        "../lib/cohost-preferences",
+        "../lib/question-memory",
+        "../lib/live-transcript-turns",
+        "../lib/cloud-media",
+        "../lib/clip-thumbnails",
+        "../lib/thumbnail-records",
+        "../lib/preview-cache-key",
+        "../lib/home-transition",
+        "../lib/preparation",
+        "../lib/cloud-client",
+        "../lib/original-recovery",
+        "../lib/api-request",
+        "../lib/recording-export-client",
+        "../lib/footage-credits",
+        "../lib/footage-job-client",
+        "../lib/visual-timeline",
+        "../lib/visual-story-review",
+        "../lib/rendered-visual-review",
+        "../lib/footage-recovery",
+        "../lib/concept-visuals",
+        "../lib/automatic-media",
+        "../lib/types",
+        "../lib/motion-story",
+        "../lib/motion-planner-client",
+        "../lib/motion-camera",
+        "../lib/recorder",
+        "../lib/cohost",
+        "../lib/waiting-progress",
+        "../lib/upload-progress",
+        "../lib/clip-selection",
+        "../lib/episode-work",
+        "../lib/original-recording",
+        "../lib/render",
+        "../lib/clip-background",
+        "../lib/clip-background-client",
+        "../lib/source-framing",
+        "../lib/editing-job-client",
+        "../lib/opening-job-client",
+        "../lib/export-save",
+        "../lib/media-store",
+        "../lib/source",
+        "../lib/voices",
+        "../lib/stt",
+        "../lib/browser-media-owner",
+        "./data",
+        "../lib/merge-clips",
+        "../lib/clip-job-client",
+        "../lib/browser-work-lock",
+        "../lib/guest-access",
+        "../lib/clip-editing",
+        "../lib/visual-story-balance",
+        "../lib/camera-scene",
+        "../lib/voice-commands",
+        "../lib/clip-review",
+        "../lib/clip-confidence",
+        "../lib/clip-decisions",
+        "../lib/omni-background",
+        "../lib/omni-client",
+        "../lib/google-key-session",
+        "../lib/upload-test",
+        "../lib/cloud-source-download",
+        "../lib/audio-source-client",
+        "../lib/processing-failure",
+        "../lib/account-work"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/bridge/react-shim.ts",
+      "category": "App & browser bridge",
+      "lines": 9,
+      "bytes": 531,
+      "sha256": "eaba4c1d9db89968a84befa87f36e06118c5c65ec555e35b68c70f8f92e70112",
+      "imports": [],
+      "exports": [
+        "useEffect",
+        "useState"
+      ]
+    },
+    {
+      "path": "src/lib/account-work.ts",
+      "category": "Identity & security",
+      "lines": 9,
+      "bytes": 592,
+      "sha256": "b51c621026ea93a4da2d62941e515e6c74314f575293a722fb35efef8e57dd63",
+      "imports": [],
+      "exports": [
+        "browserAccount",
+        "accountWorkGuard"
+      ]
+    },
+    {
+      "path": "src/lib/accounts.ts",
+      "category": "Identity & security",
+      "lines": 69,
+      "bytes": 4763,
+      "sha256": "57bb2300ac1439a4950e7e323ea6d3020b6c0aecab0c2fc60544d4392015944c",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "node:util",
+        "./server-storage",
+        "./atomic-json"
+      ],
+      "exports": [
+        "AccountProfile",
+        "accountEmail",
+        "validAccountEmail",
+        "accountProfile",
+        "updateAccountProfile",
+        "registerAccount",
+        "authenticateAccount"
+      ]
+    },
+    {
+      "path": "src/lib/ai.ts",
+      "category": "AI & conversation",
+      "lines": 782,
+      "bytes": 63947,
+      "sha256": "de9a6e09a79541b49480ceb89bd3e72a58f1248890e9c8393968f43164fdce9d",
+      "imports": [
+        "server-only",
+        "./question-memory",
+        "./clip-title",
+        "@anthropic-ai/sdk",
+        "@anthropic-ai/sdk/helpers/beta/zod",
+        "node:fs",
+        "node:path",
+        "node:timers/promises",
+        "zod",
+        "./visual-style",
+        "./fal",
+        "./usage-budget",
+        "./clip-finder",
+        "./clip-selection",
+        "./clip-request-queue",
+        "./gemini-transcription",
+        "./provider-cooldowns",
+        "./free-model-routes",
+        "./types",
+        "./clip-editing",
+        "./edit-frame-observations",
+        "./clip-opening",
+        "./preparation-schema",
+        "./preparation"
+      ],
+      "exports": [
+        "aiReadsPdf",
+        "aiConfigured",
+        "askFootage",
+        "askFreeFootage",
+        "aiInfo",
+        "analyzeArgumentStory",
+        "analyzeNarrationCards",
+        "analyzeConceptVisuals",
+        "analyzeClipEdit",
+        "suggestTalkingPoints",
+        "checkTopic",
+        "refineTopic",
+        "prepareQuestions",
+        "coveredTalkingPoints",
+        "followUp",
+        "readSource",
+        "findClips",
+        "tightenClipOpening",
+        "verifyClipTitle"
+      ]
+    },
+    {
+      "path": "src/lib/api-request.ts",
+      "category": "Identity & security",
+      "lines": 27,
+      "bytes": 2111,
+      "sha256": "dec322c7620d688838ba6bcfa34f8bc688755f9f889913c41a7dad21936f93a3",
+      "imports": [
+        "./cloud-client"
+      ],
+      "exports": [
+        "ApiSessionError",
+        "apiFetch"
+      ]
+    },
+    {
+      "path": "src/lib/app-recovery.ts",
+      "category": "Jobs & reliability",
+      "lines": 18,
+      "bytes": 1060,
+      "sha256": "b246f326597ac32d1a05867101180ea06e742873c6bf22e11287a815524dea9d",
+      "imports": [],
+      "exports": [
+        "canRefreshApp",
+        "watchAppVersion"
+      ]
+    },
+    {
+      "path": "src/lib/argument-story.ts",
+      "category": "Automatic editing",
+      "lines": 123,
+      "bytes": 10384,
+      "sha256": "f3b2e48cfe0c1356dacb9b958aecc3f3e5d849f64b7c529c902c0abc83f58bee",
+      "imports": [
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "ARGUMENT_ROLES",
+        "ArgumentRole",
+        "ArgumentQuote",
+        "ArgumentBeat",
+        "argumentUnits",
+        "argumentQuoteSpan",
+        "resolveArgumentQuote",
+        "checkedArgumentBeats",
+        "argumentStoryScenes"
+      ]
+    },
+    {
+      "path": "src/lib/atomic-json.ts",
+      "category": "Storage & recovery",
+      "lines": 25,
+      "bytes": 1048,
+      "sha256": "e6b9f3cf52000eee29a9eefd255f2d8c8b49f745bf6211e26a13413ac31bca65",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path"
+      ],
+      "exports": [
+        "writeAtomicJson"
+      ]
+    },
+    {
+      "path": "src/lib/audio-input-format.ts",
+      "category": "Shared utilities",
+      "lines": 22,
+      "bytes": 1002,
+      "sha256": "64e118d1b9f5cbeee129a2f8d32ae0dfb6646a32407b35d715a4e154cabffd30",
+      "imports": [],
+      "exports": [
+        "audioInputFormat",
+        "wavAudioBytes"
+      ]
+    },
+    {
+      "path": "src/lib/audio-source-client.ts",
+      "category": "Shared utilities",
+      "lines": 44,
+      "bytes": 3133,
+      "sha256": "fdcb1c0544527306c38a181d18a6844357f9f004030cd5544942029f0b386975",
+      "imports": [
+        "./account-work",
+        "./resilient-request",
+        "./cloud-client",
+        "./cloud-media"
+      ],
+      "exports": [
+        "transcriptionSource"
+      ]
+    },
+    {
+      "path": "src/lib/audio-source.ts",
+      "category": "Shared utilities",
+      "lines": 34,
+      "bytes": 3000,
+      "sha256": "c089d6d54306a731061d3cde9c3542c4d372f3c4a6dc898c4f6dccb688d83eee",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:fs",
+        "node:path",
+        "node:child_process",
+        "node:util",
+        "./server-storage",
+        "./recording-conversion"
+      ],
+      "exports": [
+        "MAX_PREPARED_AUDIO_BYTES",
+        "audioSourcePath",
+        "prepareSourceAudio"
+      ]
+    },
+    {
+      "path": "src/lib/auth-token.ts",
+      "category": "Identity & security",
+      "lines": 109,
+      "bytes": 5204,
+      "sha256": "52813a29fbef75544957a0d950f9e2742629af170d864cfca93f209ed7fc462a",
+      "imports": [
+        "server-only",
+        "node:crypto"
+      ],
+      "exports": [
+        "LINK_MINUTES",
+        "SESSION_COOKIE",
+        "SESSION_DAYS",
+        "authReady",
+        "GUEST_EMAIL",
+        "guestAllowed",
+        "makeToken",
+        "TokenResult",
+        "readToken",
+        "makeSession",
+        "makeGuestRecovery",
+        "readGuestRecovery",
+        "readSession",
+        "sessionEmail",
+        "sessionCookie"
+      ]
+    },
+    {
+      "path": "src/lib/automatic-media.ts",
+      "category": "Automatic editing",
+      "lines": 28,
+      "bytes": 3143,
+      "sha256": "7d7e444e4d7af30ff432f18905cc1cbc3e2d541cea30e6ffce5ed33d079ea7ac",
+      "imports": [
+        "./photo-video-cycle",
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "AUTOMATIC_MEDIA_VERSION",
+        "withAutomaticMedia",
+        "upgradeAutomaticMedia"
+      ]
+    },
+    {
+      "path": "src/lib/background-effects.ts",
+      "category": "Camera processing",
+      "lines": 4,
+      "bytes": 248,
+      "sha256": "d43e3aaa34b42c7fe132d7c7dbc8657f6bd7a9cc66b804dd1322afa96e9599a2",
+      "imports": [],
+      "exports": [
+        "BACKGROUND_EFFECTS_ENABLED",
+        "BACKGROUND_EFFECTS_REMOVED"
+      ]
+    },
+    {
+      "path": "src/lib/background-progress.ts",
+      "category": "Jobs & reliability",
+      "lines": 12,
+      "bytes": 692,
+      "sha256": "cf3296465be1bfc4cbbd8d0d1f3bc2a199a750856eac7e899622ab820470f633",
+      "imports": [],
+      "exports": [
+        "backgroundProgressLabel"
+      ]
+    },
+    {
+      "path": "src/lib/browser-media-owner.ts",
+      "category": "Identity & security",
+      "lines": 34,
+      "bytes": 1992,
+      "sha256": "4d57b0160526fe04684fff3c10b11ac8772af0eec3662f7bfcec5285abd4896f",
+      "imports": [
+        "./account-work"
+      ],
+      "exports": [
+        "ownedMediaKey",
+        "recordingStorageKey",
+        "legacyMediaOwner",
+        "readRecordingMarker"
+      ]
+    },
+    {
+      "path": "src/lib/browser-work-lock.ts",
+      "category": "Identity & security",
+      "lines": 13,
+      "bytes": 769,
+      "sha256": "dc850a91723eba88e67557a5bfcf70d4ae920cffc38d5aa5213b884b47dde209",
+      "imports": [],
+      "exports": [
+        "withBrowserWorkLock"
+      ]
+    },
+    {
+      "path": "src/lib/camera-background.ts",
+      "category": "Camera processing",
+      "lines": 142,
+      "bytes": 14551,
+      "sha256": "c2f5f2224f4b3b5fae1972aaaa22199f7de6cbb79b0327b207ea2d4ad3701f3c",
+      "imports": [
+        "./camera-mask",
+        "./camera-scene",
+        "./camera-cutout-guide",
+        "./camera-cutout-editor"
+      ],
+      "exports": [
+        "CameraBackground"
+      ]
+    },
+    {
+      "path": "src/lib/camera-cutout-editor.ts",
+      "category": "Camera processing",
+      "lines": 32,
+      "bytes": 10336,
+      "sha256": "e69d1b1d26a4a3783c56e2b7decd2bafb98fbbbf1a390c5ae597d1adcfe75f2c",
+      "imports": [
+        "./camera-cutout-guide"
+      ],
+      "exports": [
+        "openCutoutEditor"
+      ]
+    },
+    {
+      "path": "src/lib/camera-cutout-guide-gpu.ts",
+      "category": "Camera processing",
+      "lines": 31,
+      "bytes": 4504,
+      "sha256": "461f43317d52cf65316b5a5933f9edf94cf82fd3dd8aa4010b9fb9afe3704885",
+      "imports": [
+        "./camera-cutout-guide"
+      ],
+      "exports": [
+        "cameraCutoutGuideShader",
+        "CameraCutoutGuideGPU"
+      ]
+    },
+    {
+      "path": "src/lib/camera-cutout-guide.ts",
+      "category": "Camera processing",
+      "lines": 24,
+      "bytes": 4790,
+      "sha256": "85daebde6696f62d99631a19801aa668650876d1cde2b55878696b57096a9bfa",
+      "imports": [
+        "./camera-edge-matting"
+      ],
+      "exports": [
+        "CutoutAnchor",
+        "CutoutGuide",
+        "validateCutoutGuide",
+        "guideTracksHead",
+        "guideReferencePoint",
+        "guideColorAffinity",
+        "applyGuideOpacity",
+        "anchorFromDetection",
+        "applyCutoutGuideRGBA"
+      ]
+    },
+    {
+      "path": "src/lib/camera-edge-gpu.ts",
+      "category": "Camera processing",
+      "lines": 121,
+      "bytes": 14604,
+      "sha256": "28cb2485719f67ea2e0e49d06e3c55912aa6a4f16bb4063976e37be9c50375f9",
+      "imports": [
+        "./camera-cutout-guide-gpu",
+        "./camera-cutout-guide"
+      ],
+      "exports": [
+        "cameraEdgeShader",
+        "CameraEdgeGPU"
+      ]
+    },
+    {
+      "path": "src/lib/camera-edge-matting.ts",
+      "category": "Camera processing",
+      "lines": 26,
+      "bytes": 2114,
+      "sha256": "29ff511556ae8fca7ad7781416e3b43fb0fbfc0e3bbe57c4dfdeae54110cf894",
+      "imports": [],
+      "exports": [
+        "CameraRGB",
+        "colourLineAlpha",
+        "refineEdgePixel",
+        "motionEdgeHistory",
+        "constrainedKeepAlpha"
+      ]
+    },
+    {
+      "path": "src/lib/camera-mask.ts",
+      "category": "Camera processing",
+      "lines": 226,
+      "bytes": 17492,
+      "sha256": "17646e56238711cd730ca53a66b4a98ed5bca5a88e7d84a1e08871f89446c44f",
+      "imports": [],
+      "exports": [
+        "personMaskAlpha",
+        "personProbabilities",
+        "CameraFace",
+        "recoverHairPixels",
+        "preserveFacePixels",
+        "guidedPersonMask",
+        "removeMatteSpecks",
+        "PersonMatte",
+        "fillPersonMask",
+        "CameraScene",
+        "cameraScene"
+      ]
+    },
+    {
+      "path": "src/lib/camera-matting-config.ts",
+      "category": "Camera processing",
+      "lines": 24,
+      "bytes": 1425,
+      "sha256": "e45d54bd15d8e1767966736c41b818c76eee049a8b581cb97750daf8b319a736",
+      "imports": [],
+      "exports": [
+        "cameraMattingSize",
+        "cameraMattingHistory",
+        "cameraMattingAccuracy"
+      ]
+    },
+    {
+      "path": "src/lib/camera-matting-gpu.ts",
+      "category": "Camera processing",
+      "lines": 249,
+      "bytes": 23157,
+      "sha256": "c499e3f992f6e9d60e16cd8e9794bbc1b0ccf38a1104a3cd1ca25f1acc31f04c",
+      "imports": [
+        "onnxruntime-web/all",
+        "./camera-matting-config",
+        "./camera-cutout-guide-gpu",
+        "./camera-cutout-guide",
+        "./camera-edge-gpu"
+      ],
+      "exports": [
+        "cameraTemporalShader",
+        "CameraMattingGPU"
+      ]
+    },
+    {
+      "path": "src/lib/camera-person-core.ts",
+      "category": "Camera processing",
+      "lines": 13,
+      "bytes": 738,
+      "sha256": "bd1a82fa37f301af88725369762534c6275a20a5afb80f0ed05f087123d69af9",
+      "imports": [],
+      "exports": [
+        "personInterior"
+      ]
+    },
+    {
+      "path": "src/lib/camera-preview-test-store.ts",
+      "category": "Camera processing",
+      "lines": 29,
+      "bytes": 2463,
+      "sha256": "49d09d998620466ab4c16a3bedb2cd5321fdf4e77442309a5833de62f511a8e3",
+      "imports": [
+        "./account-work",
+        "./camera-preview-test"
+      ],
+      "exports": [
+        "getCameraPreviewTest",
+        "saveCameraPreviewTest",
+        "removeCameraPreviewTest"
+      ]
+    },
+    {
+      "path": "src/lib/camera-preview-test.ts",
+      "category": "Camera processing",
+      "lines": 62,
+      "bytes": 5754,
+      "sha256": "83cc9eec431a6f10c167ebac3c249764ca7da617e580b34c93f4d1f1d95e58cb",
+      "imports": [
+        "./account-work",
+        "./camera-recording-quality"
+      ],
+      "exports": [
+        "CAMERA_TEST_MS",
+        "CameraPreviewTest",
+        "CameraTestJob",
+        "captureCameraPreviewTest",
+        "validCameraPreviewTest",
+        "cameraPreviewTestName"
+      ]
+    },
+    {
+      "path": "src/lib/camera-recording-quality.ts",
+      "category": "Camera processing",
+      "lines": 8,
+      "bytes": 469,
+      "sha256": "eed1172e4188d24ac03ee2b4ebbd36656b89e7d6302921eec68c3ff3771d7545",
+      "imports": [],
+      "exports": [
+        "cameraVideoBitrate"
+      ]
+    },
+    {
+      "path": "src/lib/camera-scene.ts",
+      "category": "Camera processing",
+      "lines": 45,
+      "bytes": 4508,
+      "sha256": "ba3c88b91b3a4d7142a1b38ad9c0de0cecb4a0563c3deec751566ff36e3563e4",
+      "imports": [
+        "./camera-mask"
+      ],
+      "exports": [
+        "cameraPresetImage",
+        "cameraBackgroundThumbnail",
+        "paintCameraScene"
+      ]
+    },
+    {
+      "path": "src/lib/caption-appearance.ts",
+      "category": "Captions & transcript",
+      "lines": 49,
+      "bytes": 2901,
+      "sha256": "33cff609ae97766c899ab6174d65a64176b1ce8e4e29bc718fe432c3f2e78644",
+      "imports": [],
+      "exports": [
+        "CaptionAppearance",
+        "captionLuminance",
+        "captionContrast",
+        "captionInk",
+        "captionAppearance",
+        "captionShadow",
+        "captionTextShadow"
+      ]
+    },
+    {
+      "path": "src/lib/caption-style-preview.ts",
+      "category": "Captions & transcript",
+      "lines": 17,
+      "bytes": 953,
+      "sha256": "5b33a7efb097f2426dc07e1f026de3fed9d70fd6d5b1f053470bbc8e52e233b9",
+      "imports": [
+        "./editing-profiles",
+        "./render"
+      ],
+      "exports": [
+        "drawCaptionStylePreview"
+      ]
+    },
+    {
+      "path": "src/lib/clip-background-client.ts",
+      "category": "Experimental backgrounds",
+      "lines": 53,
+      "bytes": 3954,
+      "sha256": "dfba8599569e75ab2f44695f56abaa7f17727087b1916a1344ab89c41e9a33b0",
+      "imports": [
+        "./api-request",
+        "./account-work",
+        "./clip-background",
+        "./resilient-request",
+        "./background-progress",
+        "./background-effects"
+      ],
+      "exports": [
+        "clipBackgroundCapability",
+        "prepareClipBackground"
+      ]
+    },
+    {
+      "path": "src/lib/clip-background-jobs.ts",
+      "category": "Experimental backgrounds",
+      "lines": 70,
+      "bytes": 6249,
+      "sha256": "facecf43bf44d4cf0fd4391ebce7c395c05c3fbb948d59fb22aa389ef6464017",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:child_process",
+        "node:fs/promises",
+        "node:path",
+        "./server-storage",
+        "./atomic-json",
+        "./clip-background",
+        "./local-media"
+      ],
+      "exports": [
+        "backgroundOutput",
+        "backgroundCapability",
+        "getBackgroundJob",
+        "cancelBackgroundJob",
+        "startBackgroundJob"
+      ]
+    },
+    {
+      "path": "src/lib/clip-background-worker.py",
+      "category": "Experimental backgrounds",
+      "lines": 104,
+      "bytes": 6339,
+      "sha256": "db3d15f0c4b0f3e099e20164dbe7e1738e5fd61e2213b7587735f98ba76c5911",
+      "imports": [
+        "]<=i/fps<s["
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/lib/clip-background.ts",
+      "category": "Experimental backgrounds",
+      "lines": 38,
+      "bytes": 2728,
+      "sha256": "0964ee32bf63dd0cfedbe8df76987e2aecbefe877b527083039cff9c5b667bdc",
+      "imports": [
+        "./types",
+        "./background-effects"
+      ],
+      "exports": [
+        "CLIP_BACKGROUNDS",
+        "ClipBackground",
+        "clipBackground",
+        "clipBackgroundForExport",
+        "backgroundCameraWindows",
+        "backgroundRequest"
+      ]
+    },
+    {
+      "path": "src/lib/clip-confidence.ts",
+      "category": "Clip discovery & approval",
+      "lines": 39,
+      "bytes": 3109,
+      "sha256": "b5426393af4288990433bf1f5e21a275fa9c3ce7280c16e176e3224c41fa7cb0",
+      "imports": [],
+      "exports": [
+        "CLIP_CONFIDENCE",
+        "ConfidenceScores",
+        "normalizeClipConfidence",
+        "clipConfidence",
+        "withoutDeletedCandidates",
+        "confidenceSelection"
+      ]
+    },
+    {
+      "path": "src/lib/clip-decisions.ts",
+      "category": "Clip discovery & approval",
+      "lines": 32,
+      "bytes": 2926,
+      "sha256": "f0382a6eca13f0d9c9ac18bf2e3260cc3ae33a0766152c60d7b1254b78308b76",
+      "imports": [
+        "./clip-confidence",
+        "./clip-selection"
+      ],
+      "exports": [
+        "ClipDecision",
+        "ClipAssessment",
+        "canEditClip",
+        "requireChosenClip",
+        "clipAssessment",
+        "clipReviewQueue",
+        "decideClip"
+      ]
+    },
+    {
+      "path": "src/lib/clip-editing.ts",
+      "category": "Automatic editing",
+      "lines": 516,
+      "bytes": 30235,
+      "sha256": "1f188b8c4868f7736ae7e7ff39cd56a6f32c79715ca13f0995246cc5938b4999",
+      "imports": [
+        "./subtitles",
+        "./types",
+        "./story-assets",
+        "./source-framing",
+        "./visual-story-plan",
+        "./visual-story-coherence",
+        "./visual-story-balance",
+        "./visual-story-ending",
+        "./edit-frame-observations",
+        "./footage-matching",
+        "./payoff-explanations",
+        "./visual-story-cadence",
+        "./visual-story-pacing",
+        "./visual-story-review",
+        "./concept-visuals",
+        "./narration-scenes",
+        "./argument-story",
+        "./photo-video-cycle"
+      ],
+      "exports": [
+        "CONVERSATION_EDIT_STYLE",
+        "AUTOMATIC_EDIT_VERSION",
+        "DEFAULT_EDITING_STYLE",
+        "preferredEditingStyle",
+        "EDITING_STYLES",
+        "editingStyleVersion",
+        "restoredStylePlan",
+        "visualDiscoveryNeedsRetry",
+        "cameraMeasurementsCurrent",
+        "buildStyledEdit",
+        "buildLegacyStyledEdit",
+        "reactionEndingAt",
+        "payoffFramingAt",
+        "EditingWord",
+        "EditingFrame",
+        "EditingAnalysis",
+        "editingWords",
+        "editingSignature",
+        "spokenAmount",
+        "editingAnalysisFromPlan",
+        "buildAutomaticEdit"
+      ]
+    },
+    {
+      "path": "src/lib/clip-evidence.ts",
+      "category": "Clip discovery & approval",
+      "lines": 19,
+      "bytes": 936,
+      "sha256": "af1fc2205af4687792a461705eb2233efbc3c06741951f2f5cde2865df8853ec",
+      "imports": [],
+      "exports": [
+        "scoutEvidence"
+      ]
+    },
+    {
+      "path": "src/lib/clip-finder.ts",
+      "category": "Clip discovery & approval",
+      "lines": 386,
+      "bytes": 45329,
+      "sha256": "b291340102c9c3f6b47d9a4a1f42de9586e8f55699edc51399ac15bce31c86ff",
+      "imports": [
+        "zod",
+        "./clip-confidence",
+        "./job-progress",
+        "./types",
+        "./clip-evidence",
+        "./clip-request-queue",
+        "./clip-selection"
+      ],
+      "exports": [
+        "QUALITY_REVIEWS",
+        "findClipsInTranscript"
+      ]
+    },
+    {
+      "path": "src/lib/clip-job-client.ts",
+      "category": "Jobs & reliability",
+      "lines": 70,
+      "bytes": 4877,
+      "sha256": "23eaba64e3c96e199c169af1b6799860416a1f9233384bb2e7955b60f764a691",
+      "imports": [
+        "./api-request",
+        "./job-progress",
+        "./clip-source",
+        "./resilient-request"
+      ],
+      "exports": [
+        "ClipJobRef",
+        "recoverableClipSearch",
+        "clipJobProgress",
+        "runClipJob"
+      ]
+    },
+    {
+      "path": "src/lib/clip-loudness.ts",
+      "category": "Shared utilities",
+      "lines": 58,
+      "bytes": 4026,
+      "sha256": "4abda5f0f9fac540da69cd663db82976b112e595d6d640ba3fc2b32a20a59497",
+      "imports": [],
+      "exports": [
+        "ClipLoudnessMeter",
+        "clipLoudnessGain",
+        "ClipPeakLimiter"
+      ]
+    },
+    {
+      "path": "src/lib/clip-opening.ts",
+      "category": "Clip discovery & approval",
+      "lines": 22,
+      "bytes": 1624,
+      "sha256": "29ff579a4ed1b6032ee1962f57291c0552e7a4820b996b6e0bcfbc122809e4cd",
+      "imports": [
+        "./clip-selection"
+      ],
+      "exports": [
+        "orderedOpeningSource",
+        "openingRecoveryInput"
+      ]
+    },
+    {
+      "path": "src/lib/clip-request-queue.ts",
+      "category": "Clip discovery & approval",
+      "lines": 25,
+      "bytes": 1086,
+      "sha256": "c10f144955ff4ed96e63f7700cc4240b5316777a4261b8660a26d38cf3ea83bc",
+      "imports": [
+        "node:timers/promises"
+      ],
+      "exports": [
+        "ClipRateLimitError",
+        "ClipRequestQueue",
+        "clipRequestQueue"
+      ]
+    },
+    {
+      "path": "src/lib/clip-review.ts",
+      "category": "Clip discovery & approval",
+      "lines": 27,
+      "bytes": 1997,
+      "sha256": "12bd344743e32722d04bf8d80eb36e384bea725cc58cbf726c63e699e1662882",
+      "imports": [
+        "./clip-selection"
+      ],
+      "exports": [
+        "reviewableCandidates",
+        "parseClipTime",
+        "validUserRange"
+      ]
+    },
+    {
+      "path": "src/lib/clip-selection.ts",
+      "category": "Clip discovery & approval",
+      "lines": 265,
+      "bytes": 18524,
+      "sha256": "da65ce8bdad2f7ca913dbb0eb69bbcc6aedec0f7076e31de95dc8676be6f0514",
+      "imports": [
+        "./types",
+        "./subtitles",
+        "./voice-commands"
+      ],
+      "exports": [
+        "CLIP_SELECTION_VERSION",
+        "SelectionLine",
+        "SelectionCut",
+        "SourceBoundaryChoice",
+        "QualityKind",
+        "QualityVerdict",
+        "ProposalAudit",
+        "SelectionAudit",
+        "ClipSearchRetry",
+        "searchRetryFromAudit",
+        "hasUnfinishedSelection",
+        "SELECTION_RULES",
+        "normalizeQuote",
+        "selectionSections",
+        "selectedSpeech",
+        "openingSpeech",
+        "selectedQuoteSpan",
+        "quotedBoundary",
+        "sourceBoundaryChoices",
+        "cutEnvelope",
+        "validSelectedCut",
+        "selectedCutProblem",
+        "feasibleBoundaryPairs",
+        "verifiedVerdicts",
+        "reviewQuoteChoices",
+        "verifiedReviewChoices",
+        "failedQuality"
+      ]
+    },
+    {
+      "path": "src/lib/clip-source.ts",
+      "category": "Clip discovery & approval",
+      "lines": 6,
+      "bytes": 384,
+      "sha256": "4d4201d46826a53c6f8007dc99d435303077188b2c506c67479ebca568fabb01",
+      "imports": [],
+      "exports": [
+        "clipSourceContent"
+      ]
+    },
+    {
+      "path": "src/lib/clip-thumbnails.ts",
+      "category": "Storage & recovery",
+      "lines": 22,
+      "bytes": 2010,
+      "sha256": "50f93f0ceb46655e7cfeea54c5e5c27fe6ae13e1f4f25ba5097315224c4cd5a3",
+      "imports": [
+        "./preview-cache-key"
+      ],
+      "exports": [
+        "ThumbnailClip",
+        "ThumbnailTarget",
+        "ThumbnailRecord",
+        "clipThumbnailRecords",
+        "episodeThumbnailRecords"
+      ]
+    },
+    {
+      "path": "src/lib/clip-title.ts",
+      "category": "Clip discovery & approval",
+      "lines": 11,
+      "bytes": 1513,
+      "sha256": "10bacb6a2223e534f13b5065dd5cfb4399d5cc32ef49a180966540a014564328",
+      "imports": [
+        "zod",
+        "./clip-selection"
+      ],
+      "exports": [
+        "ClipTitleSchema",
+        "checkedClipTitle",
+        "CLIP_TITLE_REVIEW"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-background.ts",
+      "category": "Storage & recovery",
+      "lines": 83,
+      "bytes": 8587,
+      "sha256": "aa1883fea9624a865b7aba4105a0893a7c87202e43d9dbedd98da239d0220351",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "./cloud-server",
+        "./clip-background",
+        "./gpu-outbound-auth"
+      ],
+      "exports": [
+        "validBackgroundId",
+        "backgroundShape",
+        "cloudGpuOnline",
+        "enqueueCloudBackground",
+        "ownedBackground",
+        "backgroundDownload",
+        "cancelCloudBackground",
+        "outboundWorkerAction"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-client.ts",
+      "category": "Storage & recovery",
+      "lines": 108,
+      "bytes": 7879,
+      "sha256": "668351a863fb19c67426ed213f14d922c6cf3cad12b2d502f4c7cda7093647c0",
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "CloudConfig",
+        "cloudRecoveryPending",
+        "cloudConfig",
+        "cloudEnabled",
+        "cloudClient",
+        "cloudPassword",
+        "cloudSession",
+        "bridgeCloudSession",
+        "cloudSignOut",
+        "cloudResend",
+        "cloudCompleteRecovery",
+        "verifiedCloudSession"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-exports.ts",
+      "category": "Preview & export",
+      "lines": 24,
+      "bytes": 1922,
+      "sha256": "82cc822c8db1023bae9fdebe6050d2bd11d62d23665912185ba5fb7a952d6371",
+      "imports": [
+        "server-only",
+        "next/server",
+        "./cloud-server",
+        "./local-exports"
+      ],
+      "exports": [
+        "readCloudExport"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-footage.ts",
+      "category": "Storage & recovery",
+      "lines": 33,
+      "bytes": 2481,
+      "sha256": "eb8d111d9b674957844186a530f28bb69ba88b5dccc59f614bce0db38a467e38",
+      "imports": [
+        "server-only",
+        "node:path",
+        "next/server",
+        "./cloud-server",
+        "./cloud-recording",
+        "./footage-discovery",
+        "./server-storage",
+        "./types"
+      ],
+      "exports": [
+        "persistCloudFootage",
+        "readCloudFootage"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-jobs.ts",
+      "category": "Storage & recovery",
+      "lines": 60,
+      "bytes": 4511,
+      "sha256": "9e49378fc285767b3bf7024a7b9507c1eda22ccac4827f5813d4abd580ba67f5",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "./cloud-server",
+        "./local-jobs",
+        "./job-progress"
+      ],
+      "exports": [
+        "CloudJobs"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-library.ts",
+      "category": "Storage & recovery",
+      "lines": 30,
+      "bytes": 1955,
+      "sha256": "3fd637c6737b86d1d73d7c5e8155690d484ee1c5de08dbe98c183b04f31efc2f",
+      "imports": [
+        "@supabase/supabase-js",
+        "./cloud-client",
+        "./project-recovery"
+      ],
+      "exports": [
+        "ownedCloud",
+        "readCloudLibrary",
+        "saveCloudLibrary",
+        "reserveCloudEpisode"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-media.ts",
+      "category": "Storage & recovery",
+      "lines": 177,
+      "bytes": 15791,
+      "sha256": "dbdf82f76289876e9ddf5ecf006e9fc7017ef1b49f7cf5ad90ccac453d7b6cba",
+      "imports": [
+        "tus-js-client",
+        "@noble/hashes/sha2.js",
+        "./cloud-client",
+        "./cloud-library",
+        "./account-work",
+        "./api-request",
+        "./recording-preview",
+        "./export-save",
+        "./trusted-media-url",
+        "./cloud-source-download",
+        "./preview-cache-key",
+        "./clip-thumbnails"
+      ],
+      "exports": [
+        "blobHash",
+        "saveCloudSource",
+        "restoreCloudSource",
+        "cloudSourceUrl",
+        "cloudPreviewFrames",
+        "cloudPreviewImages",
+        "cacheCloudPreviewFrames",
+        "getCloudSource",
+        "saveCloudExport"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-recording.ts",
+      "category": "Storage & recovery",
+      "lines": 46,
+      "bytes": 3972,
+      "sha256": "e2f3cf1fc5c74302583eec17ad9629fe6cf06ed2c97c62b70db059c0d3010e63",
+      "imports": [
+        "server-only",
+        "tus-js-client",
+        "node:fs",
+        "node:crypto",
+        "./cloud-server",
+        "./local-media"
+      ],
+      "exports": [
+        "prepareCloudRecording",
+        "saveCloudRecordingExport",
+        "saveCloudWorkerFile"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-server.ts",
+      "category": "Storage & recovery",
+      "lines": 34,
+      "bytes": 2131,
+      "sha256": "88446c9fd414f7dc9796a7ca8647d15dfba4e460c72d30dd5b80a550e0d4b4d2",
+      "imports": [
+        "server-only",
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "CLOUD_ACCESS_COOKIE",
+        "cloudServerEnabled",
+        "cloudAdmin",
+        "cloudServerClient",
+        "cloudAccessToken",
+        "cloudUser"
+      ]
+    },
+    {
+      "path": "src/lib/cloud-source-download.ts",
+      "category": "Storage & recovery",
+      "lines": 65,
+      "bytes": 5014,
+      "sha256": "1660e12dff3731925f384eff6c100ae7959ae46243516efaf737e46788d76172",
+      "imports": [
+        "@noble/hashes/sha2.js"
+      ],
+      "exports": [
+        "MediaRecoveryError",
+        "recoveryMessage",
+        "episodeFailureMessage",
+        "downloadCloudSource"
+      ]
+    },
+    {
+      "path": "src/lib/cohost-preferences.ts",
+      "category": "AI & conversation",
+      "lines": 17,
+      "bytes": 1185,
+      "sha256": "ddf0f28088784210330d3f270c4631c559468bf401b98e0f4f303bdfa3238a33",
+      "imports": [],
+      "exports": [
+        "questionMinutes",
+        "questionFrequency",
+        "pauseQuestionSeconds",
+        "pauseQuestionReady"
+      ]
+    },
+    {
+      "path": "src/lib/cohost.ts",
+      "category": "AI & conversation",
+      "lines": 174,
+      "bytes": 10451,
+      "sha256": "6d1a926ebc21629f8dba23309badf93dd78f0768804da1e78f4f873a243237b6",
+      "imports": [
+        "./api-request",
+        "./types",
+        "./clip-selection",
+        "./util",
+        "./clip-job-client",
+        "./clip-confidence",
+        "./clip-decisions",
+        "./preparation"
+      ],
+      "exports": [
+        "suggestTalkingPoints",
+        "checkTopic",
+        "refineTopic",
+        "prepareQuestions",
+        "followUp",
+        "coveredTalkingPoints",
+        "planConceptVisuals",
+        "planNarrationCards",
+        "planArgumentStory",
+        "produceClips"
+      ]
+    },
+    {
+      "path": "src/lib/concept-visuals.ts",
+      "category": "Automatic editing",
+      "lines": 154,
+      "bytes": 13091,
+      "sha256": "ed6ba1a1a02e18c8bb554a58693afebafc39e06e1425f67699b2a1e43b52c59d",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-story-balance"
+      ],
+      "exports": [
+        "WordSpan",
+        "ConceptVisualIdea",
+        "ConceptVisualQuote",
+        "resolveConceptQuote",
+        "literalConceptIdeas",
+        "checkedConceptIdea",
+        "conceptVisualScenes"
+      ]
+    },
+    {
+      "path": "src/lib/edit-frame-observations.ts",
+      "category": "Automatic editing",
+      "lines": 124,
+      "bytes": 8794,
+      "sha256": "750527c444a2e4bf5faa332054a4fdc8195227beb5d6ddcb899a571634441e4d",
+      "imports": [
+        "./clip-editing",
+        "./source-framing",
+        "./types"
+      ],
+      "exports": [
+        "MeasuredEditFrame",
+        "applyMeasuredEditFrames",
+        "normalizeMeasuredCameraPanels",
+        "stableCameraPanels",
+        "cameraConflictFrames"
+      ]
+    },
+    {
+      "path": "src/lib/editing-job-client.ts",
+      "category": "Jobs & reliability",
+      "lines": 33,
+      "bytes": 2138,
+      "sha256": "033ca4f8af2702a3e4f88d1e9e742cf787b7fdb60bfc07a2b08f9b42580ec491",
+      "imports": [
+        "./clip-editing",
+        "./account-work",
+        "./resilient-request"
+      ],
+      "exports": [
+        "runEditingJob"
+      ]
+    },
+    {
+      "path": "src/lib/editing-job-schema.ts",
+      "category": "Jobs & reliability",
+      "lines": 11,
+      "bytes": 785,
+      "sha256": "130e6aed8411ed3f2992496f3013036f4379c60d2ca097cd91b5e3d6bb75d46f",
+      "imports": [
+        "zod"
+      ],
+      "exports": [
+        "editingJobInput"
+      ]
+    },
+    {
+      "path": "src/lib/editing-profile-client.ts",
+      "category": "Captions & transcript",
+      "lines": 39,
+      "bytes": 3154,
+      "sha256": "403341136627b9da6e2eb6d4737fda75d471c7e76ea33bb72fc45652d7736ef4",
+      "imports": [
+        "@supabase/supabase-js",
+        "./cloud-client",
+        "./editing-profiles"
+      ],
+      "exports": [
+        "loadEditingProfiles",
+        "saveEditingProfile"
+      ]
+    },
+    {
+      "path": "src/lib/editing-profiles.ts",
+      "category": "Captions & transcript",
+      "lines": 58,
+      "bytes": 5011,
+      "sha256": "cbacf1383654509feba9775d24b83fdc867a68af59b0ac63ca9d2d0f618d1478",
+      "imports": [
+        "./caption-appearance"
+      ],
+      "exports": [
+        "EditingPreferences",
+        "EditingProfile",
+        "EditingProfiles",
+        "publicEditingStyles",
+        "editingStyleLabel",
+        "editingPreferences",
+        "editingProfiles",
+        "saveProfileIn",
+        "profileStyle",
+        "compactEditingProfiles"
+      ]
+    },
+    {
+      "path": "src/lib/email-health.ts",
+      "category": "Identity & security",
+      "lines": 29,
+      "bytes": 2108,
+      "sha256": "1e046b01e377ab99011685e2a7dea75460fc210751c0890e6c39972ad695cd5b",
+      "imports": [
+        "server-only"
+      ],
+      "exports": [
+        "emailHealthReader",
+        "emailHealth"
+      ]
+    },
+    {
+      "path": "src/lib/episode-work.ts",
+      "category": "Identity & security",
+      "lines": 10,
+      "bytes": 662,
+      "sha256": "953de05f0602a9d3a16de816eaa0d14e569c32830c1cac13d2e5b747cb330822",
+      "imports": [],
+      "exports": [
+        "episodeWorkGuard"
+      ]
+    },
+    {
+      "path": "src/lib/episode-workflow.ts",
+      "category": "Clip discovery & approval",
+      "lines": 41,
+      "bytes": 3332,
+      "sha256": "1042b1eeb603479ce28253e623e58821f872de75d8df26a5b8aa93d15468febc",
+      "imports": [
+        "./clip-confidence",
+        "./clip-decisions",
+        "../bridge/data"
+      ],
+      "exports": [
+        "EpisodeFlow",
+        "candidateId",
+        "workflowCandidates",
+        "scanDistribution",
+        "confirmScan",
+        "workflowReview",
+        "requireReviewed",
+        "requireFinished"
+      ]
+    },
+    {
+      "path": "src/lib/export-chunks.ts",
+      "category": "Preview & export",
+      "lines": 63,
+      "bytes": 4908,
+      "sha256": "09dd23bc44a33b78bc19f41bec74b9378af0c878a5d5043c444fe83b66c001e7",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "node:stream",
+        "./request-body",
+        "./atomic-json",
+        "./local-exports",
+        "./server-storage"
+      ],
+      "exports": [
+        "EXPORT_PIECE_BYTES",
+        "ExportChunks",
+        "exportChunks"
+      ]
+    },
+    {
+      "path": "src/lib/export-save.ts",
+      "category": "Preview & export",
+      "lines": 54,
+      "bytes": 3234,
+      "sha256": "224e80b66ccef0043bce55084c7954674375c726c226f1994a71bf665edf112f",
+      "imports": [
+        "./account-work",
+        "./resilient-request",
+        "./cloud-client",
+        "./cloud-media"
+      ],
+      "exports": [
+        "SavedExport",
+        "saveExportBlob"
+      ]
+    },
+    {
+      "path": "src/lib/fal.ts",
+      "category": "Shared utilities",
+      "lines": 36,
+      "bytes": 1647,
+      "sha256": "09a2ba7a907fdfe793628fdf9d3dd54c98fe2b3604ad5ecd9328e52a3c615edf",
+      "imports": [
+        "server-only"
+      ],
+      "exports": [
+        "FalError",
+        "falRun"
+      ]
+    },
+    {
+      "path": "src/lib/file-download-stream.ts",
+      "category": "Preview & export",
+      "lines": 17,
+      "bytes": 785,
+      "sha256": "432f3ef4894f1e37feee3eb6a0bf3a43504fb375710f9980f1f866195f820da3",
+      "imports": [
+        "node:fs/promises",
+        "node:stream"
+      ],
+      "exports": [
+        "fileDownloadStream"
+      ]
+    },
+    {
+      "path": "src/lib/footage-bank.ts",
+      "category": "Photos & footage",
+      "lines": 50,
+      "bytes": 3544,
+      "sha256": "2d5c5b96252f6b4786af7d4a21a84517f8ae5ebb38f3ae51ae0d0c5fd88fa267",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "./cloud-server",
+        ","
+      ],
+      "exports": [
+        "SavedFootageSource",
+        "savedFootageSources"
+      ]
+    },
+    {
+      "path": "src/lib/footage-catalogue.ts",
+      "category": "Photos & footage",
+      "lines": 169,
+      "bytes": 12401,
+      "sha256": "a53ad94ad02ce0275ec2cd594d15f38af80dc9e52ae5d1f52458900e8b7b1d3e",
+      "imports": [
+        "./footage-domain"
+      ],
+      "exports": [
+        "FootageCandidate",
+        "mergeFootageCatalogues",
+        "nasaSearchPages",
+        "cleanFootageText",
+        "footageVideoDuration",
+        "trustedFootageURL",
+        "commonsPhotoCandidate",
+        "searchCommonsPhotos",
+        "commonsVideoCandidate",
+        "searchCommonsVideos"
+      ]
+    },
+    {
+      "path": "src/lib/footage-credits.ts",
+      "category": "Photos & footage",
+      "lines": 12,
+      "bytes": 876,
+      "sha256": "c126d4716a997456778bc5e290bb9e1cf251a6e5cfa8fc560178b0f969c6758f",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "footageCredits"
+      ]
+    },
+    {
+      "path": "src/lib/footage-discovery.ts",
+      "category": "Photos & footage",
+      "lines": 459,
+      "bytes": 51404,
+      "sha256": "51c836b3ba91e771ce1e04772cde0a92b0409b090564a7bf28072e7c9b868843",
+      "imports": [
+        "./recording-conversion",
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "zod",
+        "./public-source-network",
+        "./ai",
+        "./visual-style",
+        "./clip-editing",
+        "./types",
+        "./footage-matching",
+        "./footage-domain",
+        "./footage-presentation",
+        "./server-storage",
+        "./footage-catalogue",
+        "./footage-bank",
+        "./footage-windows",
+        "./job-progress",
+        "./nasa-video-library",
+        "./mixkit-catalogue"
+      ],
+      "exports": [
+        "nasaFootageURL",
+        "footagePageContext",
+        "nasaCandidates",
+        "prepareFootageWindow",
+        "footageInspectionFrames",
+        "footageReferenceSchemas",
+        "discoverFootage",
+        "footageFile"
+      ]
+    },
+    {
+      "path": "src/lib/footage-domain.ts",
+      "category": "Photos & footage",
+      "lines": 60,
+      "bytes": 4164,
+      "sha256": "aa4db0baff427c54c26f2b8c164b797a9a02016fe8dbef21b7ff83132c513970",
+      "imports": [],
+      "exports": [
+        "nasaSubjectMentioned",
+        "footageSubjectConflict",
+        "footageQueryExpansion",
+        "nasaSearchQueries",
+        "nasaSearchURL"
+      ]
+    },
+    {
+      "path": "src/lib/footage-job-client.ts",
+      "category": "Jobs & reliability",
+      "lines": 55,
+      "bytes": 3988,
+      "sha256": "d179c9af6b5302c23f609719537d4c7b0df3303ab02a2911649349ed09caeb9c",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./account-work",
+        "./resilient-request",
+        "./photo-video-cycle"
+      ],
+      "exports": [
+        "runFootageJob"
+      ]
+    },
+    {
+      "path": "src/lib/footage-matching.ts",
+      "category": "Photos & footage",
+      "lines": 84,
+      "bytes": 6504,
+      "sha256": "1bf7ca97f761e69f329b2e5ca3f8e33d3c78631ce759bae11d46f4cbadf408d9",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./footage-domain"
+      ],
+      "exports": [
+        "FOOTAGE_RULES",
+        "footageBeatContext",
+        "footageWindowDialogue",
+        "footageContextConflict",
+        "footageInspectionWindow",
+        "matchedFootageScenes",
+        "discoveredAsset"
+      ]
+    },
+    {
+      "path": "src/lib/footage-presentation.ts",
+      "category": "Photos & footage",
+      "lines": 52,
+      "bytes": 3869,
+      "sha256": "01f2591ef43f2aa23109391864e508fe1603814363de0f48d01ad15e58d71a87",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "footageCreditLines",
+        "footageLabel",
+        "readableFootageFocus",
+        "verifiedFootageFocus",
+        "footageDetailLayout",
+        "hasReadableDetail",
+        "needsFootageContext"
+      ]
+    },
+    {
+      "path": "src/lib/footage-recovery.ts",
+      "category": "Jobs & reliability",
+      "lines": 10,
+      "bytes": 788,
+      "sha256": "cf2a9d93dea2548d5ffaee1e29a1bf58bd2bbcec119ec9f3f7b32f7edadb7a7d",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "retainVerifiedFootage"
+      ]
+    },
+    {
+      "path": "src/lib/footage-windows.ts",
+      "category": "Photos & footage",
+      "lines": 14,
+      "bytes": 914,
+      "sha256": "3aafefa69aa1dfe2aebd16c0a92d0ef75088bafb28cbd5704b02bdeb8adf27a8",
+      "imports": [],
+      "exports": [
+        "denseActionTimes",
+        "boundedActionWindow"
+      ]
+    },
+    {
+      "path": "src/lib/free-model-routes.ts",
+      "category": "Identity & security",
+      "lines": 5,
+      "bytes": 289,
+      "sha256": "7d1ae480faa95da97c7caf4a64d4c980d4e378f487143f4a3ff3740dc14d2d87",
+      "imports": [],
+      "exports": [
+        "isFreeModel",
+        "freeModelRoutes"
+      ]
+    },
+    {
+      "path": "src/lib/gemini-transcription.ts",
+      "category": "Captions & transcript",
+      "lines": 72,
+      "bytes": 4924,
+      "sha256": "092437d6cbeb7ad1af0e3d40dee85e6a1d5454344df58d596131b902bc8201be",
+      "imports": [
+        "server-only",
+        "node:timers/promises",
+        "./clip-request-queue",
+        "./provider-cooldowns"
+      ],
+      "exports": [
+        "transcriptionRetryDelay",
+        "geminiWords",
+        "geminiTranscribe"
+      ]
+    },
+    {
+      "path": "src/lib/gemini-voice.ts",
+      "category": "AI & conversation",
+      "lines": 47,
+      "bytes": 1991,
+      "sha256": "75358fb3bc8dd9ba9e569dd905e376b44e50607a8f9c6ad232ae1344d1839394",
+      "imports": [],
+      "exports": [
+        "GEMINI_TTS_MODEL",
+        "GEMINI_JORI_STYLE",
+        "SpeechServiceError",
+        "geminiSpeak"
+      ]
+    },
+    {
+      "path": "src/lib/google-key-session.ts",
+      "category": "Identity & security",
+      "lines": 51,
+      "bytes": 2911,
+      "sha256": "439b6126e2046504ea788f5c0949262d21d051f3e2d1b0555e19376ce9e99675",
+      "imports": [
+        "./account-work"
+      ],
+      "exports": [
+        "experimentalBackgroundStatus",
+        "setExperimentalBackgrounds",
+        "disconnectGoogleKey",
+        "googleKeyStatus",
+        "connectGoogleKey",
+        "googleKeyForRequest"
+      ]
+    },
+    {
+      "path": "src/lib/gpu-outbound-auth.ts",
+      "category": "Identity & security",
+      "lines": 6,
+      "bytes": 621,
+      "sha256": "93c21279ff792fb00d32cf53dc1aeffe307c08879b9c77af63ade8285d9ec27a",
+      "imports": [
+        "server-only",
+        "node:crypto"
+      ],
+      "exports": [
+        "gpuWorkerKey",
+        "gpuWorkerAuthorized",
+        "GPU_OFFLINE"
+      ]
+    },
+    {
+      "path": "src/lib/guard.ts",
+      "category": "Identity & security",
+      "lines": 51,
+      "bytes": 2881,
+      "sha256": "cf0ca818ac0d008dbee0b4bd8d907522f6dde6e4f677f9c6378bafd3f8503d00",
+      "imports": [
+        "server-only",
+        "next/server",
+        "./auth-token"
+      ],
+      "exports": [
+        "guard",
+        "requireSignIn"
+      ]
+    },
+    {
+      "path": "src/lib/guest-access.ts",
+      "category": "Identity & security",
+      "lines": 41,
+      "bytes": 3427,
+      "sha256": "05e3e5dfec6634655470646ee9cb2277692d1172822340a0b24fe28063288fd2",
+      "imports": [],
+      "exports": [
+        "GuestAccessFile",
+        "guestAccessFile",
+        "parseGuestAccess",
+        "guestAccessText",
+        "saveGuestAccess",
+        "restoreGuestAccess",
+        "restoreGuestAccessText"
+      ]
+    },
+    {
+      "path": "src/lib/home-transition.ts",
+      "category": "Shared utilities",
+      "lines": 13,
+      "bytes": 724,
+      "sha256": "f157ee2dff199556f33b0dfa777d80ab366c28ae4c7ccf915084d07f768cf55e",
+      "imports": [],
+      "exports": [
+        "uploadEpisodeTransition",
+        "homeTravelDuration",
+        "homePanelOpacity"
+      ]
+    },
+    {
+      "path": "src/lib/indexed-recording.ts",
+      "category": "Storage & recovery",
+      "lines": 22,
+      "bytes": 1838,
+      "sha256": "6386c321146f54b821eef05fb0000367396564c005b3f89a030fc4611c4022e9",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs",
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "node:util",
+        "./recording-conversion"
+      ],
+      "exports": [
+        "indexRecording"
+      ]
+    },
+    {
+      "path": "src/lib/job-progress.ts",
+      "category": "Jobs & reliability",
+      "lines": 8,
+      "bytes": 675,
+      "sha256": "54e24d5fb17b2c16f53a0df192f4db8a286e251111d012b7631794b709714a5a",
+      "imports": [
+        "server-only",
+        "node:async_hooks"
+      ],
+      "exports": [
+        "JobProgress",
+        "withJobProgress",
+        "reportJobProgress"
+      ]
+    },
+    {
+      "path": "src/lib/live-speech.ts",
+      "category": "Recording & live speech",
+      "lines": 232,
+      "bytes": 18496,
+      "sha256": "80d9b225be601b269226101e91a44c6a5dfaf093121668415dee2424ba99ecea",
+      "imports": [
+        "./ogg-opus",
+        "./account-work",
+        "./transcription-client",
+        "./recording-audio-context"
+      ],
+      "exports": [
+        "LiveCaptureContext",
+        "LiveSpeechTiming",
+        "LiveSpeechRecovery",
+        "mergeLiveSpeechJobs",
+        "liveOverlapWords",
+        "trimLiveOverlap",
+        "LiveSpeechBuffer",
+        "livePcm16k",
+        "ServerLiveSpeech"
+      ]
+    },
+    {
+      "path": "src/lib/live-transcript-turns.ts",
+      "category": "Captions & transcript",
+      "lines": 16,
+      "bytes": 852,
+      "sha256": "bdd3659c283fb8f9d8b8fa20f4f4eb678dbdaf12b067e71200a7c0e8bc3470ea",
+      "imports": [],
+      "exports": [
+        "liveTranscriptTurns"
+      ]
+    },
+    {
+      "path": "src/lib/local-exports.ts",
+      "category": "Preview & export",
+      "lines": 93,
+      "bytes": 5369,
+      "sha256": "5349f6b99da0711f6e27468ef6783a02888e80072c9941afaf95fe67558d696a",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:fs",
+        "node:path",
+        "./server-storage"
+      ],
+      "exports": [
+        "MAX_EXPORT_BYTES",
+        "validExportName",
+        "validExportId",
+        "localExportsEnabled",
+        "localExportPath",
+        "saveLocalExport",
+        "ExportReceipt"
+      ]
+    },
+    {
+      "path": "src/lib/local-jobs.ts",
+      "category": "Jobs & reliability",
+      "lines": 120,
+      "bytes": 6863,
+      "sha256": "7e002bb6214eca37ff685748c0bc6bd40af4a54953e95af8c14fe55ace4f2ce6",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "./atomic-json",
+        "./server-storage",
+        "./job-progress",
+        "./cloud-jobs",
+        "./cloud-server"
+      ],
+      "exports": [
+        "JobState",
+        "LocalJob",
+        "validJobId",
+        "LocalJobs",
+        "localJobs",
+        "localJobsEnabled"
+      ]
+    },
+    {
+      "path": "src/lib/local-media-client.ts",
+      "category": "Storage & recovery",
+      "lines": 84,
+      "bytes": 5526,
+      "sha256": "8d170d2c575b735686d5f0ce1b60f428b60107f0edfe4a15531851ce34bdd63b",
+      "imports": [
+        "./api-request",
+        "./account-work",
+        "./resilient-request",
+        "./cloud-client",
+        "./cloud-media",
+        "./upload-test"
+      ],
+      "exports": [
+        "saveRecoveryMedia",
+        "recoveryMediaUrl",
+        "getRecoveryMedia",
+        "removeRecoveryMedia"
+      ]
+    },
+    {
+      "path": "src/lib/local-media.ts",
+      "category": "Storage & recovery",
+      "lines": 83,
+      "bytes": 4910,
+      "sha256": "c033c5f87ad631e34da856c36a4c894bb1db6fa65b33b9b1903912fe82231a79",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "./atomic-json",
+        "./server-storage"
+      ],
+      "exports": [
+        "MAX_LOCAL_MEDIA_BYTES",
+        "validMediaKey",
+        "MediaReceipt",
+        "LocalMedia",
+        "localMedia"
+      ]
+    },
+    {
+      "path": "src/lib/local-projects.ts",
+      "category": "Storage & recovery",
+      "lines": 80,
+      "bytes": 5123,
+      "sha256": "d614cf8f6ba3ea5cc791110101b20e803a26aad5ac773391c911025c08924136",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "./atomic-json",
+        "./server-storage"
+      ],
+      "exports": [
+        "ProjectSnapshot",
+        "ProjectConflictError",
+        "LocalProjects",
+        "localProjects"
+      ]
+    },
+    {
+      "path": "src/lib/local-transcriptions.ts",
+      "category": "Captions & transcript",
+      "lines": 81,
+      "bytes": 4844,
+      "sha256": "38f6d34af766c2fe6d753815d3d3f61bea5556fcf1610f457ce04115464ede6a",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "./atomic-json",
+        "./server-storage"
+      ],
+      "exports": [
+        "transcriptionAudioDigest",
+        "LocalTranscriptions",
+        "localTranscriptions"
+      ]
+    },
+    {
+      "path": "src/lib/media-chunks.ts",
+      "category": "Storage & recovery",
+      "lines": 59,
+      "bytes": 4709,
+      "sha256": "e94a54481bf3417ee50de028fb38f5f9bdaa7e31b5f1b1c7a73a29beff28b865",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "node:stream",
+        "./local-media",
+        "./request-body",
+        "./atomic-json",
+        "./server-storage"
+      ],
+      "exports": [
+        "MEDIA_CHUNK_BYTES",
+        "MediaChunks",
+        "mediaChunks"
+      ]
+    },
+    {
+      "path": "src/lib/media-permission.ts",
+      "category": "Identity & security",
+      "lines": 15,
+      "bytes": 1048,
+      "sha256": "f85ba0ba03a05560ad05f112a6f49476530c6d3b2e7849c42406b8e40cbd5692",
+      "imports": [],
+      "exports": [
+        "requestMedia"
+      ]
+    },
+    {
+      "path": "src/lib/media-store.ts",
+      "category": "Storage & recovery",
+      "lines": 368,
+      "bytes": 17873,
+      "sha256": "34d3edebb0351087950319a70b397fd43b509e26e2cde94d52883b85802a1131",
+      "imports": [
+        "./api-request",
+        "./local-media-client",
+        "./account-work",
+        "./browser-media-owner",
+        "./cloud-client",
+        "./trusted-media-url"
+      ],
+      "exports": [
+        "exportStoredMedia",
+        "putMedia",
+        "retainRecording",
+        "getMediaSource",
+        "getMedia",
+        "deleteMedia",
+        "appendChunk",
+        "finalizeChunks",
+        "mediaUrlCurrent",
+        "mediaUrl"
+      ]
+    },
+    {
+      "path": "src/lib/merge-clips.ts",
+      "category": "Clip discovery & approval",
+      "lines": 12,
+      "bytes": 623,
+      "sha256": "5f49c42dce4306b6e3e0917b4b23150fe41d1177ee78bfea7ed7cf78ebf5fb13",
+      "imports": [],
+      "exports": [
+        "mergeSavedClips"
+      ]
+    },
+    {
+      "path": "src/lib/mixkit-catalogue.ts",
+      "category": "Photos & footage",
+      "lines": 48,
+      "bytes": 3286,
+      "sha256": "bd02cc309bca20125d3c8d6801614cb3e68714709540f7210c0b79c3c6312775",
+      "imports": [
+        "./footage-catalogue"
+      ],
+      "exports": [
+        "mixkitPageLinks",
+        "mixkitVideoCandidate",
+        "searchMixkitVideos"
+      ]
+    },
+    {
+      "path": "src/lib/motion-assets.ts",
+      "category": "Automatic editing",
+      "lines": 27,
+      "bytes": 1650,
+      "sha256": "ee85cd6d23bf1fab88f72c474bc088daabe2ebc1c4bfd49efe182291ac005331",
+      "imports": [
+        "./motion-story"
+      ],
+      "exports": [
+        "motionAssetNames",
+        "loadMotionAssets",
+        "motionImage"
+      ]
+    },
+    {
+      "path": "src/lib/motion-camera.ts",
+      "category": "Automatic editing",
+      "lines": 71,
+      "bytes": 7129,
+      "sha256": "08e6867a0fcf5256615373e083e8fd1a9419a50c331fdd3bfb62dc5b2f67afa2",
+      "imports": [
+        "@mediapipe/tasks-vision",
+        "./motion-story",
+        "./motion-composition"
+      ],
+      "exports": [
+        "composeMotionSource",
+        "motionCamera"
+      ]
+    },
+    {
+      "path": "src/lib/motion-composition.ts",
+      "category": "Automatic editing",
+      "lines": 59,
+      "bytes": 4967,
+      "sha256": "51f57d3de1fb65000279306b997d509bdea78ceac10ef0303f54146d1b704cef",
+      "imports": [
+        "./types",
+        "./motion-story"
+      ],
+      "exports": [
+        "MotionObservation",
+        "MotionFraming",
+        "MotionComposition",
+        "fullMotionCrop",
+        "motionSaliencyBox",
+        "validMotionBox",
+        "motionFocusCrop",
+        "purposefulMotionBeats",
+        "motionCropAt",
+        "motionContextAt"
+      ]
+    },
+    {
+      "path": "src/lib/motion-overlay.ts",
+      "category": "Automatic editing",
+      "lines": 32,
+      "bytes": 2459,
+      "sha256": "b8b71cb94e4007457270dbcb2b7f9c5bbcbe071bc176932ac61ff11042e37da4",
+      "imports": [
+        "./motion-story",
+        "./motion-composition",
+        "./types"
+      ],
+      "exports": [
+        "OverlayRect",
+        "motionOverlayPlacement"
+      ]
+    },
+    {
+      "path": "src/lib/motion-planner-client.ts",
+      "category": "Automatic editing",
+      "lines": 16,
+      "bytes": 1402,
+      "sha256": "2cf8edf4a6eca5858d860961b162aeabc263ed81fa404022a1ca29e2866b9617",
+      "imports": [
+        "./account-work",
+        "./api-request",
+        "./motion-story",
+        "./clip-editing"
+      ],
+      "exports": [
+        "requestMotionStory"
+      ]
+    },
+    {
+      "path": "src/lib/motion-planner-server.ts",
+      "category": "Automatic editing",
+      "lines": 30,
+      "bytes": 3797,
+      "sha256": "afae71a18f1199b2d6e0599597d2f8c3b0ca3b602b33dc3db0760e2b58e18144",
+      "imports": [
+        "server-only",
+        "zod",
+        "./motion-story",
+        "./clip-editing"
+      ],
+      "exports": [
+        "planMotionStory"
+      ]
+    },
+    {
+      "path": "src/lib/motion-story.ts",
+      "category": "Automatic editing",
+      "lines": 148,
+      "bytes": 12758,
+      "sha256": "8796ae039c5435b157c414b9b8a8d021fc0baff995d7b346d2fd7e7b7de37ceb",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./motion-composition"
+      ],
+      "exports": [
+        "MOTION_CATALOG",
+        "MotionKind",
+        "MOTION_EDIT_VERSION",
+        "CLEAN_EDIT_VERSION",
+        "MotionIdea",
+        "MotionBeat",
+        "MotionStory",
+        "checkedMotionIdea",
+        "literalMotionIdeas",
+        "completeMotionIdeas",
+        "motionStory",
+        "buildMotionEdit"
+      ]
+    },
+    {
+      "path": "src/lib/narration-scenes.ts",
+      "category": "Automatic editing",
+      "lines": 98,
+      "bytes": 7149,
+      "sha256": "2f0a04d998ea2a592ee858d1929c8b7a8510a1271ffa0d997b95ec63d6931ffd",
+      "imports": [
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "NarrationWindow",
+        "NarrationAnchor",
+        "NarrationMotif",
+        "narrationWindows",
+        "narrationMotif",
+        "groundedNarrationFocus",
+        "fillNarrationVisuals"
+      ]
+    },
+    {
+      "path": "src/lib/nasa-video-library.ts",
+      "category": "Photos & footage",
+      "lines": 77,
+      "bytes": 5847,
+      "sha256": "3c6643c918c0da3a9da774e6f8228f0c56e039acfbfd375dd5f95055b93223bc",
+      "imports": [
+        "./footage-domain",
+        "./footage-catalogue"
+      ],
+      "exports": [
+        "NASA_MEDIA_GUIDELINES",
+        "nasaLibraryId",
+        "nasaLibraryQueries",
+        "nasaLibrarySearchURL",
+        "nasaLibraryItems",
+        "nasaLibraryCandidate"
+      ]
+    },
+    {
+      "path": "src/lib/native-speaker-recovery.ts",
+      "category": "Jobs & reliability",
+      "lines": 58,
+      "bytes": 4123,
+      "sha256": "9423c224568123386b98187950c454eb2c05104856467ffa63f15aa96a252032",
+      "imports": [
+        "./openrouter-speech",
+        "./native-speaker-refinement"
+      ],
+      "exports": [
+        "nativeSpeakerRecoveryWindows",
+        "recoverNativeSpeakerWords"
+      ]
+    },
+    {
+      "path": "src/lib/native-speaker-refinement.ts",
+      "category": "AI & conversation",
+      "lines": 97,
+      "bytes": 7169,
+      "sha256": "68cd62712bb31ce2d8dd0ce71a543f8fc489f1a6e12939797d5ed2244c812131",
+      "imports": [
+        "./openrouter-speech"
+      ],
+      "exports": [
+        "NATIVE_SPEAKER_REFINEMENT",
+        "UNVERIFIED_SPEAKER",
+        "refineNativeSpeakers"
+      ]
+    },
+    {
+      "path": "src/lib/native-speech-window.ts",
+      "category": "Recording & live speech",
+      "lines": 22,
+      "bytes": 1811,
+      "sha256": "bdd2a0a2d85dfe5980d091081c60833a16b96eb18885279d717f3ef145da11a8",
+      "imports": [
+        "server-only",
+        "node:child_process",
+        "./recording-conversion"
+      ],
+      "exports": [
+        "nativeSpeechWindow"
+      ]
+    },
+    {
+      "path": "src/lib/ogg-opus.ts",
+      "category": "Recording & live speech",
+      "lines": 187,
+      "bytes": 7396,
+      "sha256": "d138ec6bc21b42489189beb02bd397ca97030872857f03f7e3669ac5fcd71b21",
+      "imports": [],
+      "exports": [
+        "opusRate",
+        "oggOpus"
+      ]
+    },
+    {
+      "path": "src/lib/omni-background.ts",
+      "category": "Experimental backgrounds",
+      "lines": 39,
+      "bytes": 3276,
+      "sha256": "c774be54a1c13e7e52ab5c236c14f37e341a5861da927a4c0408a90ae64838f4",
+      "imports": [],
+      "exports": [
+        "OMNI_MODEL",
+        "OMNI_PRICING",
+        "OMNI_PRICING_URL",
+        "OMNI_MAX_SECONDS",
+        "OMNI_MAX_OUTPUT_BYTES",
+        "OmniSegment",
+        "omniSegments",
+        "OmniInput",
+        "OmniBackground",
+        "omniInput",
+        "omniEstimate",
+        "OmniEstimate",
+        "omniBackground"
+      ]
+    },
+    {
+      "path": "src/lib/omni-client.ts",
+      "category": "Experimental backgrounds",
+      "lines": 31,
+      "bytes": 3099,
+      "sha256": "fb1dbbe1e6cd51955d061669d7eca23c0979bbd48263c4e6ead61c168e8926d6",
+      "imports": [
+        "./api-request",
+        "./account-work",
+        "./omni-background",
+        "./cloud-media",
+        "./media-store",
+        "./google-key-session"
+      ],
+      "exports": [
+        "omniRequest",
+        "quoteOmniBackground",
+        "confirmOmniBackground",
+        "omniBackgroundStatus",
+        "saveOmniBackground",
+        "omniPicture"
+      ]
+    },
+    {
+      "path": "src/lib/omni-jobs.ts",
+      "category": "Experimental backgrounds",
+      "lines": 79,
+      "bytes": 7738,
+      "sha256": "a1097044977a6bcf4afc1e216a9b0899eb830bb486323959af154fea6697e6a6",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "node:util",
+        "./server-storage",
+        "./atomic-json",
+        "./local-media",
+        "./cloud-recording",
+        "./cloud-server",
+        "./recording-conversion",
+        "./omni-background",
+        "./omni-provider",
+        "./omni-pipeline"
+      ],
+      "exports": [
+        "omniJobView",
+        "readOmniJob",
+        "quoteOmni",
+        "startOmni",
+        "omniOutput"
+      ]
+    },
+    {
+      "path": "src/lib/omni-pipeline.ts",
+      "category": "Experimental backgrounds",
+      "lines": 71,
+      "bytes": 6556,
+      "sha256": "b8f4c7c30ca1c99747dbeb93394b6238c273f7f3b59418855231ba25d55fa1cc",
+      "imports": [
+        "server-only",
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "node:util",
+        "./recording-conversion",
+        "./omni-background"
+      ],
+      "exports": [
+        "OmniProgress",
+        "omniVideoInfo",
+        "stitchOmniParts",
+        "runOmniPipeline"
+      ]
+    },
+    {
+      "path": "src/lib/omni-provider.ts",
+      "category": "Experimental backgrounds",
+      "lines": 36,
+      "bytes": 4729,
+      "sha256": "58562bb2a9654dd09c02b2e6156cf9be6d631531a5aa74cc4e2e11c2789e6ecc",
+      "imports": [
+        "server-only",
+        "./omni-background"
+      ],
+      "exports": [
+        "OmniProviderError",
+        "omniApiKey",
+        "generateOmniVideo"
+      ]
+    },
+    {
+      "path": "src/lib/opening-job-client.ts",
+      "category": "Jobs & reliability",
+      "lines": 14,
+      "bytes": 836,
+      "sha256": "5d931bc98ea3b46aebf49cba73904a97f68b276f0221fa09ab672383241a47e2",
+      "imports": [
+        "./clip-job-client",
+        "./types",
+        "./clip-selection"
+      ],
+      "exports": [
+        "OpeningCheckResult",
+        "runOpeningJob"
+      ]
+    },
+    {
+      "path": "src/lib/opening-title.ts",
+      "category": "Automatic editing",
+      "lines": 10,
+      "bytes": 579,
+      "sha256": "86628b1b110a76fcdeddeb5c570c2bbc8ab507a308e10cdf8e481f1c60b5168c",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "openingTitleLayout"
+      ]
+    },
+    {
+      "path": "src/lib/openrouter-speech.ts",
+      "category": "AI & conversation",
+      "lines": 47,
+      "bytes": 2865,
+      "sha256": "abf6826f052933bf59f82882a46bf6d3cb5485e613179bfd4dcaeb207fd0f3c2",
+      "imports": [],
+      "exports": [
+        "OpenRouterWord",
+        "OpenRouterSpeechError",
+        "transcriptionModelSettings",
+        "openRouterWords"
+      ]
+    },
+    {
+      "path": "src/lib/original-recording.ts",
+      "category": "Recording & live speech",
+      "lines": 49,
+      "bytes": 4725,
+      "sha256": "1ddc3681b50c5c2c82ef7de7c981b551afea5b856d013aaddfe27aecdeabfb8d",
+      "imports": [
+        "./media-store",
+        "./render",
+        "./episode-work",
+        "./cloud-client",
+        "./cloud-media"
+      ],
+      "exports": [
+        "originalBackup",
+        "retryOriginalBackup",
+        "originalSaveStatus",
+        "downloadOriginalRecording"
+      ]
+    },
+    {
+      "path": "src/lib/original-recovery.ts",
+      "category": "Jobs & reliability",
+      "lines": 31,
+      "bytes": 3067,
+      "sha256": "f3dfe2678684fcc10f3d7b49cfd79e2c0db094fa47a6eea566a8ba6cceacf041",
+      "imports": [
+        "./cloud-client",
+        "./cloud-media",
+        "./media-store",
+        "./episode-work"
+      ],
+      "exports": [
+        "validateOriginalRecovery",
+        "restoreOriginalRecording"
+      ]
+    },
+    {
+      "path": "src/lib/payoff-explanations.ts",
+      "category": "Automatic editing",
+      "lines": 70,
+      "bytes": 4711,
+      "sha256": "4886939e155bfc2a2983e997831409cc79890859e264e2fc8f19d5cec999e0a3",
+      "imports": [
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "observerFreezingScene",
+        "freezingState",
+        "drawFreezingExplanation"
+      ]
+    },
+    {
+      "path": "src/lib/pcm-wave.ts",
+      "category": "Recording & live speech",
+      "lines": 9,
+      "bytes": 977,
+      "sha256": "48b1b50f7f69ae91c065acff94b295eb76c765c7e16821de582f63e25fe6099a",
+      "imports": [],
+      "exports": [
+        "pcm16Wave"
+      ]
+    },
+    {
+      "path": "src/lib/photo-video-cycle.ts",
+      "category": "Photos & footage",
+      "lines": 82,
+      "bytes": 6453,
+      "sha256": "0f1fa32f14edc47522d97bff6e218185f5f3580aa968548658c5c525f9e77488",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-story-balance",
+        "./visual-story-cadence",
+        "./visual-story-review"
+      ],
+      "exports": [
+        "PHOTO_VIDEO_RULES",
+        "VisualCycleBlock",
+        "photographicVideoWindow",
+        "photographicProposalWindow",
+        "photoVideoBlocks",
+        "cycleWordSpan",
+        "qualifiedCycleScenes",
+        "buildPhotoVideoCycle"
+      ]
+    },
+    {
+      "path": "src/lib/photo-video-discovery.ts",
+      "category": "Photos & footage",
+      "lines": 170,
+      "bytes": 22773,
+      "sha256": "55d22aa0bb3597f6d8a0d10ad51c1c80b9b40b8087e8e83d6df3100ba7bf418d",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "zod",
+        "./ai",
+        "./photo-video-cycle",
+        "./footage-catalogue",
+        "./footage-discovery",
+        "./mixkit-catalogue",
+        "./footage-domain",
+        "./recording-conversion",
+        "./server-storage",
+        "./job-progress",
+        "./photo-video-search-plan",
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "discoverPhotoVideoCycle"
+      ]
+    },
+    {
+      "path": "src/lib/photo-video-search-plan.ts",
+      "category": "Photos & footage",
+      "lines": 28,
+      "bytes": 1677,
+      "sha256": "6e2a2b5f2b6e99cd676e9ca952e6bb706a5bb5a5f6eaaf6af9c64b2f17814494",
+      "imports": [
+        "zod"
+      ],
+      "exports": [
+        "photographicSearchPlanSchema",
+        "boundedPhotographicSearchPlan",
+        "needsArchivalMedia",
+        "photographicCatalogueQueries"
+      ]
+    },
+    {
+      "path": "src/lib/preparation-schema.ts",
+      "category": "AI & conversation",
+      "lines": 14,
+      "bytes": 1180,
+      "sha256": "dedda0cd245a21fdd14c3e86bfa5914bf0b65fe0b42ef82d9d3d57c2154de0af",
+      "imports": [
+        "zod"
+      ],
+      "exports": [
+        "PreparationFeedbackSchema",
+        "TopicRefinementSchema",
+        "TopicReviewSchema",
+        "PreparationSourceSchema",
+        "TopicSourceReviewSchema"
+      ]
+    },
+    {
+      "path": "src/lib/preparation.ts",
+      "category": "AI & conversation",
+      "lines": 32,
+      "bytes": 5840,
+      "sha256": "55fe93bcc4def60a277079317e8fe5d1ae37457173a7046d831978cb17673a18",
+      "imports": [],
+      "exports": [
+        "PreparationFeedback",
+        "PreparationSource",
+        "TopicReviewResult",
+        "preparationKey",
+        "newPreparationItems",
+        "PreparedQuestion",
+        "approvedQuestions",
+        "pendingPreparedQuestions",
+        "preparationFeedback",
+        "topicReviewPrompt",
+        "questionsPrompt",
+        "topicRefinementPrompt"
+      ]
+    },
+    {
+      "path": "src/lib/preview-cache-key.ts",
+      "category": "Shared utilities",
+      "lines": 15,
+      "bytes": 1311,
+      "sha256": "79110684234000f3765cfd6494e124343b1698634b65c1625899d427edd691da",
+      "imports": [
+        "@noble/hashes/sha2.js"
+      ],
+      "exports": [
+        "PreviewImageReference",
+        "ClipThumbnail",
+        "clipPreviewTime",
+        "previewCachePath"
+      ]
+    },
+    {
+      "path": "src/lib/processing-failure.ts",
+      "category": "Jobs & reliability",
+      "lines": 12,
+      "bytes": 1407,
+      "sha256": "fa55191addeef984a5eb5ecaf44cc0351f9461476e8be150815e0eef05902f46",
+      "imports": [],
+      "exports": [
+        "ProcessingStage",
+        "ProcessingFailure",
+        "processingFailure",
+        "processingLabel",
+        "retryWait"
+      ]
+    },
+    {
+      "path": "src/lib/profile-photo.ts",
+      "category": "Storage & recovery",
+      "lines": 8,
+      "bytes": 581,
+      "sha256": "c070bc103bdf1446fd58b01d8739ecd308d0b655961bd82ee703646ae8ff91ab",
+      "imports": [],
+      "exports": [
+        "profilePhotoCrop"
+      ]
+    },
+    {
+      "path": "src/lib/project-recovery.ts",
+      "category": "Jobs & reliability",
+      "lines": 29,
+      "bytes": 2103,
+      "sha256": "adcff16a54f38457668026131f9ce3a75c035e58e5d65f2a220b75e3ba8ce427",
+      "imports": [],
+      "exports": [
+        "RemovedProject",
+        "mergeProjectRemovals",
+        "removedProjectMedia",
+        "reconcileProjects"
+      ]
+    },
+    {
+      "path": "src/lib/provider-cooldowns.ts",
+      "category": "Identity & security",
+      "lines": 49,
+      "bytes": 2951,
+      "sha256": "ac3f1f78002dec4326f97511c1c56e0a0cb954d313f35679d757bee4624e9f04",
+      "imports": [
+        "server-only",
+        "node:crypto",
+        "node:fs/promises",
+        "./atomic-json",
+        "./clip-request-queue",
+        "./server-storage"
+      ],
+      "exports": [
+        "providerScope",
+        "ProviderCooldowns",
+        "providerCooldowns"
+      ]
+    },
+    {
+      "path": "src/lib/public-source-network.ts",
+      "category": "Identity & security",
+      "lines": 61,
+      "bytes": 4225,
+      "sha256": "abfc571f4f61a6810b14bf6e9cee2110e61a6f775d67cbe9dd17ba8de4757001",
+      "imports": [
+        "server-only",
+        "node:dns/promises",
+        "node:net",
+        "node:http",
+        "node:https",
+        "node:stream",
+        "node:zlib"
+      ],
+      "exports": [
+        "SourceError",
+        "isPublicSourceIP",
+        "publicSourceLookup",
+        "requestPublicSource"
+      ]
+    },
+    {
+      "path": "src/lib/quality-metrics.ts",
+      "category": "Automatic editing",
+      "lines": 109,
+      "bytes": 7895,
+      "sha256": "63e9e8ccf6384001d85895144eb95b8de7ffe30d4e2e6edc9c70d12050d078c4",
+      "imports": [],
+      "exports": [
+        "metricWords",
+        "wordErrorRate",
+        "SpeakerSpan",
+        "speakerWordError",
+        "unverifiedSpeakerWordError",
+        "diarizationError"
+      ]
+    },
+    {
+      "path": "src/lib/question-memory.ts",
+      "category": "AI & conversation",
+      "lines": 28,
+      "bytes": 2629,
+      "sha256": "72727ed29e86d691bec1393abe932c84defe29e5112de60e595041d3284f702e",
+      "imports": [],
+      "exports": [
+        "questionAlreadyAsked"
+      ]
+    },
+    {
+      "path": "src/lib/recorded-transcript.ts",
+      "category": "Recording & live speech",
+      "lines": 52,
+      "bytes": 3540,
+      "sha256": "f36f2210dba3a3ba134d91f6d57acb39eec459cf71f8df9fcf3bc30bfb430e02",
+      "imports": [],
+      "exports": [
+        "repairRecordedSpeakerLabels",
+        "unverifiedSpeakerWarning",
+        "currentTranscriptWarning",
+        "explicitlySolo",
+        "recordedTranscript"
+      ]
+    },
+    {
+      "path": "src/lib/recorder.ts",
+      "category": "Recording & live speech",
+      "lines": 681,
+      "bytes": 34364,
+      "sha256": "a74bd0d42fe85ee7a3de66e1599953990546b8d487544a4bf6dcd943933526c5",
+      "imports": [
+        "./api-request",
+        "./media-store",
+        "./account-work",
+        "./recording-audio",
+        "./live-speech",
+        "./camera-mask",
+        "./camera-background",
+        "./recording-integrity",
+        "./recording-format",
+        "./media-permission",
+        "./camera-preview-test",
+        "./camera-cutout-guide",
+        "./camera-recording-quality",
+        "./recording-audio-context"
+      ],
+      "exports": [
+        "DeviceCheck",
+        "cameraEffectsAvailable",
+        "cameraBackgroundsAvailable",
+        "prepareRecordingAudio",
+        "refineCameraCutout",
+        "clearCameraCutoutGuide",
+        "startCameraPreviewTest",
+        "getCameraStream",
+        "cameraBackgroundStatus",
+        "setCameraBackground",
+        "getStream",
+        "openDevices",
+        "openCameraPreview",
+        "closeDevices",
+        "listDevices",
+        "micLevel",
+        "observeSpeakerLevel",
+        "setTrackEnabled",
+        "connectionCheck",
+        "Recording",
+        "speechSupported",
+        "LiveTranscriber",
+        "distinctVoiceCount",
+        "naturalVoices",
+        "resetVoiceRetry",
+        "prepareSpeech",
+        "speak"
+      ]
+    },
+    {
+      "path": "src/lib/recording-audio-context.ts",
+      "category": "Recording & live speech",
+      "lines": 38,
+      "bytes": 2270,
+      "sha256": "d50a9c8c35a37bb4d5fd0470c3286e5fa4717f72b4ea01401fbfb99500da7c07",
+      "imports": [],
+      "exports": [
+        "recordingAudioConstructor",
+        "AudioActivationError",
+        "activateRecordingAudio",
+        "RecordingAudioPause"
+      ]
+    },
+    {
+      "path": "src/lib/recording-audio.ts",
+      "category": "Recording & live speech",
+      "lines": 134,
+      "bytes": 7788,
+      "sha256": "4b6b26015cde3a8b1218e9b260daf460bb1bb167d4ac4a0ee6fdeb0ae0dfcd12",
+      "imports": [
+        "./recording-audio-context",
+        "./speech-level"
+      ],
+      "exports": [
+        "RecordingAudioMixer"
+      ]
+    },
+    {
+      "path": "src/lib/recording-conversion.ts",
+      "category": "Recording & live speech",
+      "lines": 17,
+      "bytes": 1409,
+      "sha256": "d88cbb515df72b44b8fcf913db7a85e030a54975d46b14a59ed037b9e1bf810c",
+      "imports": [
+        "server-only",
+        "node:child_process",
+        "node:util"
+      ],
+      "exports": [
+        "LOCAL_MEDIA_INPUT",
+        "recordingCodecArgs"
+      ]
+    },
+    {
+      "path": "src/lib/recording-export-client.ts",
+      "category": "Preview & export",
+      "lines": 28,
+      "bytes": 1756,
+      "sha256": "4891959d0e56bbe760cda254a51f1456a0819fdbb2b9da48f26b5f329c84d451",
+      "imports": [
+        "./resilient-request",
+        "./account-work",
+        "./export-save"
+      ],
+      "exports": [
+        "prepareRecordingMP4"
+      ]
+    },
+    {
+      "path": "src/lib/recording-format.ts",
+      "category": "Recording & live speech",
+      "lines": 10,
+      "bytes": 626,
+      "sha256": "883ea32a5b43782082bb034eef68c0d77ab578988314d6b36fd4c9f0ca109be6",
+      "imports": [],
+      "exports": [
+        "recordingMime",
+        "recordingMimes"
+      ]
+    },
+    {
+      "path": "src/lib/recording-integrity.ts",
+      "category": "Recording & live speech",
+      "lines": 10,
+      "bytes": 519,
+      "sha256": "c9a014468c685a462f9cb4415144537245f08ed22155f3672bb3fa7c123e633e",
+      "imports": [],
+      "exports": [
+        "completeRecording",
+        "inMemoryRecording"
+      ]
+    },
+    {
+      "path": "src/lib/recording-preview.ts",
+      "category": "Recording & live speech",
+      "lines": 7,
+      "bytes": 420,
+      "sha256": "c6d545a0210a2c4131df3b9d04fa82be7c26163d7d01314e5bb3d82ce4305a61",
+      "imports": [
+        "@noble/hashes/sha2.js"
+      ],
+      "exports": [
+        "recordingPreviewId"
+      ]
+    },
+    {
+      "path": "src/lib/render-argument.ts",
+      "category": "Preview & export",
+      "lines": 75,
+      "bytes": 6672,
+      "sha256": "6f774b7390074aab575e1190a0c18d53f702d03b45423d981776c8cf612d7c3a",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "drawArgumentVisual"
+      ]
+    },
+    {
+      "path": "src/lib/render-concepts.ts",
+      "category": "Preview & export",
+      "lines": 55,
+      "bytes": 4573,
+      "sha256": "9bb8aa41418c62acaee0294fb997e6489b7a4fd1f974722e41dc94b5acadf5be",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "conceptNodeLayout",
+        "drawConceptVisual"
+      ]
+    },
+    {
+      "path": "src/lib/render-exact.ts",
+      "category": "Preview & export",
+      "lines": 359,
+      "bytes": 20954,
+      "sha256": "78a13c0e59e514457ab8678a1dacc806be2ac9c7f39deaf45658f2f1fa47c9e9",
+      "imports": [
+        "mediabunny",
+        "./source-framing",
+        "@mediabunny/aac-encoder",
+        "./trusted-media-url",
+        "./clip-loudness"
+      ],
+      "exports": [
+        "ExactTarget",
+        "ExactJob",
+        "scanSourceCutsExact",
+        "scanSourceTransitionsExact",
+        "samplePosterFramesExact",
+        "sampleFramesExact",
+        "exportExact"
+      ]
+    },
+    {
+      "path": "src/lib/render-media-overlay.ts",
+      "category": "Preview & export",
+      "lines": 50,
+      "bytes": 4531,
+      "sha256": "423ae04729df003530bcdf51ea61196056f0ffd200b13c2e0307ba0343b7840c",
+      "imports": [
+        "./render-motion",
+        "./motion-composition",
+        "./motion-overlay",
+        "./footage-matching",
+        "./footage-presentation",
+        "./types",
+        "./render-story"
+      ],
+      "exports": [
+        "fullScreenMediaCrop",
+        "drawFullScreenMedia",
+        "drawMediaOverlay"
+      ]
+    },
+    {
+      "path": "src/lib/render-motion.ts",
+      "category": "Preview & export",
+      "lines": 147,
+      "bytes": 15080,
+      "sha256": "2b8883bb6c70e3d28242658ff2bb283f133d4d53b95c31045043a9cf5a926b75",
+      "imports": [
+        "./types",
+        "./motion-story",
+        "./motion-assets",
+        "./motion-composition",
+        "./motion-overlay"
+      ],
+      "exports": [
+        "MOTION_COLORS",
+        "motionLayout",
+        "drawMotionStory"
+      ]
+    },
+    {
+      "path": "src/lib/render-narration.ts",
+      "category": "Preview & export",
+      "lines": 66,
+      "bytes": 5266,
+      "sha256": "bc3be90fe42e00c75d29944f6c40a58f9f52bc5d80cdd5903d1f0d757f5773e9",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "drawNarrationVisual"
+      ]
+    },
+    {
+      "path": "src/lib/render-story.ts",
+      "category": "Preview & export",
+      "lines": 198,
+      "bytes": 12957,
+      "sha256": "f2e63bfc5f30341205ba93c6bfa71b4cc7090f3d5438696a4bff29297b784914",
+      "imports": [
+        "./types",
+        "./story-assets",
+        "./footage-matching",
+        "./clip-editing",
+        "./story-diagrams",
+        "./visual-story-plan",
+        "./visual-story-ending",
+        "./payoff-explanations",
+        "./render-concepts",
+        "./render-narration",
+        "./render-argument",
+        "./footage-presentation"
+      ],
+      "exports": [
+        "StoryPicture",
+        "storySceneAt",
+        "drawSourceStory",
+        "drawVisualStory"
+      ]
+    },
+    {
+      "path": "src/lib/render.ts",
+      "category": "Preview & export",
+      "lines": 1663,
+      "bytes": 78783,
+      "sha256": "1d8b192a5e63e5e920e9479cc692d78e51e6a204be29a867971479ee7f503bf5",
+      "imports": [
+        "./caption-appearance",
+        "./api-request",
+        "react",
+        "./types",
+        "./media-store",
+        "./speakers",
+        "./subtitles",
+        "./render-exact",
+        "./trusted-media-url",
+        "./source-framing",
+        "./visual-story-plan",
+        "./visual-story-ending",
+        "./opening-title",
+        "mediabunny",
+        "./clip-editing",
+        "./render-story",
+        "./render-motion",
+        "./render-media-overlay",
+        "./motion-assets",
+        "./story-assets",
+        "./footage-matching",
+        "./clip-background",
+        "./omni-background",
+        "./omni-client",
+        "./clip-background-client",
+        "./source-motion"
+      ],
+      "exports": [
+        "captureEditingFrames",
+        "measureEditingMotion",
+        "scanEditingSource",
+        "scanEditingTransitions",
+        "ExportFormat",
+        "ExportQuality",
+        "FORMAT_LABEL",
+        "slugify",
+        "clipFileName",
+        "episodeFileName",
+        "downloadBlob",
+        "downloadEpisodeMedia",
+        "useMediaUrl",
+        "canRecordVideo",
+        "fourKCapped",
+        "exportSize",
+        "drawScene",
+        "highlightRange",
+        "drawChunk",
+        "RenderJob",
+        "Sub",
+        "RenderResult",
+        "drawVerticalEdit",
+        "createVerticalPreview",
+        "exportExt",
+        "renderClip",
+        "canvasUrl",
+        "captureFrames",
+        "clipPeaks",
+        "decorativePeaks"
+      ]
+    },
+    {
+      "path": "src/lib/rendered-visual-review.ts",
+      "category": "Preview & export",
+      "lines": 30,
+      "bytes": 2557,
+      "sha256": "b208867a1e3cefb5c9eef26b9708f94777ee13060e910d4b2b65068f0b7b9779",
+      "imports": [
+        "./types",
+        "./visual-review-evidence",
+        "./render",
+        "./resilient-request",
+        "./account-work"
+      ],
+      "exports": [
+        "reviewRenderedVisuals"
+      ]
+    },
+    {
+      "path": "src/lib/request-body.ts",
+      "category": "Identity & security",
+      "lines": 14,
+      "bytes": 1194,
+      "sha256": "2947eae4d0ca3022c72d35b78e63a6e4389f9324b5db5b6974180fd418fa7908",
+      "imports": [],
+      "exports": [
+        "RequestBodyTooLarge",
+        "requestBytes",
+        "requestText"
+      ]
+    },
+    {
+      "path": "src/lib/resilient-request.ts",
+      "category": "Jobs & reliability",
+      "lines": 57,
+      "bytes": 3754,
+      "sha256": "07bca93fcff0d36889d924fa81aec235fdd73909b006b80f263ea48c782774b0",
+      "imports": [
+        "./api-request"
+      ],
+      "exports": [
+        "RecoveryOptions",
+        "recoveryDelay",
+        "resilientRequest"
+      ]
+    },
+    {
+      "path": "src/lib/server-storage.ts",
+      "category": "Storage & recovery",
+      "lines": 22,
+      "bytes": 1085,
+      "sha256": "5b4a3d690b48310f31940439cd6490e7fd15aac7f06574edb20aa291a2ccb2b6",
+      "imports": [
+        "server-only",
+        "node:path"
+      ],
+      "exports": [
+        "persistentHostEnabled",
+        "serverStorageEnabled",
+        "serverDataPath"
+      ]
+    },
+    {
+      "path": "src/lib/source-framing.ts",
+      "category": "AI & conversation",
+      "lines": 239,
+      "bytes": 15858,
+      "sha256": "c8bff9326ad63185dace185d4824f1985b1ddb0624619eb54ad1224329425402",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "SourceKind",
+        "SourceObservation",
+        "SourceView",
+        "pictureDifference",
+        "sourceCutWindows",
+        "sourceSampleTimes",
+        "buildSourceViews",
+        "sourceViewAt",
+        "disputedSourceIntervals",
+        "SourceTransitionCandidate",
+        "sourceTransitionCandidates",
+        "PixelPicture",
+        "pictureTransition",
+        "localPictureTransition",
+        "trackedCameraPanel",
+        "cameraFaceCrop",
+        "footagePlacement"
+      ]
+    },
+    {
+      "path": "src/lib/source-motion.ts",
+      "category": "Automatic editing",
+      "lines": 18,
+      "bytes": 1149,
+      "sha256": "5d2f7d0846b5048950ad4b89ea1a627b339812116c1546bd83b8bea839e11cb9",
+      "imports": [],
+      "exports": [
+        "SourceMotion",
+        "measureSourceMotion"
+      ]
+    },
+    {
+      "path": "src/lib/source-read.ts",
+      "category": "AI & conversation",
+      "lines": 301,
+      "bytes": 14051,
+      "sha256": "5eff5ccd22e9b285123c26bda93f6e23859494f8ce50879f983aca2f6439eef2",
+      "imports": [
+        "server-only",
+        "node:zlib",
+        "./public-source-network"
+      ],
+      "exports": [
+        "Material",
+        "MAX_FILE_BYTES",
+        "readFile",
+        "readWebsite",
+        "readYouTube",
+        "fetchYouTubeSource"
+      ]
+    },
+    {
+      "path": "src/lib/source.ts",
+      "category": "AI & conversation",
+      "lines": 45,
+      "bytes": 1818,
+      "sha256": "47aa129d26700effcaf9d298cfb7eb7598ef9210fc54d437c58498d0dd7a58ad",
+      "imports": [
+        "./api-request"
+      ],
+      "exports": [
+        "SourceKind",
+        "SourceSuggestions",
+        "readSource"
+      ]
+    },
+    {
+      "path": "src/lib/speaker-identity-join.ts",
+      "category": "AI & conversation",
+      "lines": 26,
+      "bytes": 1661,
+      "sha256": "293554c7413751a89ee7eb01f83c699656bb4496361aa6ec4137b425317b0017",
+      "imports": [
+        "./speakers"
+      ],
+      "exports": [
+        "bridgedIdentityMap",
+        "identityMapsAgree",
+        "stitchedSpeakerPieces"
+      ]
+    },
+    {
+      "path": "src/lib/speakers.ts",
+      "category": "AI & conversation",
+      "lines": 323,
+      "bytes": 16590,
+      "sha256": "236d107ff1d40c62965f59e3d24a018473a39143fb146d8fe12b11a4cb309f08",
+      "imports": [],
+      "exports": [
+        "SPEAKER_COLORS",
+        "speakerColor",
+        "SpkLine",
+        "Piece",
+        "Sample",
+        "REEL_GAP",
+        "pickSamples",
+        "reelLayout",
+        "matchFromReel",
+        "transcriptionSegments",
+        "speakerMapComplete",
+        "globalize",
+        "labelFromTimeline",
+        "segmentIdentityMaps",
+        "linkSegments",
+        "speakerCount",
+        "speakersFromMeasuredSpans"
+      ]
+    },
+    {
+      "path": "src/lib/speech-level.ts",
+      "category": "Recording & live speech",
+      "lines": 28,
+      "bytes": 1848,
+      "sha256": "9e2266f99cdc3e78a13f619bb99ae0bde9f6545678bdf3ef45dea26042430628",
+      "imports": [],
+      "exports": [
+        "SpeakerLevel",
+        "decodedSpeechLevel",
+        "matchingVoiceGain"
+      ]
+    },
+    {
+      "path": "src/lib/story-assets.ts",
+      "category": "Automatic editing",
+      "lines": 25,
+      "bytes": 1043,
+      "sha256": "82234622812c7e1145b08d418fe8729cecc96b66bb4771c7a29f0e6937eec267",
+      "imports": [],
+      "exports": [
+        "STORY_ASSETS",
+        "storyAsset"
+      ]
+    },
+    {
+      "path": "src/lib/story-diagrams.ts",
+      "category": "Automatic editing",
+      "lines": 121,
+      "bytes": 7359,
+      "sha256": "328d57ae19ed2f0a001dcd4f43c2ad1466d0df9eb3dc3ac10c460ab4ee22f385",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "drawStoryDiagram"
+      ]
+    },
+    {
+      "path": "src/lib/stt.ts",
+      "category": "AI & conversation",
+      "lines": 694,
+      "bytes": 35371,
+      "sha256": "9423c94894523b472275dcfed730664986e4c27418a51c5628b9d15fdfec0f46",
+      "imports": [
+        "./api-request",
+        "./ogg-opus",
+        "./speakers",
+        "./transcription-client",
+        "./speaker-identity-join",
+        "./voice-consistency-client"
+      ],
+      "exports": [
+        "SttLine",
+        "SttOpts",
+        "transcribeMedia"
+      ]
+    },
+    {
+      "path": "src/lib/subtitles.ts",
+      "category": "Captions & transcript",
+      "lines": 211,
+      "bytes": 11136,
+      "sha256": "7b520d5e5e11735d5e8bf37a5d4ab142c4890b4b25e2bc97fbe919d2738df23a",
+      "imports": [],
+      "exports": [
+        "SubLine",
+        "Chunk",
+        "wordTimes",
+        "normalizeDialogueLines",
+        "trimSubtitleLines",
+        "editorialCaptionLines",
+        "buildChunks",
+        "buildPhraseChunks",
+        "placeChunks",
+        "chunkAt"
+      ]
+    },
+    {
+      "path": "src/lib/talking-point-coverage.ts",
+      "category": "AI & conversation",
+      "lines": 7,
+      "bytes": 562,
+      "sha256": "2f0009894c9f609afdee6e5e193e811e2c3c02f0029d8b4a8622d09fa2b0fabb",
+      "imports": [],
+      "exports": [
+        "verifiedPointCoverage"
+      ]
+    },
+    {
+      "path": "src/lib/thumbnail-records.ts",
+      "category": "Storage & recovery",
+      "lines": 11,
+      "bytes": 743,
+      "sha256": "8b591408c94e1235603dd840f7d42c87c9af17810da8fca5bb83118d4fedd54a",
+      "imports": [
+        "./cloud-library",
+        "./account-work",
+        "./clip-thumbnails"
+      ],
+      "exports": [
+        "saveThumbnailRecords"
+      ]
+    },
+    {
+      "path": "src/lib/transcript-corrections.ts",
+      "category": "Captions & transcript",
+      "lines": 7,
+      "bytes": 476,
+      "sha256": "a75578e9a2050b1a99f7daa9ffc8da5d0c425bf1347cefda0b870b2c7b5d68c1",
+      "imports": [],
+      "exports": [
+        "correctedTranscriptLine"
+      ]
+    },
+    {
+      "path": "src/lib/transcript-export.ts",
+      "category": "Preview & export",
+      "lines": 23,
+      "bytes": 2328,
+      "sha256": "14f29eb54e0221dae2637ba0e923620c8db44ffb4adc0f66fe4f748f4829ae30",
+      "imports": [],
+      "exports": [
+        "TranscriptFormat",
+        "transcriptFile"
+      ]
+    },
+    {
+      "path": "src/lib/transcript-turns.ts",
+      "category": "Captions & transcript",
+      "lines": 41,
+      "bytes": 2842,
+      "sha256": "4cbb988d246488765d70386491d4a9e14cc6056c3ccccd8c55edd506cdb5913a",
+      "imports": [
+        "./subtitles"
+      ],
+      "exports": [
+        "TranscriptTurn",
+        "clipTranscriptTurns"
+      ]
+    },
+    {
+      "path": "src/lib/transcription-client.ts",
+      "category": "Captions & transcript",
+      "lines": 41,
+      "bytes": 3321,
+      "sha256": "bf5a1f29946151843f434ceeef0b59cec60040581b459643851d51d216f7a969",
+      "imports": [
+        "./api-request"
+      ],
+      "exports": [
+        "TranscriptionServiceError",
+        "requestTranscription",
+        "transcriptionCanFallback"
+      ]
+    },
+    {
+      "path": "src/lib/trusted-media-url.ts",
+      "category": "Identity & security",
+      "lines": 17,
+      "bytes": 897,
+      "sha256": "14ff97c2b989cb2bf9fbc9c113198a2229a2759c147040603f8ac6d67ac0cece",
+      "imports": [
+        "./account-work"
+      ],
+      "exports": [
+        "rememberPrivateMedia",
+        "isPrivateMedia"
+      ]
+    },
+    {
+      "path": "src/lib/tts.ts",
+      "category": "AI & conversation",
+      "lines": 345,
+      "bytes": 16628,
+      "sha256": "fe0e4deec3ff6d753bb446d820475c93111a60d6ad502a6987e7284ab860a7e8",
+      "imports": [
+        "server-only",
+        "./fal",
+        "./gemini-voice",
+        "./voices",
+        "./pcm-wave",
+        "./types"
+      ],
+      "exports": [
+        "Provider",
+        "DEFAULT_ELEVENLABS_VOICE_ID",
+        "STYLE_IDS",
+        "provider",
+        "synthesize"
+      ]
+    },
+    {
+      "path": "src/lib/types.ts",
+      "category": "Shared utilities",
+      "lines": 304,
+      "bytes": 12917,
+      "sha256": "90c6df33e6c8ae6a610bcc960835dcac5705c0da598dfda593650bbc813fd61d",
+      "imports": [],
+      "exports": [
+        "Speaker",
+        "Word",
+        "TranscriptLine",
+        "ClipTranscriptLine",
+        "PriorClipCut",
+        "QuestionType",
+        "EpisodeSpeakers",
+        "Question",
+        "CaptionStyle",
+        "Tone",
+        "SceneId",
+        "ClipStatus",
+        "PublishState",
+        "CustomScene",
+        "StyleSettings",
+        "SourceCrop",
+        "EditingStyleId",
+        "VisualMediaStyle",
+        "VisualStoryPreferences",
+        "StoryDiagram",
+        "VisualStoryScene",
+        "DiscoveredFootage",
+        "VisualBeat",
+        "VisualTimelineSegment",
+        "VisualQualityIssue",
+        "VisualQualityReview",
+        "FootageDiscovery",
+        "VerticalClipEdit",
+        "Clip",
+        "EpisodeSource",
+        "EpisodeStatus",
+        "Episode",
+        "CohostMode",
+        "VoiceId",
+        "Experience",
+        "MotionSpeed",
+        "DeskState",
+        "RecordSetup"
+      ]
+    },
+    {
+      "path": "src/lib/upload-progress.ts",
+      "category": "Jobs & reliability",
+      "lines": 31,
+      "bytes": 2839,
+      "sha256": "56d685f87d09a63e2da439308da8d0c1400d10f512b24bf5136b14a080c0776a",
+      "imports": [],
+      "exports": [
+        "UploadPhase",
+        "UploadProgressInput",
+        "uploadProgress"
+      ]
+    },
+    {
+      "path": "src/lib/upload-test.ts",
+      "category": "Shared utilities",
+      "lines": 15,
+      "bytes": 1071,
+      "sha256": "fef56039e6b3bfb2e09391514e345f7c930cc5c855dc27300715ca21b296fe36",
+      "imports": [
+        "./cloud-client"
+      ],
+      "exports": [
+        "SOURCE_UPLOAD_MAX_BYTES",
+        "resolveUploadPolicy",
+        "sourceUploadPolicy",
+        "deviceOnlySourceUpload"
+      ]
+    },
+    {
+      "path": "src/lib/usage-budget.ts",
+      "category": "Identity & security",
+      "lines": 97,
+      "bytes": 5685,
+      "sha256": "2a86c4a5bb52866f72e52ce42074ea9aa8f677fbde50aada38ee415f2eeeff78",
+      "imports": [
+        "server-only",
+        "node:async_hooks",
+        "node:crypto",
+        "node:fs/promises",
+        "next/server",
+        "./auth-token",
+        "./atomic-json",
+        "./clip-request-queue",
+        "./server-storage",
+        "./cloud-server"
+      ],
+      "exports": [
+        "UsageUnit",
+        "UsageLimitError",
+        "UsageBudget",
+        "spendUsage",
+        "withUsage"
+      ]
+    },
+    {
+      "path": "src/lib/util.ts",
+      "category": "Shared utilities",
+      "lines": 90,
+      "bytes": 3696,
+      "sha256": "94e0038967fa58d5a0335cba6b0837f6a15210cd1c77a17132364d70b4908375",
+      "imports": [],
+      "exports": [
+        "uid",
+        "cn",
+        "clamp",
+        "formatTime",
+        "formatTimer",
+        "formatBytes",
+        "formatDate",
+        "greeting",
+        "timeOfDay",
+        "prefersReducedMotion",
+        "pad2",
+        "splitHighlight",
+        "isTypingTarget",
+        "sleep",
+        "uiZoom"
+      ]
+    },
+    {
+      "path": "src/lib/visual-review-evidence.ts",
+      "category": "Automatic editing",
+      "lines": 26,
+      "bytes": 2455,
+      "sha256": "4cba777d2c2dac818a0b29ee42f837a1d86016eb0fb81535ef45595ab1020ba3",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "visualReviewTimes",
+        "renderedVisualVerdict",
+        "mergeRenderedReview",
+        "mergeFormatReview"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-balance.ts",
+      "category": "Automatic editing",
+      "lines": 231,
+      "bytes": 16774,
+      "sha256": "5cefeee8e8bf282709b8a93a585c0e38aef93742a84b7c88c14089dedf145eb0",
+      "imports": [
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "DEFAULT_STORY_PREFERENCES",
+        "normalizeStoryPreferences",
+        "storyPreferencesKey",
+        "stylePlanSignature",
+        "storySpeakerEndingAt",
+        "storySpeakerShots",
+        "speakingCamera",
+        "applyStoryBalance",
+        "measureStoryCoverage"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-cadence.ts",
+      "category": "Automatic editing",
+      "lines": 47,
+      "bytes": 3198,
+      "sha256": "1ddb216097f311e545460d11e465cc88787aa7172b63105157cafbf3736dba4e",
+      "imports": [
+        "./types",
+        "./clip-editing"
+      ],
+      "exports": [
+        "storyCameraCadence"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-coherence.ts",
+      "category": "Automatic editing",
+      "lines": 89,
+      "bytes": 6961,
+      "sha256": "30f7e4e30442cbbdd79da03b735e08368ae66d7ec29d728dd454e6f97c88fab1",
+      "imports": [
+        "./types",
+        "./footage-domain",
+        "./story-assets"
+      ],
+      "exports": [
+        "coherentVisualStory"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-ending.ts",
+      "category": "Automatic editing",
+      "lines": 64,
+      "bytes": 4470,
+      "sha256": "0795fb87d0f1703d7ae61a9fa50b5c1e9b07f41c23a87f88922a08a0190d6adb",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-story-plan",
+        "./footage-matching"
+      ],
+      "exports": [
+        "STORY_ENDING_RULES",
+        "applyStoryEnding",
+        "storyEndingScaleAt"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-pacing.ts",
+      "category": "Automatic editing",
+      "lines": 68,
+      "bytes": 5110,
+      "sha256": "646a2c95cdc4a2fd6d39edac508f9203254372f9302a5078c89fcc0621656a1b",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-story-plan",
+        "./visual-story-balance",
+        "./footage-matching"
+      ],
+      "exports": [
+        "applyStoryPacing"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-plan.ts",
+      "category": "Automatic editing",
+      "lines": 260,
+      "bytes": 18530,
+      "sha256": "fc27fe10443bcfb2f1e56840036d531936399198e00964d6e1f8f45e7f0f7e2f",
+      "imports": [
+        "./clip-editing",
+        "./types"
+      ],
+      "exports": [
+        "VISUAL_STORY_RULES",
+        "diagramSupported",
+        "literalStoryBeats",
+        "storyFocus",
+        "sourceStoryCandidates",
+        "storyFocal",
+        "buildVisualStoryPlan",
+        "buildStorySourceShots",
+        "storySourceShotAt",
+        "storyPicturePlacement",
+        "storySourceLayout",
+        "storyCaptionY"
+      ]
+    },
+    {
+      "path": "src/lib/visual-story-review.ts",
+      "category": "Automatic editing",
+      "lines": 81,
+      "bytes": 7089,
+      "sha256": "537ed210e61701e31b057611aa211db0907a178f8682142c9a152fa0daedd5e9",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-timeline",
+        "./visual-story-balance"
+      ],
+      "exports": [
+        "reviewVisualStory",
+        "visualReviewLabel",
+        "visualStatusBadges",
+        "visualInputsChanged",
+        "clearRenderedVisualReview"
+      ]
+    },
+    {
+      "path": "src/lib/visual-style.ts",
+      "category": "Automatic editing",
+      "lines": 8,
+      "bytes": 1335,
+      "sha256": "34876c12c62a1073e9407f2d33589b547d44fcf3e19a9c71deaf4a510feeae1a",
+      "imports": [],
+      "exports": [
+        "VISUAL_STYLE_PROMPT",
+        "VISUAL_SUBJECT_PROMPT"
+      ]
+    },
+    {
+      "path": "src/lib/visual-timeline.ts",
+      "category": "Automatic editing",
+      "lines": 68,
+      "bytes": 5704,
+      "sha256": "f01a8ba5e76af6f5aef4d55985a9db70979ce1a95aeb108b80fbee0b10f7d655",
+      "imports": [
+        "./clip-editing",
+        "./types",
+        "./visual-story-plan",
+        "./visual-story-balance"
+      ],
+      "exports": [
+        "buildVisualTimeline",
+        "visualCoverage",
+        "visualBeats"
+      ]
+    },
+    {
+      "path": "src/lib/voice-commands.ts",
+      "category": "Recording & live speech",
+      "lines": 26,
+      "bytes": 1877,
+      "sha256": "06c08a615cc4fefc9a91bdb6d2c9e6602179e502427472095a4ddef103a41e0c",
+      "imports": [],
+      "exports": [
+        "DEFAULT_COMMANDS",
+        "VoiceCommands",
+        "containsRecordingCommand",
+        "normalizeVoiceCommand",
+        "validVoiceCommands",
+        "voiceCommand"
+      ]
+    },
+    {
+      "path": "src/lib/voice-consistency-client.ts",
+      "category": "AI & conversation",
+      "lines": 41,
+      "bytes": 2973,
+      "sha256": "76b5a04bbcb8dc166b49bf913ba68704549719461b3a30feb4f08d70c428ff89",
+      "imports": [
+        "./stt",
+        "./voice-consistency",
+        "./account-work",
+        "./resilient-request"
+      ],
+      "exports": [
+        "VoiceVerificationAudit",
+        "verifySpeakerAliases"
+      ]
+    },
+    {
+      "path": "src/lib/voice-consistency-service.ts",
+      "category": "AI & conversation",
+      "lines": 44,
+      "bytes": 3347,
+      "sha256": "1040f707a3bfe06d8d9d20cc8e030ef15b222ec8094f80bc323f86543442549c",
+      "imports": [
+        "server-only",
+        "node:child_process",
+        "node:crypto",
+        "node:path",
+        "./voice-consistency"
+      ],
+      "exports": [
+        "voiceVerificationConfigured",
+        "VoiceVerificationInput",
+        "verifyVoiceConsistency"
+      ]
+    },
+    {
+      "path": "src/lib/voice-consistency-worker.cjs",
+      "category": "AI & conversation",
+      "lines": 29,
+      "bytes": 1954,
+      "sha256": "8e0ba8be92405563c6862345cae2a01203f545a8e7905118537ce55c9722df40",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/lib/voice-consistency.ts",
+      "category": "AI & conversation",
+      "lines": 60,
+      "bytes": 4450,
+      "sha256": "215d7c30919e1c1d67240962df81588e3caebf5774c11f0ef7bfbff715ef9f0b",
+      "imports": [
+        "./speakers"
+      ],
+      "exports": [
+        "VoiceEmbedding",
+        "VoiceAliasEvidence",
+        "VoiceConsistencyResult",
+        "voiceSampleSpans",
+        "voiceSimilarity",
+        "consistentVoiceAliases"
+      ]
+    },
+    {
+      "path": "src/lib/voices.ts",
+      "category": "AI & conversation",
+      "lines": 54,
+      "bytes": 2282,
+      "sha256": "4d5e0ca20908c19e04d94eb6f98adf16de528f8439d401d97cda6ffa0d4034a3",
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "VOICES",
+        "voicePreset",
+        "resolveDefaultVoice",
+        "voicePage",
+        "voiceStartFor"
+      ]
+    },
+    {
+      "path": "src/lib/waiting-progress.ts",
+      "category": "Jobs & reliability",
+      "lines": 18,
+      "bytes": 1634,
+      "sha256": "51f4fc92bd6eb2b5d53b6ae279a9de0c9770b2806b67793298844405b95b8cbf",
+      "imports": [],
+      "exports": [
+        "waitingProgress"
+      ]
+    },
+    {
+      "path": "src/proxy.ts",
+      "category": "Shared utilities",
+      "lines": 38,
+      "bytes": 2944,
+      "sha256": "e09cc20e1b0010f545c726798ac76108ccc0e508163600bb0efaf5fac71df816",
+      "imports": [
+        "next/server",
+        "./lib/cloud-server",
+        "./lib/auth-token"
+      ],
+      "exports": [
+        "proxy",
+        "config"
+      ]
+    },
+    {
+      "path": "src/styles/base.css",
+      "category": "Shared utilities",
+      "lines": 237,
+      "bytes": 4130,
+      "sha256": "d63207cc8a1da3d3eb1a6fa88700789324b1b76e681c7c12063d00e5cbb7a8e4",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/styles/components.css",
+      "category": "Shared utilities",
+      "lines": 1061,
+      "bytes": 23385,
+      "sha256": "312ac8cb41bfdb957bee561c3cc3fd58895673382f28e7291d9e6fe5a42933c7",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/styles/shell.css",
+      "category": "Shared utilities",
+      "lines": 704,
+      "bytes": 15846,
+      "sha256": "d477ebfd06c225d31d101bb4ffb1b094a1532de015ed756979a7b209adfde342",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "category": "Shared utilities",
+      "lines": 140,
+      "bytes": 4242,
+      "sha256": "f5662bcb8aedd4e73cb95ae4307dd60ad65672fccad559e2c5de5bd20ede23f0",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "src/worker/gpu-outbound.ts",
+      "category": "Experimental backgrounds",
+      "lines": 92,
+      "bytes": 7972,
+      "sha256": "7089d77b01fccb8282d0789d5f026e92d1483a197e0230b610786f61d33a257b",
+      "imports": [
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "@supabase/supabase-js",
+        "../lib/clip-background-jobs",
+        "../lib/local-media",
+        "../lib/gpu-outbound-auth",
+        "../lib/clip-background"
+      ],
+      "exports": []
+    },
+    {
+      "path": "supabase/background-gpu.sql",
+      "category": "Database & policies",
+      "lines": 65,
+      "bytes": 5000,
+      "sha256": "323db4be2f96a49524c143338f8a4cd03222904ad7688690997eb9abd758c6ab",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "supabase/legacy-auth.sql",
+      "category": "Database & policies",
+      "lines": 38,
+      "bytes": 2437,
+      "sha256": "c81f78749b9897aebe4c42021a700df64eedb1a8b590766843a69e196fbd79f1",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "supabase/recording.sql",
+      "category": "Database & policies",
+      "lines": 3,
+      "bytes": 201,
+      "sha256": "c3c117809056d1dfc5bbbaad427ea71514f7bbb20223af335d0a9c11382b5682",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "supabase/schema.sql",
+      "category": "Database & policies",
+      "lines": 153,
+      "bytes": 10620,
+      "sha256": "56a9e41bded82eee85615ebf905d7cc397f117d98dd3858c3f20ed26ca1bce1f",
+      "imports": [
+        "array",
+        "object",
+        "number",
+        "string"
+      ],
+      "exports": []
+    },
+    {
+      "path": "supabase/thumbnails.sql",
+      "category": "Database & policies",
+      "lines": 69,
+      "bytes": 5817,
+      "sha256": "2540c8172f7313c1e6cc28fa761e6db71d4656f955b5c19a89e6ab97d8811c97",
+      "imports": [
+        "array",
+        "object",
+        "1"
+      ],
+      "exports": []
+    },
+    {
+      "path": "supabase/usage.sql",
+      "category": "Database & policies",
+      "lines": 27,
+      "bytes": 1909,
+      "sha256": "11d2a04f953f8dd675de7deaa8a00faa14fec4e2b5e8eaca0e7970f2f0ad6947",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "supabase/worker.sql",
+      "category": "Database & policies",
+      "lines": 27,
+      "bytes": 1973,
+      "sha256": "3045ed7c4dd7e536958de41b3f9d01fddee17ac216619f54a1d0926aabb1c612",
+      "imports": [],
+      "exports": []
+    },
+    {
+      "path": "tsconfig.json",
+      "category": "Build & operations",
+      "lines": 88,
+      "bytes": 3146,
+      "sha256": "e5d77831954bd5bbd006a806916a91305bbea3a7e18a96f29a88d9c102f70196",
+      "imports": [],
+      "exports": []
+    }
+  ],
+  "routes": [
+    {
+      "path": "/api/audio-source",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "source": "src/app/api/audio-source/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/auth/cloud",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/cloud/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/code",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/code/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/guest",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/guest/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/migrate",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/migrate/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/password",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/password/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/profile",
+      "methods": [
+        "PATCH"
+      ],
+      "source": "src/app/api/auth/profile/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/send",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/send/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/session",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/auth/session/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/signout",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/signout/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/auth/verify",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/verify/route.ts",
+      "category": "Identity & security"
+    },
+    {
+      "path": "/api/clip-background",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "source": "src/app/api/clip-background/route.ts",
+      "category": "Experimental backgrounds"
+    },
+    {
+      "path": "/api/clip-background/worker",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/clip-background/worker/route.ts",
+      "category": "Experimental backgrounds"
+    },
+    {
+      "path": "/api/cohost",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/cohost/route.ts",
+      "category": "AI & conversation"
+    },
+    {
+      "path": "/api/editing/jobs",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "source": "src/app/api/editing/jobs/route.ts",
+      "category": "Jobs & reliability"
+    },
+    {
+      "path": "/api/editing/motion",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/editing/motion/route.ts",
+      "category": "Automatic editing"
+    },
+    {
+      "path": "/api/editing/review",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/editing/review/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/episode-number",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/episode-number/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/exports",
+      "methods": [
+        "POST",
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/app/api/exports/route.ts",
+      "category": "Preview & export"
+    },
+    {
+      "path": "/api/footage/jobs",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "source": "src/app/api/footage/jobs/route.ts",
+      "category": "Jobs & reliability"
+    },
+    {
+      "path": "/api/footage",
+      "methods": [
+        "POST",
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/app/api/footage/route.ts",
+      "category": "Photos & footage"
+    },
+    {
+      "path": "/api/health",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/health/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/jobs",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/jobs/route.ts",
+      "category": "Jobs & reliability"
+    },
+    {
+      "path": "/api/media",
+      "methods": [
+        "POST",
+        "GET",
+        "HEAD",
+        "DELETE"
+      ],
+      "source": "src/app/api/media/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/omni-background",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "source": "src/app/api/omni-background/route.ts",
+      "category": "Experimental backgrounds"
+    },
+    {
+      "path": "/api/projects",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/projects/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/recording-export",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "source": "src/app/api/recording-export/route.ts",
+      "category": "Preview & export"
+    },
+    {
+      "path": "/api/source",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/source/route.ts",
+      "category": "AI & conversation"
+    },
+    {
+      "path": "/api/speakers/verify",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/speakers/verify/route.ts",
+      "category": "AI & conversation"
+    },
+    {
+      "path": "/api/transcribe",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/transcribe/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/version",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/version/route.ts",
+      "category": "API infrastructure"
+    },
+    {
+      "path": "/api/voice",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/voice/route.ts",
+      "category": "AI & conversation"
+    }
+  ],
+  "tables": [
+    {
+      "name": "micast_background_jobs",
+      "source": "supabase/background-gpu.sql",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "input",
+          "type": "jsonb",
+          "required": true
+        },
+        {
+          "name": "source_sha",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "progress",
+          "type": "real",
+          "required": true
+        },
+        {
+          "name": "stage",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "error",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "worker",
+          "type": "uuid",
+          "required": false
+        },
+        {
+          "name": "lease_until",
+          "type": "timestamptz",
+          "required": false
+        },
+        {
+          "name": "attempts",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "output_path",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "bytes",
+          "type": "bigint",
+          "required": false
+        },
+        {
+          "name": "sha256",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_background_workers",
+      "source": "supabase/background-gpu.sql",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "instance",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "online",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_legacy_accounts",
+      "source": "supabase/legacy-auth.sql",
+      "columns": [
+        {
+          "name": "email_hash",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "salt",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "hash",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "initial_password_fingerprint",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lease_id",
+          "type": "uuid",
+          "required": false
+        },
+        {
+          "name": "lease_until",
+          "type": "timestamptz",
+          "required": false
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_profiles",
+      "source": "supabase/schema.sql",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "show",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_libraries",
+      "source": "supabase/schema.sql",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "revision",
+          "type": "bigint",
+          "required": true
+        },
+        {
+          "name": "episodes",
+          "type": "jsonb",
+          "required": true
+        },
+        {
+          "name": "removed",
+          "type": "jsonb",
+          "required": true
+        },
+        {
+          "name": "last_episode",
+          "type": "bigint",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_files",
+      "source": "supabase/schema.sql",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bucket",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "path",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bytes",
+          "type": "bigint",
+          "required": true
+        },
+        {
+          "name": "sha256",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "mime",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_jobs",
+      "source": "supabase/schema.sql",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "hash",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "input",
+          "type": "jsonb",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "progress",
+          "type": "jsonb",
+          "required": false
+        },
+        {
+          "name": "checkpoint",
+          "type": "jsonb",
+          "required": false
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "attempts",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "lease_id",
+          "type": "uuid",
+          "required": false
+        },
+        {
+          "name": "lease_until",
+          "type": "timestamptz",
+          "required": false
+        },
+        {
+          "name": "retry_at",
+          "type": "timestamptz",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_thumbnails",
+      "source": "supabase/thumbnails.sql",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "episode_num",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "episode_created",
+          "type": "bigint",
+          "required": true
+        },
+        {
+          "name": "media_key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "clip_number",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "selection_id",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "jsonb",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "required": true
+        }
+      ],
+      "rls": true
+    },
+    {
+      "name": "micast_usage",
+      "source": "supabase/usage.sql",
+      "columns": [
+        {
+          "name": "owner",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "bigint",
+          "required": true
+        }
+      ],
+      "rls": true
+    }
+  ],
+  "sqlFunctions": [
+    {
+      "name": "micast_enqueue_background",
+      "source": "supabase/background-gpu.sql"
+    },
+    {
+      "name": "micast_claim_background",
+      "source": "supabase/background-gpu.sql"
+    },
+    {
+      "name": "micast_legacy_auth_state",
+      "source": "supabase/legacy-auth.sql"
+    },
+    {
+      "name": "micast_begin_legacy_migration",
+      "source": "supabase/legacy-auth.sql"
+    },
+    {
+      "name": "micast_save_library",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "micast_reserve_episode",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "micast_link_thumbnails",
+      "source": "supabase/thumbnails.sql"
+    },
+    {
+      "name": "micast_reserve_usage",
+      "source": "supabase/usage.sql"
+    },
+    {
+      "name": "micast_user_id",
+      "source": "supabase/worker.sql"
+    },
+    {
+      "name": "micast_claim_job",
+      "source": "supabase/worker.sql"
+    }
+  ],
+  "policies": [
+    {
+      "name": "background_own_read",
+      "table": "public.micast_background_jobs",
+      "source": "supabase/background-gpu.sql"
+    },
+    {
+      "name": "own_profile_read",
+      "table": "public.micast_profiles",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_profile_insert",
+      "table": "public.micast_profiles",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_profile_update",
+      "table": "public.micast_profiles",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_library_read",
+      "table": "public.micast_libraries",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_library_insert",
+      "table": "public.micast_libraries",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_library_update",
+      "table": "public.micast_libraries",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_files_read",
+      "table": "public.micast_files",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_files_insert",
+      "table": "public.micast_files",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_files_update",
+      "table": "public.micast_files",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_jobs_read",
+      "table": "public.micast_jobs",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "own_jobs_insert",
+      "table": "public.micast_jobs",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "micast_private_read",
+      "table": "storage.objects",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "micast_private_insert",
+      "table": "storage.objects",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "micast_private_update",
+      "table": "storage.objects",
+      "source": "supabase/schema.sql"
+    },
+    {
+      "name": "thumbnails_read",
+      "table": "public.micast_thumbnails",
+      "source": "supabase/thumbnails.sql"
+    },
+    {
+      "name": "thumbnails_insert",
+      "table": "public.micast_thumbnails",
+      "source": "supabase/thumbnails.sql"
+    },
+    {
+      "name": "thumbnails_update",
+      "table": "public.micast_thumbnails",
+      "source": "supabase/thumbnails.sql"
+    },
+    {
+      "name": "thumbnails_delete",
+      "table": "public.micast_thumbnails",
+      "source": "supabase/thumbnails.sql"
+    }
+  ],
+  "config": [
+    {
+      "name": "AI_PROVIDER",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "APP_URL",
+      "sources": [
+        "src/app/api/auth/send/route.ts"
+      ]
+    },
+    {
+      "name": "AUTH_SECRET",
+      "sources": [
+        "scripts/benchmark-ami.cjs",
+        "scripts/benchmark-cohost.cjs",
+        "src/lib/auth-token.ts",
+        "src/lib/gpu-outbound-auth.ts"
+      ]
+    },
+    {
+      "name": "ELEVENLABS_API_KEY",
+      "sources": [
+        "scripts/probe-existing-speech.cjs",
+        "src/app/api/health/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "ELEVENLABS_MODEL",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "ELEVENLABS_STT_MODEL",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "EMAIL_FROM",
+      "sources": [
+        "src/app/api/auth/send/route.ts"
+      ]
+    },
+    {
+      "name": "FAL_AI_MODEL",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "FAL_KEY",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/ai.ts",
+        "src/lib/fal.ts",
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "FAL_STT_MODEL",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "FAL_TTS_MODEL",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "FFMPEG_PATH",
+      "sources": [
+        "src/app/api/recording-export/route.ts",
+        "src/lib/audio-source.ts",
+        "src/lib/indexed-recording.ts",
+        "src/lib/native-speech-window.ts",
+        "src/lib/omni-pipeline.ts"
+      ]
+    },
+    {
+      "name": "FFPROBE_PATH",
+      "sources": [
+        "src/lib/audio-source.ts",
+        "src/lib/omni-jobs.ts",
+        "src/lib/omni-pipeline.ts",
+        "src/lib/recording-conversion.ts"
+      ]
+    },
+    {
+      "name": "GEMINI_AI_MODEL",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "GEMINI_API_KEY",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/ai.ts",
+        "src/lib/gemini-transcription.ts",
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "GEMINI_STT_MODEL",
+      "sources": [
+        "src/lib/gemini-transcription.ts"
+      ]
+    },
+    {
+      "name": "GUEST_SIGN_IN",
+      "sources": [
+        "src/lib/auth-token.ts"
+      ]
+    },
+    {
+      "name": "MICAST_BUILD_DIR",
+      "sources": [
+        "next.config.ts",
+        "scripts/audit-build-privacy.cjs",
+        "scripts/sanitize-build-traces.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_CLOUD_ENABLED",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "scripts/write-cloud-config.cjs",
+        "src/lib/cloud-server.ts",
+        "src/lib/guard.ts",
+        "src/lib/local-exports.ts",
+        "src/lib/server-storage.ts"
+      ]
+    },
+    {
+      "name": "MICAST_CLOUD_MAX_UPLOAD_BYTES",
+      "sources": [
+        "scripts/write-cloud-config.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_DATA_DIR",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "src/lib/server-storage.ts"
+      ]
+    },
+    {
+      "name": "MICAST_FRONTEND_ORIGINS",
+      "sources": [
+        "src/lib/guard.ts",
+        "src/proxy.ts"
+      ]
+    },
+    {
+      "name": "MICAST_GPU_PUBLIC_APP",
+      "sources": [
+        "src/worker/gpu-outbound.ts"
+      ]
+    },
+    {
+      "name": "MICAST_GPU_STATUS_FILE",
+      "sources": [
+        "src/worker/gpu-outbound.ts"
+      ]
+    },
+    {
+      "name": "MICAST_MATTING_ENABLED",
+      "sources": [
+        "src/lib/clip-background-jobs.ts"
+      ]
+    },
+    {
+      "name": "MICAST_MATTING_MODEL",
+      "sources": [
+        "src/lib/clip-background-jobs.ts"
+      ]
+    },
+    {
+      "name": "MICAST_MATTING_PYTHON",
+      "sources": [
+        "src/lib/clip-background-jobs.ts"
+      ]
+    },
+    {
+      "name": "MICAST_NASA_TEST_PORT",
+      "sources": [
+        "scripts/serve-nasa-export-check.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_PUBLIC_WORKER_URL",
+      "sources": [
+        "scripts/write-cloud-config.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_STORAGE_MODE",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "src/lib/server-storage.ts"
+      ]
+    },
+    {
+      "name": "MICAST_VOICE_VERIFY_MODEL",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "src/lib/voice-consistency-service.ts",
+        "src/lib/voice-consistency-worker.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_VOICE_VERIFY_MODULE",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "src/lib/voice-consistency-service.ts",
+        "src/lib/voice-consistency-worker.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_VOICE_VERIFY_SHA256",
+      "sources": [
+        "scripts/start-cloud.cjs",
+        "src/lib/voice-consistency-service.ts",
+        "src/lib/voice-consistency-worker.cjs"
+      ]
+    },
+    {
+      "name": "MICAST_WORKER_MODE",
+      "sources": [
+        "scripts/check-cloud-jobs.cjs",
+        "src/lib/cloud-jobs.ts"
+      ]
+    },
+    {
+      "name": "NODE_ENV",
+      "sources": [
+        "src/app/api/auth/send/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/auth-token.ts",
+        "src/lib/local-exports.ts",
+        "src/lib/server-storage.ts"
+      ]
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "OPENAI_STT_MODEL",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENAI_TTS_MODEL",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_AI_FALLBACK_MODEL",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_AI_MODEL",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_API_KEY",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/app/api/transcribe/route.ts",
+        "src/lib/ai.ts",
+        "src/lib/motion-planner-server.ts",
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_BASE_URL",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_CLIP_MODEL",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_EDIT_MODEL",
+      "sources": [
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_FOOTAGE_MODEL",
+      "sources": [
+        "src/app/api/health/route.ts",
+        "src/lib/ai.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_FOOTAGE_REVIEW_MODEL",
+      "sources": [
+        "scripts/qa-independent-footage.ts",
+        "src/app/api/health/route.ts",
+        "src/lib/ai.ts",
+        "src/lib/footage-discovery.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_SPEAKER_REVIEW_MODEL",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_SPEAKER_REVIEW_THRESHOLD",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_TRANSCRIBE_FALLBACK_MODELS",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_TRANSCRIBE_MODEL",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_TRANSCRIBE_NO_KEYTERMS",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_TTS_FALLBACK_MODEL",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "OPENROUTER_TTS_MODEL",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    },
+    {
+      "name": "PORT",
+      "sources": [
+        "scripts/start-cloud.cjs"
+      ]
+    },
+    {
+      "name": "RENDER_GIT_COMMIT",
+      "sources": [
+        "src/app/api/version/route.ts"
+      ]
+    },
+    {
+      "name": "RESEND_API_KEY",
+      "sources": [
+        "src/app/api/auth/send/route.ts"
+      ]
+    },
+    {
+      "name": "STT_PROVIDER",
+      "sources": [
+        "src/app/api/transcribe/route.ts"
+      ]
+    },
+    {
+      "name": "SUPABASE_PUBLISHABLE_KEY",
+      "sources": [
+        "scripts/check-cloud-download.cjs",
+        "scripts/check-cloud-migration.cjs",
+        "scripts/check-cloud-ownership.cjs",
+        "scripts/write-cloud-config.cjs",
+        "src/lib/cloud-recording.ts",
+        "src/lib/cloud-server.ts",
+        "src/worker/gpu-outbound.ts"
+      ]
+    },
+    {
+      "name": "SUPABASE_SECRET_KEY",
+      "sources": [
+        "scripts/check-cloud-migration.cjs",
+        "scripts/cloud-qa-accounts.cjs",
+        "src/lib/cloud-server.ts"
+      ]
+    },
+    {
+      "name": "SUPABASE_URL",
+      "sources": [
+        "scripts/check-cloud-download.cjs",
+        "scripts/check-cloud-migration.cjs",
+        "scripts/check-cloud-ownership.cjs",
+        "scripts/cloud-qa-accounts.cjs",
+        "scripts/write-cloud-config.cjs",
+        "src/lib/cloud-background.ts",
+        "src/lib/cloud-exports.ts",
+        "src/lib/cloud-footage.ts",
+        "src/lib/cloud-recording.ts",
+        "src/lib/cloud-server.ts",
+        "src/worker/gpu-outbound.ts"
+      ]
+    },
+    {
+      "name": "TEST_ACCOUNT_CODE",
+      "sources": [
+        "src/app/api/auth/code/route.ts",
+        "src/app/api/auth/session/route.ts"
+      ]
+    },
+    {
+      "name": "TEST_ACCOUNT_EMAIL",
+      "sources": [
+        "src/app/api/auth/code/route.ts"
+      ]
+    },
+    {
+      "name": "TEST_ACCOUNT_NAME",
+      "sources": [
+        "src/app/api/auth/code/route.ts"
+      ]
+    },
+    {
+      "name": "VERCEL",
+      "sources": [
+        "src/lib/server-storage.ts"
+      ]
+    },
+    {
+      "name": "VOICE_PROVIDER",
+      "sources": [
+        "src/lib/tts.ts"
+      ]
+    }
+  ]
+}

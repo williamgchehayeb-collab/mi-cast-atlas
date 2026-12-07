@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "date": "2026-12-07",
+  "scope": "Isolated patched-handler fixtures using the indexed request-body helper; authentication and speech are stubbed. No live provider, Next server or deployment test.",
+  "requestBodyLimitBytes": 8192,
+  "sourcePath": "src/app/api/voice/route.ts",
+  "sourceFileSha256": "8896af401b56614679d6e1679a7055035306b971c4339161893b2d7c796d7715",
+  "patchSha256": "525cfec1a4fe904e3f1e9d98db8edf7c9a3125ea1e212f4a9d4346806e54b4ec",
+  "candidateSha256": "44400126f9fa965d6a1cc485f3fa24315c8a7a3c7a7f264cf1534f62ab7f9d02",
+  "checks": [
+    "Patch applies cleanly to the indexed voice handler and reproduces the tested candidate",
+    "Valid question remains spoken and cached without repeating provider work",
+    "Oversized declared request is rejected before synthesis or usage spending",
+    "Chunked input is bounded and its stream is cancelled on overflow",
+    "A false small content-length cannot bypass the streaming cap",
+    "Malformed JSON, non-object bodies and empty questions fail safely",
+    "Authentication refusal precedes speech work",
+    "Unavailable provider keeps the existing safe response",
+    "Existing 400-character question limit and usage accounting are preserved",
+    "The cap measures UTF-8 bytes rather than character count",
+    "Provider quota status and Retry-After are preserved",
+    "Concurrent identical questions still coalesce into one synthesis"
+  ],
+  "providerCalls": 0,
+  "canonicalApplicationChanged": false,
+  "appliedToIndexedApplication": false,
+  "deployed": false
+}

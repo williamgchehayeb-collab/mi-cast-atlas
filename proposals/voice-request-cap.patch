@@ -1,0 +1,26 @@
+diff --git a/src/app/api/voice/route.ts b/src/app/api/voice/route.ts
+index ea84280..844d2a5 100644
+--- a/src/app/api/voice/route.ts
++++ b/src/app/api/voice/route.ts
+@@ -3,6 +3,7 @@ import { guard, requireSignIn } from "@/lib/guard";
+ import { spendUsage, withUsage } from "@/lib/usage-budget";
+ import { provider, synthesize } from "@/lib/tts";
+ import type { VoiceId } from "@/lib/types";
++import {requestText,RequestBodyTooLarge} from "@/lib/request-body";
+ import {SpeechServiceError} from '@/lib/gemini-voice';
+ 
+ /* Your AI co-host's voice.
+@@ -28,8 +29,11 @@ async function handle(req: Request) {
+   if (!provider()) return NextResponse.json({ error: "Your AI co‑host’s voice isn’t set up on this site yet." }, { status: 503 });
+   let body: { text?: unknown; voice?: unknown };
+   try {
+-    body = await req.json();
+-  } catch {
++    const parsed:unknown=JSON.parse(await requestText(req,8*1024));
++    if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw new Error("Invalid request.");
++    body=parsed as {text?:unknown;voice?:unknown};
++  } catch (error) {
++    if(error instanceof RequestBodyTooLarge)return NextResponse.json({error:"The voice request is too large."},{status:413});
+     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+   }
+   const text = typeof body.text === "string" ? body.text.trim().slice(0, 400) : "";

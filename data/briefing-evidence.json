@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "assembledAt": "2026-12-06T20:35:23.606Z",
+  "testedRelease": "890ecdd6685dd619e279ef0ae2a58082af2333de",
+  "releaseDate": "2026-12-06",
+  "scope": "Sanitized facts from retained passing QA reports. No private accounts, keys, transcripts, request payloads, user footage or signed URLs included.",
+  "provenance": [
+    {
+      "id": "release",
+      "report": "RELEASE.json",
+      "sha256": "558a382cea3327e9d573c7b3b8d695b81fca90858ab886126601fa3c23a16f40",
+      "bytes": 2354
+    },
+    {
+      "id": "nativeExports",
+      "report": "export-verification.json",
+      "sha256": "014c8c3d71c7208f64c64af0ea8d9630776a2e9c095626a61a9b76f557eaac42",
+      "bytes": 1503
+    },
+    {
+      "id": "publicReopen",
+      "report": "live-journey-export-verification.json",
+      "sha256": "8ca554b240abb5623ebd685da432f78ed94bd21590d0956984467f3246fa791e",
+      "bytes": 1499
+    },
+    {
+      "id": "journey",
+      "report": "local-journey/proof.json",
+      "sha256": "f3d147f554cd69c4d594a61be06ac17c98ba7242131b084d86d4de1ddeb10c8c",
+      "bytes": 167958
+    }
+  ],
+  "release": {
+    "passed": true,
+    "regressions": 780,
+    "productionBuildPassed": true,
+    "publicFixChecks": true,
+    "publicReopenedPreviewAndExport": true,
+    "phoneScope": "390x844 Chromium mobile/touch emulation, not physical iPhone Safari",
+    "speechTestProviders": "Cached local ASR and offline Zira voice; not paid Gemini or Leandra",
+    "publicDownloadTest": "Supported browser-Blob download fallback with isolated QA data. Real authenticated persistent save/download tested locally; no production-account/cloud-save test claimed.",
+    "freeModelRequests": 19,
+    "nonzeroCostRequests": 0,
+    "sourceHashUnchanged": true
+  },
+  "journeys": [
+    {
+      "device": "desktop",
+      "steps": [
+        "app ready",
+        "profile saved",
+        "native recording started",
+        "recording finished and saved",
+        "final transcription complete",
+        "real free-model scan complete",
+        "candidate decisions saved",
+        "automatic edit ready",
+        "native edited preview ready",
+        "both native UI exports downloaded",
+        "original hash preserved"
+      ],
+      "formats": 2,
+      "nativeQuestions": 2,
+      "sourceHashUnchanged": true
+    },
+    {
+      "device": "phone",
+      "steps": [
+        "app ready",
+        "profile saved",
+        "native recording started",
+        "recording finished and saved",
+        "final transcription complete",
+        "real free-model scan complete",
+        "candidate decisions saved",
+        "automatic edit ready",
+        "native edited preview ready",
+        "both native UI exports downloaded",
+        "original hash preserved"
+      ],
+      "formats": 2,
+      "nativeQuestions": 2,
+      "sourceHashUnchanged": true
+    }
+  ],
+  "observations": [
+    {
+      "device": "desktop",
+      "testStarted": "2026-12-06T18:39:50.181Z",
+      "steps": [
+        {
+          "name": "app ready",
+          "at": "2026-12-06T18:39:50.181Z"
+        },
+        {
+          "name": "profile saved",
+          "at": "2026-12-06T18:39:50.593Z"
+        },
+        {
+          "name": "native recording started",
+          "at": "2026-12-06T18:39:56.215Z"
+        },
+        {
+          "name": "recording finished and saved",
+          "at": "2026-12-06T18:40:45.532Z"
+        },
+        {
+          "name": "final transcription complete",
+          "at": "2026-12-06T18:40:49.884Z"
+        },
+        {
+          "name": "real free-model scan complete",
+          "at": "2026-12-06T18:41:02.376Z"
+        },
+        {
+          "name": "candidate decisions saved",
+          "at": "2026-12-06T18:41:02.571Z"
+        },
+        {
+          "name": "automatic edit ready",
+          "at": "2026-12-06T18:41:10.267Z"
+        },
+        {
+          "name": "native edited preview ready",
+          "at": "2026-12-06T18:41:11.723Z"
+        },
+        {
+          "name": "both native UI exports downloaded",
+          "at": "2026-12-06T18:41:27.668Z"
+        },
+        {
+          "name": "original hash preserved",
+          "at": "2026-12-06T18:41:27.791Z"
+        }
+      ],
+      "intervals": [
+        {
+          "id": "recording-to-final-transcript",
+          "label": "Recording saved → final transcript",
+          "seconds": 4.352
+        },
+        {
+          "id": "transcript-to-scan",
+          "label": "Transcript complete → scan complete",
+          "seconds": 12.492
+        },
+        {
+          "id": "approval-to-edit",
+          "label": "Decisions saved → edit ready",
+          "seconds": 7.696
+        },
+        {
+          "id": "preview-to-downloads",
+          "label": "Edited preview ready → both exports downloaded",
+          "seconds": 15.945
+        }
+      ]
+    },
+    {
+      "device": "phone",
+      "testStarted": "2026-12-06T18:41:29.486Z",
+      "steps": [
+        {
+          "name": "app ready",
+          "at": "2026-12-06T18:41:29.486Z"
+        },
+        {
+          "name": "profile saved",
+          "at": "2026-12-06T18:41:29.918Z"
+        },
+        {
+          "name": "native recording started",
+          "at": "2026-12-06T18:41:35.532Z"
+        },
+        {
+          "name": "recording finished and saved",
+          "at": "2026-12-06T18:42:24.860Z"
+        },
+        {
+          "name": "final transcription complete",
+          "at": "2026-12-06T18:42:29.030Z"
+        },
+        {
+          "name": "real free-model scan complete",
+          "at": "2026-12-06T18:42:43.481Z"
+        },
+        {
+          "name": "candidate decisions saved",
+          "at": "2026-12-06T18:42:43.628Z"
+        },
+        {
+          "name": "automatic edit ready",
+          "at": "2026-12-06T18:42:50.341Z"
+        },
+        {
+          "name": "native edited preview ready",
+          "at": "2026-12-06T18:42:51.284Z"
+        },
+        {
+          "name": "both native UI exports downloaded",
+          "at": "2026-12-06T18:43:04.162Z"
+        },
+        {
+          "name": "original hash preserved",
+          "at": "2026-12-06T18:43:04.311Z"
+        }
+      ],
+      "intervals": [
+        {
+          "id": "recording-to-final-transcript",
+          "label": "Recording saved → final transcript",
+          "seconds": 4.17
+        },
+        {
+          "id": "transcript-to-scan",
+          "label": "Transcript complete → scan complete",
+          "seconds": 14.451
+        },
+        {
+          "id": "approval-to-edit",
+          "label": "Decisions saved → edit ready",
+          "seconds": 6.713
+        },
+        {
+          "id": "preview-to-downloads",
+          "label": "Edited preview ready → both exports downloaded",
+          "seconds": 12.878
+        }
+      ]
+    }
+  ],
+  "exportChecks": {
+    "native": [
+      {
+        "device": "desktop",
+        "format": "9:16",
+        "clipDurationSeconds": 43.866667,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "desktop",
+        "format": "16:9",
+        "clipDurationSeconds": 43.866667,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "phone",
+        "format": "9:16",
+        "clipDurationSeconds": 36.966667,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "phone",
+        "format": "16:9",
+        "clipDurationSeconds": 36.966667,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      }
+    ],
+    "publicReopen": [
+      {
+        "device": "desktop",
+        "format": "9:16",
+        "clipDurationSeconds": 43.866667,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "desktop",
+        "format": "16:9",
+        "clipDurationSeconds": 43.866667,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "phone",
+        "format": "9:16",
+        "clipDurationSeconds": 36.966667,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      },
+      {
+        "device": "phone",
+        "format": "16:9",
+        "clipDurationSeconds": 36.966667,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "audioCorrelation": 0.99996,
+        "sourceHashUnchanged": true
+      }
+    ]
+  },
+  "demo": {
+    "path": "assets/qa-export-silent.mp4",
+    "poster": "assets/qa-export-poster.jpg",
+    "sha256": "ad45f210d284535f93242e0dcaabf638e9f36e607531e861ef725cbda34fa657",
+    "bytes": 3351705,
+    "format": "16:9",
+    "durationSeconds": 43.866667,
+    "hasAudio": false,
+    "label": "Silent shareable QA preview",
+    "scope": "Silent derivative of the retained synthetic QA export. Video packets are unchanged; the Windows Zira audio track is excluded because public redistribution permission was not established. The full voiced original is preserved locally. Historical audio metrics below refer to that original, not this silent preview.",
+    "derivation": {
+      "operation": "Video stream copied; audio and source container metadata omitted",
+      "sourceSha256": "163ac4dd0eedb6e50776d0297656887501f141db3bbc0fbe3c78ea2dba7d8a02",
+      "videoPacketSha256": "a8481cd9498e3af2a135a04807e1bc55b9420ff646bc9cf3ccb516748291e36b",
+      "sourceVideoPacketSha256": "a8481cd9498e3af2a135a04807e1bc55b9420ff646bc9cf3ccb516748291e36b",
+      "originalUnchanged": true
+    }
+  },
+  "limitations": [
+    "Phone results are Chromium 390×844 touch emulation, not physical iPhone Safari.",
+    "Recorded speech tests used cached local ASR and offline Zira, not fresh paid Gemini or Leandra calls.",
+    "Public reopening/download used supported browser-Blob fallback with isolated QA data; authenticated persistent save/download was checked locally, not in a new production-account/cloud-save test.",
+    "Stage intervals include UI actions and waits in single runs. They are not isolated provider latency, p50/p95, throughput, or an SLA.",
+    "Zero-price requests belong to this QA exercise. They do not establish a normal per-podcast or monthly production cost.",
+    "No load/capacity test, hardware-specific benchmark, retention-policy audit or independent penetration test is established by these reports."
+  ],
+  "naming": {
+    "product": "Gemini Omni Flash",
+    "model": "gemini-omni-1.2-flash",
+    "source": "https://aistudio.google.com/docs/models/gemini-omni-flash",
+    "checkedDate": "2026-12-07",
+    "scope": "Official documentation confirms product name and identifier. Mi-Cast integration remains experimental; no new generation, price validation or identity test performed."
+  },
+  "retainedDemo": {
+    "sha256": "163ac4dd0eedb6e50776d0297656887501f141db3bbc0fbe3c78ea2dba7d8a02",
+    "bytes": 4056019,
+    "format": "16:9",
+    "durationSeconds": 43.866667,
+    "label": "Original voiced synthetic QA export retained locally"
+  }
+}

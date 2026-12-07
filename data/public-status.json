@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-06T20:17:18.910Z",
+  "scope": "GET public capability endpoints only. No credentials, generation, recordings or private account access.",
+  "limits": "A configured provider is not a successful end-to-end test. No balances, private environment values or billing data collected.",
+  "results": [
+    {
+      "name": "health",
+      "url": "https://mi-cast-alpha.onrender.com/api/health",
+      "observed": true,
+      "data": {
+        "ok": true,
+        "signIn": true,
+        "email": true,
+        "emailProvider": "supabase-auth",
+        "guest": false,
+        "ai": true,
+        "aiModel": "gemini-3.5-flash-lite",
+        "clipModel": "google/gemini-3.8-flash",
+        "footageModel": "google/gemini-3.8-flash",
+        "footageReviewModel": "openai/gpt-6.2-sol",
+        "aiFallbackModel": "google/gemini-3.5-flash-lite",
+        "voice": true,
+        "speechToText": true
+      }
+    },
+    {
+      "name": "voice",
+      "url": "https://mi-cast-alpha.onrender.com/api/voice",
+      "observed": false,
+      "note": "Public endpoint could not be read in this check. Configuration is not inferred."
+    },
+    {
+      "name": "transcribe",
+      "url": "https://mi-cast-alpha.onrender.com/api/transcribe",
+      "observed": false,
+      "note": "Public endpoint could not be read in this check. Configuration is not inferred."
+    },
+    {
+      "name": "version",
+      "url": "https://mi-cast-alpha.onrender.com/api/version",
+      "observed": true,
+      "data": {
+        "version": "890ecdd6685dd619e279ef0ae2a58082af2333de"
+      }
+    }
+  ]
+}

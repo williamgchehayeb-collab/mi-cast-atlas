@@ -1,0 +1,758 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-06T20:17:12.464Z",
+    "revision": "890ecdd6685dd619e279ef0ae2a58082af2333de",
+    "filesScanned": 336,
+    "scope": "TypeScript AST string/template host references; HTML/Python/PowerShell references indexed separately. No environment files, resolved configuration, request payloads, URL query strings or credentials collected.",
+    "limits": "A source reference is not proof of a live request or deployed integration. Computed domains and SDK endpoints can be absent; operation/QA references are separate. Project-specific Supabase/Render hosts are masked."
+  },
+  "hosts": [
+    {
+      "host": "*.onrender.com",
+      "references": [
+        {
+          "source": "scripts/start-gpu-worker.cjs",
+          "line": 10,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/start-gpu-worker.cjs",
+          "line": 19,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "src/worker/gpu-outbound.ts",
+          "line": 13,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "*.supabase.co",
+      "references": [
+        {
+          "source": "scripts/check-cloud-ownership.cjs",
+          "line": 8,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/cloud-qa-accounts.cjs",
+          "line": 8,
+          "scope": "Operations / QA reference"
+        }
+      ]
+    },
+    {
+      "host": "127.0.0.1",
+      "references": [
+        {
+          "source": "scripts/alpha-supervisor.cjs",
+          "line": 30,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/benchmark-ami.cjs",
+          "line": 75,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/benchmark-cohost.cjs",
+          "line": 10,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/benchmark-unseen-captions.cjs",
+          "line": 4,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/retry-unseen-captions.cjs",
+          "line": 3,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/review-host-service.ps1",
+          "line": 54,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/review-host-service.ps1",
+          "line": 66,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/serve-nasa-export-check.cjs",
+          "line": 5,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/serve-nasa-export-check.cjs",
+          "line": 5,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/serve-recovery-proxy.cjs",
+          "line": 4,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/serve-recovery-proxy.cjs",
+          "line": 4,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/start-alpha.ps1",
+          "line": 38,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/verify-authorized-gemini-local.cjs",
+          "line": 3,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/verify-clean-browser-recovery.cjs",
+          "line": 2,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/verify-cohost-latency-current.cjs",
+          "line": 3,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/verify-local-guest-recovery.cjs",
+          "line": 2,
+          "scope": "Operations / QA reference"
+        }
+      ]
+    },
+    {
+      "host": "aistudio.google.com",
+      "references": [
+        {
+          "source": "public/CoCastSettingsV2.dc.html",
+          "line": 385,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/CoCastSettingsV2.dc.html",
+          "line": 389,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/omni-background.ts",
+          "line": 4,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "api.elevenlabs.io",
+      "references": [
+        {
+          "source": "scripts/probe-existing-speech.cjs",
+          "line": 8,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "src/app/api/transcribe/route.ts",
+          "line": 121,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/tts.ts",
+          "line": 132,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/tts.ts",
+          "line": 197,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "api.openai.com",
+      "references": [
+        {
+          "source": "src/app/api/transcribe/route.ts",
+          "line": 103,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/tts.ts",
+          "line": 287,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "api.resend.com",
+      "references": [
+        {
+          "source": "src/app/api/auth/send/route.ts",
+          "line": 67,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "cdn.jsdelivr.net",
+      "references": [
+        {
+          "source": "src/lib/stt.ts",
+          "line": 37,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "commons.wikimedia.org",
+      "references": [
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 84,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 96,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 132,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 149,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 79,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/story-assets.ts",
+          "line": 9,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/story-assets.ts",
+          "line": 19,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "creativecommons.org",
+      "references": [
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 74,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 74,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 79,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 111,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 111,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-catalogue.ts",
+          "line": 117,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/story-assets.ts",
+          "line": 10,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/story-assets.ts",
+          "line": 20,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "fal.run",
+      "references": [
+        {
+          "source": "src/lib/fal.ts",
+          "line": 24,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "references": [
+        {
+          "source": "public/app.html",
+          "line": 48,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/app/layout.tsx",
+          "line": 6,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/app/layout.tsx",
+          "line": 24,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "fonts.gstatic.com",
+      "references": [
+        {
+          "source": "src/app/layout.tsx",
+          "line": 25,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "generativelanguage.googleapis.com",
+      "references": [
+        {
+          "source": "scripts/probe-authorized-gemini.cjs",
+          "line": 7,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "src/lib/ai.ts",
+          "line": 382,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/gemini-transcription.ts",
+          "line": 43,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/gemini-voice.ts",
+          "line": 20,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/omni-provider.ts",
+          "line": 3,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/omni-provider.ts",
+          "line": 31,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "groups.inf.ed.ac.uk",
+      "references": [
+        {
+          "source": "scripts/benchmark-ami.cjs",
+          "line": 46,
+          "scope": "Operations / QA reference"
+        }
+      ]
+    },
+    {
+      "host": "huggingface.co",
+      "references": [
+        {
+          "source": "scripts/benchmark-ami.cjs",
+          "line": 48,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/benchmark-ami.cjs",
+          "line": 54,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/benchmark-nemotron.py",
+          "line": 53,
+          "scope": "Operations / QA reference"
+        }
+      ]
+    },
+    {
+      "host": "images-api.nasa.gov",
+      "references": [
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 148,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/nasa-video-library.ts",
+          "line": 16,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/nasa-video-library.ts",
+          "line": 45,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "images-assets.nasa.gov",
+      "references": [
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 150,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "images.nasa.gov",
+      "references": [
+        {
+          "source": "src/lib/nasa-video-library.ts",
+          "line": 74,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "localhost",
+      "references": [
+        {
+          "source": "scripts/check-cloud-migration.cjs",
+          "line": 18,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/check-cloud-migration.cjs",
+          "line": 18,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "src/lib/cloud-recording.ts",
+          "line": 20,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/worker/gpu-outbound.ts",
+          "line": 51,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "mi-cast.vercel.app",
+      "references": [
+        {
+          "source": "src/lib/public-source-network.ts",
+          "line": 41,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "mixkit.co",
+      "references": [
+        {
+          "source": "src/lib/mixkit-catalogue.ts",
+          "line": 6,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/mixkit-catalogue.ts",
+          "line": 18,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/mixkit-catalogue.ts",
+          "line": 39,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "openrouter.ai",
+      "references": [
+        {
+          "source": "src/app/api/transcribe/route.ts",
+          "line": 187,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/ai.ts",
+          "line": 245,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/motion-planner-server.ts",
+          "line": 14,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/tts.ts",
+          "line": 287,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "svs.gsfc.nasa.gov",
+      "references": [
+        {
+          "source": "scripts/benchmark-unseen-captions.cjs",
+          "line": 21,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/finish-unseen-reference.cjs",
+          "line": 4,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/finish-unseen-reference.cjs",
+          "line": 24,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/prepare-unseen-reference.cjs",
+          "line": 4,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "scripts/prepare-unseen-reference.cjs",
+          "line": 17,
+          "scope": "Operations / QA reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 83,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 120,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 121,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 133,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 135,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-discovery.ts",
+          "line": 276,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/footage-domain.ts",
+          "line": 58,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "unpkg.com",
+      "references": [
+        {
+          "source": "public/app.html",
+          "line": 27,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 27,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 28,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 28,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "www.nasa.gov",
+      "references": [
+        {
+          "source": "src/lib/nasa-video-library.ts",
+          "line": 5,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "www.w3.org",
+      "references": [
+        {
+          "source": "public/app.html",
+          "line": 29,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 170,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 824,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "public/app.html",
+          "line": 902,
+          "scope": "Application source reference"
+        }
+      ]
+    },
+    {
+      "host": "www.youtube.com",
+      "references": [
+        {
+          "source": "src/lib/source-read.ts",
+          "line": 182,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/source-read.ts",
+          "line": 259,
+          "scope": "Application source reference"
+        },
+        {
+          "source": "src/lib/source-read.ts",
+          "line": 259,
+          "scope": "Application source reference"
+        }
+      ]
+    }
+  ],
+  "modelDefaults": [
+    {
+      "setting": "OPENAI_STT_MODEL",
+      "value": "whisper-1",
+      "source": "src/app/api/transcribe/route.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "ELEVENLABS_STT_MODEL",
+      "value": "scribe_v1",
+      "source": "src/app/api/transcribe/route.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "FAL_STT_MODEL",
+      "value": "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+      "source": "src/app/api/transcribe/route.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "OPENROUTER_TRANSCRIBE_MODEL",
+      "value": "elevenlabs/scribe-v2",
+      "source": "src/app/api/transcribe/route.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "GEMINI_AI_MODEL",
+      "value": "gemini-3.5-flash-lite",
+      "source": "src/lib/ai.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "MODEL",
+      "value": "claude-opus-5-5",
+      "source": "src/lib/ai.ts",
+      "kind": "Constant in source"
+    },
+    {
+      "setting": "FAL_MODEL",
+      "value": "anthropic/claude-opus-5.5",
+      "source": "src/lib/ai.ts",
+      "kind": "Constant in source"
+    },
+    {
+      "setting": "OPENROUTER_FREE",
+      "value": "nvidia/nemotron-3.5-super-vl:free",
+      "source": "src/lib/ai.ts",
+      "kind": "Constant in source"
+    },
+    {
+      "setting": "GEMINI_STT_MODEL",
+      "value": "gemini-3.5-transcribe",
+      "source": "src/lib/gemini-transcription.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "OMNI_MODEL",
+      "value": "gemini-omni-1.2-flash",
+      "source": "src/lib/omni-background.ts",
+      "kind": "Constant in source"
+    },
+    {
+      "setting": "MODEL",
+      "value": "onnx-community/whisper-base",
+      "source": "src/lib/stt.ts",
+      "kind": "Constant in source"
+    },
+    {
+      "setting": "ELEVENLABS_MODEL",
+      "value": "eleven_flash_v2_5",
+      "source": "src/lib/tts.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "FAL_TTS_MODEL",
+      "value": "fal-ai/elevenlabs/tts/turbo-v2.5",
+      "source": "src/lib/tts.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "OPENROUTER_TTS_MODEL",
+      "value": "elevenlabs/eleven-flash-v2.5",
+      "source": "src/lib/tts.ts",
+      "kind": "Literal fallback in source"
+    },
+    {
+      "setting": "OPENAI_TTS_MODEL",
+      "value": "gpt-4o-mini-tts",
+      "source": "src/lib/tts.ts",
+      "kind": "Literal fallback in source"
+    }
+  ]
+}
